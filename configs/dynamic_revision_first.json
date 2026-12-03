@@ -1,0 +1,35 @@
+{
+  "protocol": "dynamic-snapshots-development-v1",
+  "scope": "First GPU gate: one hand-authored inventory case, one update, canvas0 only.",
+  "seed": 4953,
+  "canvas_length": 256,
+  "max_denoising_steps": 48,
+  "cache_length": 4096,
+  "cases": [
+    {
+      "id": "inventory",
+      "task": "A shop must quote the number of units available and their total value. available = stock - reserved + incoming; quote = available * unit_price. Keep the shop name unchanged.",
+      "outputs": {
+        "shop": "shop",
+        "available": "stock - reserved + incoming",
+        "quote": "available * unit_price"
+      },
+      "snapshots": [
+        {
+          "shop": "North",
+          "stock": 24,
+          "reserved": 7,
+          "incoming": 3,
+          "unit_price": 5
+        },
+        {
+          "shop": "North",
+          "stock": 24,
+          "reserved": 11,
+          "incoming": 3,
+          "unit_price": 5
+        }
+      ]
+    }
+  ]
+}
