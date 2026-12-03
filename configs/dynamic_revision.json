@@ -1,0 +1,40 @@
+{
+  "protocol": "dynamic-snapshots-development-v1",
+  "scope": "Hand-authored simulated state updates; no live data or benchmark claims. Canvas0 only.",
+  "seed": 4953,
+  "canvas_length": 256,
+  "max_denoising_steps": 48,
+  "cache_length": 4096,
+  "cases": [
+    {
+      "id": "inventory",
+      "task": "A shop must quote the number of units available and their total value. available = stock - reserved + incoming; quote = available * unit_price. Keep the shop name unchanged.",
+      "outputs": {"shop": "shop", "available": "stock - reserved + incoming", "quote": "available * unit_price"},
+      "snapshots": [
+        {"shop": "North", "stock": 24, "reserved": 7, "incoming": 3, "unit_price": 5},
+        {"shop": "North", "stock": 24, "reserved": 11, "incoming": 3, "unit_price": 5},
+        {"shop": "North", "stock": 24, "reserved": 11, "incoming": 7, "unit_price": 5}
+      ]
+    },
+    {
+      "id": "itinerary",
+      "task": "A shuttle departure is updated. departure_minute = arrival_minute + waiting_minutes; destination_minute = departure_minute + travel_minutes. Report whether destination_minute <= deadline_minute. Keep the route name unchanged. Times are minutes after 09:00.",
+      "outputs": {"route": "route", "departure_minute": "arrival_minute + waiting_minutes", "destination_minute": "departure_minute + travel_minutes", "on_time": "destination_minute <= deadline_minute"},
+      "snapshots": [
+        {"route": "Blue", "arrival_minute": 20, "waiting_minutes": 5, "travel_minutes": 10, "deadline_minute": 38},
+        {"route": "Blue", "arrival_minute": 20, "waiting_minutes": 12, "travel_minutes": 10, "deadline_minute": 38},
+        {"route": "Blue", "arrival_minute": 20, "waiting_minutes": 12, "travel_minutes": 3, "deadline_minute": 38}
+      ]
+    },
+    {
+      "id": "billing",
+      "task": "An account has a changing tariff. subtotal = fixed_fee + units * unit_rate; total = subtotal - credit. Keep the account label unchanged. Use the complete current snapshot; do not infer missing historical charges.",
+      "outputs": {"account": "account", "subtotal": "fixed_fee + units * unit_rate", "total": "subtotal - credit"},
+      "snapshots": [
+        {"account": "A7", "fixed_fee": 20, "units": 4, "unit_rate": 5, "credit": 0},
+        {"account": "A7", "fixed_fee": 20, "units": 4, "unit_rate": 8, "credit": 0},
+        {"account": "A7", "fixed_fee": 20, "units": 4, "unit_rate": 8, "credit": 12}
+      ]
+    }
+  ]
+}

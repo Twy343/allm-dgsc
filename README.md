@@ -16,6 +16,11 @@ controls, 31 selected step traces, three figures, and exact execution-source
 provenance. The evidence supports case-level conclusions, not population rates.
 See [method taxonomy](docs/INTERVENTION_TAXONOMY.md) for what counts as an operator.
 
+Direction 3 now has a [development protocol and prefix-update scaffold](exp_code/dynamic_revision/EXPERIMENT_GUIDE.md)
+for hand-authored changing-state cases, active-context updates and reopened
+canvases. CPU protocol checks are available; real-checkpoint validation and
+all Direction 3 model results remain pending. Fixed suffix infilling is planned.
+
 ## Layout
 
 ```text

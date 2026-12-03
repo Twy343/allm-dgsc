@@ -1,7 +1,10 @@
 # Experiment 3: Revision Under Changing Context
 
-Status: completed-canvas restart wrapper and token-level revision metrics
-implemented; prompt/KV recomputation and checkpoint-backed cases remain pending.
+Status (2026-12-03): see the current [experiment guide](EXPERIMENT_GUIDE.md).
+The new development path in run.py/context.py covers fresh prefix prefill,
+active/reopen transitions and semantic-field scoring. Checkpoint validation
+and all Direction 3 model results remain pending. Suffix clamping is planned.
+The older runner.py below is a historical prototype, not the validated backend.
 
 Converge a canvas under initial context `x_0`, change the premise or external state
 to `x_1`, and reopen the completed canvas for denoising under the updated context.
