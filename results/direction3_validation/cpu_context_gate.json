@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "validation_scope": "Real tiny randomly initialized JAX diffusion model and actual upstream prefix prefill; not checkpoint capability.",
+  "slurm_job_id": "14243941",
+  "node": "ins075",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "allocation_elapsed": "00:01:20",
+  "start_est": "2026-12-03 17:55:32",
+  "end_est": "2026-12-03 17:56:52",
+  "tests": 3,
+  "unittest_seconds": 24.312,
+  "checks": [
+    "new_prefix_recomputes_KV_and_positions",
+    "active_context_switch_preserves_canvas_RNG_step_and_source",
+    "same_context_fork_exact_sampling_and_trace_replay"
+  ],
+  "model": {
+    "vocab": 32,
+    "embed_dim": 8,
+    "global_attention_layers": 1,
+    "canvas_length": 3,
+    "max_denoising_steps": 4
+  },
+  "source_sha256": {
+    "exp_code/dynamic_revision/context.py": "7f68c3b46abf659f104e2ff4378eff93991a1ae67ae7c6f45fd31e86ae4833d6",
+    "tests/test_dynamic_revision_integration.py": "c55d6338bec6bba9945eddce1835f836fba881e2b10ecbeccd417c12e5cc0473"
+  },
+  "input_fix": "Use upstream Input.text, not nonexistent Input.tokens.",
+  "full_checkpoint_executed": false
+}

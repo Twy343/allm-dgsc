@@ -255,6 +255,7 @@ def main():
             'CUDA_VISIBLE_DEVICES','JAX_PLATFORMS','XLA_FLAGS','XLA_PYTHON_CLIENT_PREALLOCATE',
             'XLA_PYTHON_CLIENT_MEM_FRACTION','JAX_COMPILATION_CACHE_DIR')},
         timing='Diagnostics, cache hashing, compilation and tracing are not clean throughput measurements'))
+    print('SINGLE_WEIGHT_LOAD_START; checkpoint generation has not started.', flush=True)
     model, params, tokenizer, _ = load_model(args.checkpoint, 1)
     chat = SCSampler(model=model, params=params, tokenizer=tokenizer,
         cache_length=plan['cache_length'], max_out_length=plan.get('max_new_tokens', 256), canvas_length=256,

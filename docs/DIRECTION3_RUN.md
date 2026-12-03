@@ -15,8 +15,10 @@ Updated December 3, 2026. **Pending; no model generation yet.**
 - Plan: `configs/dynamic_revision_known.json`. Compare fresh target, unchanged
   context, prefix/SC reuse and prefix/SC reset; active steps5/10 with explicit
   anchor/acceptance eligibility. MBPP277 strict filtering is the next case.
-- Twelve protocol tests pass in the server environment. Case/oracle checks run
-  on CPU; model gates remain pending. See DIRECTION3_CASES.md.
+- Twenty protocol/oracle checks and three real tiny-model CPU integration tests
+  pass in the server environment. The latter exercise actual upstream prefix
+  prefill, changed KV/positions, state-preserving context switches and exact
+  same-context replay. Full-checkpoint gates remain pending.
 
 The queued srun launches the visible worker automatically. Weights stay resident
 for follow-up commands after the first case; ordinary case failures retain them.
@@ -33,3 +35,9 @@ Once allocated, log: `/insomnia001/depts/edu/users/yc4953/logs/allm-revision-142
 The pending job's original working directory forwards to the case-refined checkout.
 Output: `outputs/revision-known-14243614` inside that checkout.
 Until allocation, use the tmux pane and `squeue -j 14243614`.
+
+Execution ownership: the assistant continues Direction 3 independently of
+Direction 2. Establish the GSM480 result first, then MBPP277, rule-based SC
+combinations, repeated context updates and finally a validated suffix adapter.
+Keep one GPU/model across follow-up probes, preserve null/failure outcomes and
+request user action only for authentication, quota or other external blockers.

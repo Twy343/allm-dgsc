@@ -53,7 +53,7 @@ def prepare_context(chat, prompts, seed):
     for leaf in jax.tree.leaves(initial.cache):
         cache_digest.update(array_hash(leaf).encode())
     metadata = dict(seed=seed, prompts=prompts, rendered_prompts=rendered,
-        prompt_token_sha256=array_hash(inputs.tokens),
+        prompt_token_sha256=array_hash(inputs.text),
         prefix_kv_sha256=cache_digest.hexdigest(),
         canvas_start_positions=engine.positions[:, 0].tolist(),
         prefill_seconds=prefill_seconds,
