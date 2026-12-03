@@ -1,0 +1,36 @@
+{
+  "scope": "Historical benchmark outputs, not Direction 3 results.",
+  "source": "outputs/sc-benchmark64-deferred-v2/cpu_scores/predictions.jsonl",
+  "source_file_sha256": "a48285386a5f0ab357dfb9b2e1ad05088a96d1193d523d735e40afb74ecff3dc",
+  "records": [
+    {
+      "case_id": "gsm8k:480",
+      "mode": "full",
+      "seed": 0,
+      "batch_index": 0,
+      "batch_position": 3,
+      "prompt_sha256": "699bc4d17534d54eb8c7431d66c00e68f4bb2b06181d577c60e42035bd474fe8",
+      "text": "<|channel>thought\nTo find out how many tubes of paint Jasper has, we need to calculate the number of tubes he has based on the information provided about Ben.\n\n**Step 1: Determine the number of tubes Ben has.**\n*   Blue paint: 4 tubes\n*   Yellow paint: 3 tubes\n\n**Step 2: Determine how many blue paint tubes Jasper has.**\nJasper has half as many tubes of blue paint as Ben.\n*   $4 \\div 2 = 2$ blue tubes.\n\n**Step 3: Determine how many yellow paint tubes Jasper has.**\nJasper has three times as many tubes of yellow paint as Ben.\n*   $3 \\times 3 = 9$ yellow tubes.\n\n**Step 4: Calculate the total number of tubes Jasper has.**\n*   Total = 2 (blue) + 9 (yellow) = 11 tubes.\n\n#### 11<turn|>",
+      "score": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      }
+    },
+    {
+      "case_id": "mbpp:277",
+      "mode": "full",
+      "seed": 100008,
+      "batch_index": 8,
+      "batch_position": 2,
+      "prompt_sha256": "7e660d180436ff7b30aa8c346963c8e00521a3b2423f13d8e90c4752281dd840",
+      "text": "<|channel>thought\n<channel|>```python\ndef dict_filter(d, n):\n    \"\"\"\n    Filters a dictionary to include only entries with values greater than or equal to n.\n    \"\"\"\n    return {k: v for k, v in d.items() if v >= n}\n\n# Test cases\nif __name__ == \"__main__\":\n    assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}, 170) == {'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\n    assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}, 180) == {'Alden Cantrell': 180, 'Pierre Cox': 190}\n    assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}, 190) == {'Pierre Cox': 190}\n```<turn|>",
+      "score": {
+        "passed": true,
+        "status": "passed",
+        "exit_code": 0
+      }
+    }
+  ]
+}

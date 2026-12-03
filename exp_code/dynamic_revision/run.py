@@ -213,8 +213,15 @@ def main():
     parser.add_argument('--output', type=Path, default=Path('outputs/dynamic-revision-development'))
     parser.add_argument('--batch', action='store_true', help='Explicitly exit after planned cases instead of retaining the model')
     args = parser.parse_args()
-    plan = validate_plan(json.loads(args.plan.read_text(encoding='utf-8')))
-    summary = plan_summary(plan)
+    raw_plan = json.loads(args.plan.read_text(encoding='utf-8'))
+    session_class = ResearchSession
+    if raw_plan.get('protocol') == 'existing-context-updates-v1':
+        from .known_cases import KnownCaseSession, validate_plan as validate_known, plan_summary as known_summary
+        plan, summary = validate_known(raw_plan), known_summary(raw_plan)
+        session_class = KnownCaseSession
+    else:
+        plan = validate_plan(raw_plan)
+        summary = plan_summary(plan)
     if args.validate_only:
         print(json.dumps(summary, indent=2))
         return
@@ -250,9 +257,9 @@ def main():
         timing='Diagnostics, cache hashing, compilation and tracing are not clean throughput measurements'))
     model, params, tokenizer, _ = load_model(args.checkpoint, 1)
     chat = SCSampler(model=model, params=params, tokenizer=tokenizer,
-        cache_length=plan['cache_length'], max_out_length=256, canvas_length=256,
+        cache_length=plan['cache_length'], max_out_length=plan.get('max_new_tokens', 256), canvas_length=256,
         max_denoising_steps=48)
-    resident = ResearchSession(chat, plan, args.output)
+    resident = session_class(chat, plan, args.output)
     successful = [resident.run_case(case_id) for case_id in selected]
     write_json(args.output/'execution_status.json', dict(
         status='planned_cases_finished' if all(successful) else 'case_errors_model_retained',

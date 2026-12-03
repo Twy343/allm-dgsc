@@ -105,10 +105,13 @@ def fork_context(source, target_context, *, mode, policy, snapshot=None, focus=0
     return target
 
 
-def export_branch(engine, folder, *, case_id, seed, tokenizer, target, previous_target=None, focus=0):
+def export_branch(engine, folder, *, case_id, seed, tokenizer, target, previous_target=None, focus=0, scorer=None):
     from pathlib import Path
     from .protocol import score
     import numpy as np
+
+    if scorer is None:
+        scorer = score
 
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=False)
@@ -118,7 +121,7 @@ def export_branch(engine, folder, *, case_id, seed, tokenizer, target, previous_
     summary.update(decoded_canvas=text, scope='canvas0', edits=engine.edits,
         focus_adaptive_stop=stopped,
         stop_reason='adaptive' if stopped else 'cap' if engine.state.step >= engine.sampler.max_denoising_steps else 'paused',
-        semantic_score=score(text, target, previous_target))
+        semantic_score=scorer(text, target, previous_target))
     # Recorder's legacy summary calls a paused export step_cap. Override it.
     summary['stop_reasons'] = json.dumps([summary['stop_reason']])
     (folder/'branch.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n',
@@ -132,7 +135,7 @@ def export_branch(engine, folder, *, case_id, seed, tokenizer, target, previous_
         for event in engine.recorder.events:
             if not event['active'][focus]:
                 continue
-            result = score(tokenizer.decode(np.asarray(event['after'][focus])), target, previous_target)
+            result = scorer(tokenizer.decode(np.asarray(event['after'][focus])), target, previous_target)
             update = next((e for e in engine.edits if e['kind'] == 'prefix_context_update'), None)
             writer.writerow(dict(completed_step=event['step']+1,
                 **{k: result[k] for k in ('parseable', 'correct', 'required_field_accuracy', 'unaffected_field_accuracy')},

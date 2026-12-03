@@ -20,14 +20,14 @@ log="$allm_root/logs/allm-revision-${SLURM_JOB_ID}.log"
 exec > >(tee --output-error=warn -a "$log") 2>&1
 printf 'ALLOCATION_READY job=%s host=%s repo=%s\n' "$SLURM_JOB_ID" "$(hostname)" "$repo_dir"
 nvidia-smi
-python -m exp_code.dynamic_revision.run --plan configs/dynamic_revision_first.json --validate-only || {
+python -m exp_code.dynamic_revision.run --plan configs/dynamic_revision_known.json --validate-only || {
   echo 'CONFIG_VALIDATION_FAILED; allocation retained for diagnosis.'
   exec /bin/bash --noprofile --norc -i
 }
 if python -u -m exp_code.dynamic_revision.run \
-    --plan configs/dynamic_revision_first.json \
+    --plan configs/dynamic_revision_known.json \
     --checkpoint "$allm_root/models/diffusiongemma-26B-A4B-it" \
-    --case inventory --output "outputs/revision-inventory-${SLURM_JOB_ID}"; then
+    --case gsm480_blue_update --output "outputs/revision-known-${SLURM_JOB_ID}"; then
   echo 'Explicit resident-console exit; allocation will end.'
 else
   worker_exit=$?

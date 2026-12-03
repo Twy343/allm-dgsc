@@ -6,11 +6,15 @@ remain unimplemented here.
 
 ## Design
 
+The first GPU pilot now reuses known-correct GSM480/MBPP277 cases and their
+original batches. See [case specifications](../../docs/DIRECTION3_CASES.md) and
+`configs/dynamic_revision_known.json`. Inventory/itinerary/billing remain optional
+development probes, not the queued first experiment.
+
 Test whether new external information updates an existing answer, and whether
-old SC helps revision or preserves stale content. Hand-authored inventory,
-itinerary and billing snapshots provide exact field oracles. Prompts contain
-only the current state, never future snapshots or target answers. These short
-JSON tasks are development checks, not a reasoning benchmark.
+old SC helps revision or preserves stale content. Optional inventory, itinerary
+and billing snapshots provide exact field oracles without future-state leakage.
+These short JSON tasks are development checks, not the first model experiment.
 
 | Mode | State transition |
 | --- | --- |
@@ -32,6 +36,7 @@ does not yet carry a revision branch through a continuous update chain.
 | `context.py` | Full prefix prefill, context-bound forks and trace exports. |
 | `rules.py` | Accepted-token triggers and transactional SC recipes. |
 | `run.py` | One weight load, native/replay gates, paired cases and resident retry console. |
+| `known_cases.py` | Original batch4 task updates, anchor eligibility and task-specific scoring. |
 | `../../configs/dynamic_revision.json` | Three editable snapshot cases. |
 | `../../configs/dynamic_correction_recipe.json` | MBPP277 correction design; hooks only, not an automated model run. |
 
@@ -70,7 +75,7 @@ python -m unittest discover -s tests -p test_dynamic_revision_protocol.py -v
 On an existing GPU allocation in the allm environment:
 
 ```bash
-python -m exp_code.dynamic_revision.run --checkpoint /path/to/diffusiongemma-26B-A4B-it --case inventory --output outputs/revision-inventory-01
+python -m exp_code.dynamic_revision.run --plan configs/dynamic_revision_known.json --checkpoint /path/to/diffusiongemma-26B-A4B-it --case gsm480_blue_update --output outputs/revision-known-01
 ```
 
 Default execution retains weights afterward: `status`, `run CASE_ID`, `quit`.
