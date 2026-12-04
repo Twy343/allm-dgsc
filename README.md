@@ -16,6 +16,11 @@ controls, 31 selected step traces, three figures, and exact execution-source
 provenance. The evidence supports case-level conclusions, not population rates.
 See [method taxonomy](docs/INTERVENTION_TAXONOMY.md) for what counts as an operator.
 
+Direction 2 tested whether relocating self-conditioning probability moves neighboring
+predictions in generated code. The MBPP277 pilot completed five conditions with one
+eligibility skip. The whole-conditional follow-up has no new native intervention
+observations. [Results and evidence](docs/DIRECTION2_RESULTS.md)
+
 ## Layout
 
 ```text
@@ -33,6 +38,7 @@ allm-dgsc/
   results/
     interim_sc_case_study/    Curated midterm evidence, figures and provenance
     intervention_taxonomy/    Operator / region / design-axis condition mapping
+    direction2/               Positional studies, figures and evidence checksums
   docs/
     PROPOSAL_PLAN.md           Shared prerequisites and proposal mapping
     UPSTREAM.md                Source URL, pinned commit, and integration notes
@@ -82,9 +88,10 @@ case archive includes its four-case input batch, prompts, public tests and real
 generated traces for reproducibility; bulk datasets and weights remain external.
 
 Runtime outputs belong in `outputs/`, which is ignored by Git. Selected evidence
-is tracked under `results/`; verify its checksums with
-`python scripts/archive_interim_results.py --verify`. Keep model weights,
-caches, and large tensors out of the repository.
+is tracked under `results/`. Verify the midterm archive with
+`python scripts/archive_interim_results.py --verify`. For the positional studies,
+use the [Direction 2 pilot replay script](scripts/direction2_replay_pilot.py).
+Keep model weights, caches, and large tensors out of the repository.
 
 ## Development Check
 
