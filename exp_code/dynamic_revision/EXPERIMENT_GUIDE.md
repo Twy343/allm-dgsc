@@ -6,10 +6,10 @@ remain unimplemented here.
 
 ## Design
 
-The first GPU pilot now reuses known-correct GSM480/MBPP277 cases and their
-original batches. See [case specifications](../../docs/DIRECTION3_CASES.md) and
-`configs/dynamic_revision_known.json`. Inventory/itinerary/billing remain optional
-development probes, not the queued first experiment.
+The queued suite reuses six known-correct GSM8K/MBPP cases and original batches.
+See [suite design](../../docs/DIRECTION3_SUITE.md) and
+`configs/dynamic_revision_suite.json`. Inventory/itinerary/billing remain
+optional development probes.
 
 Test whether new external information updates an existing answer, and whether
 old SC helps revision or preserves stale content. Optional inventory, itinerary
@@ -25,8 +25,9 @@ Compare fresh generation, unchanged-context continuation/reopening, new prefix
 with old SC, and new prefix with SC reset. Reuse/reset share the same source and
 new KV. Initial active updates occur at steps 2/4; early stops are recorded as
 missed triggers. Reopening resets the noise schedule and may disrupt old text.
-The runner pairs adjacent snapshots from fresh previous-context answers; it
-does not yet carry a revision branch through a continuous update chain.
+The optional JSON runner pairs adjacent snapshots from fresh previous-context
+answers. The known-case suite additionally supports a predeclared context
+reversion during an active branch; it never clears a native stop to force delivery.
 
 ## Code
 

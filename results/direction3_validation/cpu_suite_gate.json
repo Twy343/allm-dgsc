@@ -1,0 +1,28 @@
+{
+  "status": "passed_cpu_integration_only",
+  "tested_commit": "de576fd",
+  "job_id": "14250187",
+  "node": "ins080",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "start": "2026-12-03T23:40:30-05:00",
+  "end": "2026-12-03T23:42:46-05:00",
+  "allocation_elapsed_seconds": 136,
+  "tests": 11,
+  "test_elapsed_seconds": 73.855,
+  "test_file": "tests/test_dynamic_revision_integration.py",
+  "dependencies": {"jax": "0.11.2", "jaxlib": "0.11.2", "flax": "0.12.10", "numpy": "2.5.4"},
+  "local_protocol_oracle_suite_checks": 38,
+  "server_suite_checks": 14,
+  "checks": [
+    "Actual upstream prefill and changed prefix KV/positions",
+    "Active context fork preserves time, RNG and canvas",
+    "Exact same-context state/trace replay",
+    "Candidate swap preserves probability multiset and unedited feedback rows",
+    "Two-pulse mixture and exact repeated branch",
+    "Canvas-only isolation and transactional joint-edit rollback",
+    "Scheduled context reversion uses original KV with preserved time",
+    "Undelivered context reversion is not counted as applied"
+  ],
+  "scope": "Tiny random real JAX model on CPU with fixed token adapter. No full-checkpoint generation, semantic capability or benchmark result."
+}
