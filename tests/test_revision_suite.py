@@ -23,6 +23,15 @@ class RevisionSuiteTests(unittest.TestCase):
         self.assertTrue(all(c['profile']=='coverage' for c in self.plan['cases'][:6]))
         self.assertTrue(all(c['profile']=='mechanism' for c in self.plan['cases'][6:]))
 
+    def test_active_first_plan_only_tests_context_updates(self):
+        plan=json.loads(Path('configs/dynamic_revision_first.json').read_text())
+        summary=plan_summary(plan)
+        self.assertEqual(summary['distinct_prompts'],2)
+        self.assertEqual(summary['branch_requests'],16)
+        for case in plan['cases']:
+            self.assertTrue(all(not c.get('edit') for c in case['conditions']))
+        self.assertTrue(any(c.get('context_schedule') for case in plan['cases'] for c in case['conditions']))
+
     def test_all_historical_sources_pass_the_correct_original_oracle(self):
         data=json.loads(Path('datasets/dynamic_revision/suite_baselines.json').read_text(encoding='utf-8'))
         cases={c['source_case']:c for c in self.plan['cases']}
