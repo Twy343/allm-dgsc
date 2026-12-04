@@ -31,6 +31,7 @@ python -m exp_code.dynamic_revision.run --plan configs/dynamic_revision_context_
 }
 if python -u -m exp_code.dynamic_revision.run \
     --plan configs/dynamic_revision_context_block.json \
+    --model-shards "${ALLM_MODEL_SHARDS:-1}" \
     --checkpoint "$allm_root/models/diffusiongemma-26B-A4B-it" \
     --output "outputs/revision-suite-${SLURM_JOB_ID}"; then
   echo 'Explicit resident-console exit; allocation will end.'

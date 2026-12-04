@@ -18,7 +18,7 @@ class TwoDeviceRevisionTests(integration.ConditionIntegrationTests):
             raise unittest.SkipTest('Requires exactly two devices')
         super().setUpClass()
         rule=kd.sharding.FSDPSharding(min_size_to_shard_mb=0)
-        cls.chat.params=kd.sharding.device_put(cls.chat.params,rule)
+        cls.chat.params=jax.device_put(cls.chat.params,rule(cls.chat.params))
         cls.chat.context_sharding=kd.sharding.REPLICATED
 
     def test_weights_are_physically_sharded_and_cache_replicated(self):
