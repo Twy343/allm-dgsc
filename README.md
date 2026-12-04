@@ -16,6 +16,11 @@ controls, 31 selected step traces, three figures, and exact execution-source
 provenance. The evidence supports case-level conclusions, not population rates.
 See [method taxonomy](docs/INTERVENTION_TAXONOMY.md) for what counts as an operator.
 
+Direction 3 has a [six-case context-update suite](docs/DIRECTION3_SUITE.md):
+coverage controls, SC/canvas interventions and scheduled context reversion,
+using one resident model. Real-checkpoint gates and Direction 3 results remain
+pending. See [execution status](docs/DIRECTION3_RUN.md).
+
 ## Layout
 
 ```text
