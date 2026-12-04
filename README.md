@@ -20,6 +20,10 @@ Direction 2 tested whether relocating self-conditioning probability moves neighb
 predictions in generated code. The MBPP277 pilot completed five conditions with one
 eligibility skip. The whole-conditional follow-up has no new native intervention
 observations. [Results and evidence](docs/DIRECTION2_RESULTS.md)
+Direction 3 has a [six-case context-update suite](docs/DIRECTION3_SUITE.md):
+coverage controls, SC/canvas interventions and scheduled context reversion,
+using one resident model. Real-checkpoint gates and Direction 3 results remain
+pending. See [execution status](docs/DIRECTION3_RUN.md).
 
 ## Layout
 

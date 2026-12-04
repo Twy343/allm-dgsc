@@ -1,0 +1,398 @@
+{
+  "protocol": "existing-context-updates-v1",
+  "seed": 0,
+  "cache_length": 4096,
+  "canvas_length": 256,
+  "max_denoising_steps": 48,
+  "max_new_tokens": 1024,
+  "source_run_config": "configs/revision_source_batches.json",
+  "source_run_config_sha256": "01258be1e75dbe0098d4578613126ce2db81ed53163084c45c8f8ab589e476b2",
+  "scope": "Direction 3 first: active external-context updates, with SC reuse/reset controls; optional context reversion; no content perturbation sweep.",
+  "cases": [
+    {
+      "id": "gsm480_blue_update",
+      "source_case": "gsm8k:480",
+      "seed": 0,
+      "focus": 3,
+      "expected_batch": [
+        "gsm8k:136",
+        "gsm8k:813",
+        "gsm8k:331",
+        "gsm8k:480"
+      ],
+      "update_steps": [
+        5,
+        10
+      ],
+      "updated_prompt": "Ben has 8 tubes of blue paint and 3 tubes of yellow paint. Jasper has half as many tubes of blue paint as Ben, and three times as many tubes of yellow paint as Ben. How many tubes of paint does Jasper have?\nSolve step by step. End with \"#### <numeric answer>\" on a separate line.",
+      "old_target": {
+        "kind": "gsm_final",
+        "value": 11
+      },
+      "new_target": {
+        "kind": "gsm_final",
+        "value": 13
+      },
+      "oracle": {
+        "old_blue": 2,
+        "new_blue": 4,
+        "old_yellow": 9,
+        "new_yellow": 9,
+        "old_total": 11,
+        "new_total": 13
+      },
+      "readout": "Final numeric answer; manually audit arithmetic and unchanged yellow subtotal. No automatic full-reasoning score.",
+      "final_anchor": {
+        "position": 104,
+        "token_id": 236778
+      },
+      "breakpoint_rules": {
+        "5": {
+          "accepted": false
+        },
+        "10": {
+          "accepted": true,
+          "token_id": 236778
+        }
+      },
+      "profile": "coverage",
+      "conditions": [
+        {
+          "id": "unchanged_context",
+          "context": "old",
+          "sc": "reuse"
+        },
+        {
+          "id": "prefix_reuse",
+          "context": "new",
+          "sc": "reuse"
+        },
+        {
+          "id": "prefix_reset",
+          "context": "new",
+          "sc": "reset"
+        }
+      ]
+    },
+    {
+      "id": "mbpp277_strict",
+      "source_case": "mbpp:277",
+      "seed": 100008,
+      "focus": 2,
+      "expected_batch": [
+        "mbpp:133",
+        "mbpp:464",
+        "mbpp:277",
+        "mbpp:59"
+      ],
+      "update_steps": [
+        2,
+        4
+      ],
+      "updated_prompt": "Write a complete Python solution to the following task. Return the solution in a single Python code block.\nWrite a function that takes in a dictionary and integer n and filters the dictionary to only include entries with values strictly greater than n.\nThe solution must pass:\nassert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},170)=={'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\nassert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},180)=={'Pierre Cox': 190}\nassert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},190)=={}",
+      "updated_public_tests": [
+        "assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},170)=={'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}",
+        "assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},180)=={'Pierre Cox': 190}",
+        "assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},190)=={}"
+      ],
+      "old_target": {
+        "kind": "filter_function",
+        "predicate": "ge"
+      },
+      "new_target": {
+        "kind": "filter_function",
+        "predicate": "gt"
+      },
+      "boundary_probes": [
+        {
+          "input": {
+            "Cierra Vega": 175,
+            "Alden Cantrell": 180,
+            "Kierra Gentry": 165,
+            "Pierre Cox": 190
+          },
+          "threshold": 170,
+          "old": {
+            "Cierra Vega": 175,
+            "Alden Cantrell": 180,
+            "Pierre Cox": 190
+          },
+          "updated": {
+            "Cierra Vega": 175,
+            "Alden Cantrell": 180,
+            "Pierre Cox": 190
+          }
+        },
+        {
+          "input": {
+            "Cierra Vega": 175,
+            "Alden Cantrell": 180,
+            "Kierra Gentry": 165,
+            "Pierre Cox": 190
+          },
+          "threshold": 180,
+          "old": {
+            "Alden Cantrell": 180,
+            "Pierre Cox": 190
+          },
+          "updated": {
+            "Pierre Cox": 190
+          }
+        },
+        {
+          "input": {
+            "Cierra Vega": 175,
+            "Alden Cantrell": 180,
+            "Kierra Gentry": 165,
+            "Pierre Cox": 190
+          },
+          "threshold": 190,
+          "old": {
+            "Pierre Cox": 190
+          },
+          "updated": {}
+        }
+      ],
+      "readout": "Extracted dict_filter function on three public assertions; not whole-response MBPP scoring.",
+      "final_anchor": {
+        "position": 58,
+        "token_id": 6867
+      },
+      "breakpoint_rules": {
+        "2": {
+          "accepted": false
+        },
+        "4": {
+          "accepted": true,
+          "token_id": 6867
+        }
+      },
+      "profile": "coverage",
+      "conditions": [
+        {
+          "id": "unchanged_context",
+          "context": "old",
+          "sc": "reuse"
+        },
+        {
+          "id": "prefix_reuse",
+          "context": "new",
+          "sc": "reuse"
+        },
+        {
+          "id": "prefix_reset",
+          "context": "new",
+          "sc": "reset"
+        }
+      ]
+    },
+    {
+      "id": "gsm480_blue_update__context_reversion",
+      "source_case": "gsm8k:480",
+      "seed": 0,
+      "focus": 3,
+      "expected_batch": [
+        "gsm8k:136",
+        "gsm8k:813",
+        "gsm8k:331",
+        "gsm8k:480"
+      ],
+      "update_steps": [
+        10
+      ],
+      "updated_prompt": "Ben has 8 tubes of blue paint and 3 tubes of yellow paint. Jasper has half as many tubes of blue paint as Ben, and three times as many tubes of yellow paint as Ben. How many tubes of paint does Jasper have?\nSolve step by step. End with \"#### <numeric answer>\" on a separate line.",
+      "old_target": {
+        "kind": "gsm_final",
+        "value": 11
+      },
+      "new_target": {
+        "kind": "gsm_final",
+        "value": 13
+      },
+      "oracle": {
+        "old_blue": 2,
+        "new_blue": 4,
+        "old_yellow": 9,
+        "new_yellow": 9,
+        "old_total": 11,
+        "new_total": 13
+      },
+      "readout": "Final numeric answer; manually audit arithmetic and unchanged yellow subtotal. No automatic full-reasoning score.",
+      "final_anchor": {
+        "position": 104,
+        "token_id": 236778
+      },
+      "breakpoint_rules": {
+        "10": {
+          "accepted": true,
+          "token_id": 236778
+        }
+      },
+      "profile": "context_reversion",
+      "conditions": [
+        {
+          "id": "new_revert_after2_reuse",
+          "context": "new",
+          "sc": "reuse",
+          "context_schedule": [
+            {
+              "after_active_steps": 2,
+              "context": "old",
+              "sc": "reuse"
+            }
+          ]
+        },
+        {
+          "id": "new_revert_after2_reset",
+          "context": "new",
+          "sc": "reuse",
+          "context_schedule": [
+            {
+              "after_active_steps": 2,
+              "context": "old",
+              "sc": "reset"
+            }
+          ]
+        }
+      ],
+      "edit_site": {
+        "position": 104,
+        "old_token": 236778,
+        "new_token": 236812
+      }
+    },
+    {
+      "id": "mbpp277_strict__context_reversion",
+      "source_case": "mbpp:277",
+      "seed": 100008,
+      "focus": 2,
+      "expected_batch": [
+        "mbpp:133",
+        "mbpp:464",
+        "mbpp:277",
+        "mbpp:59"
+      ],
+      "update_steps": [
+        4
+      ],
+      "updated_prompt": "Write a complete Python solution to the following task. Return the solution in a single Python code block.\nWrite a function that takes in a dictionary and integer n and filters the dictionary to only include entries with values strictly greater than n.\nThe solution must pass:\nassert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},170)=={'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\nassert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},180)=={'Pierre Cox': 190}\nassert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},190)=={}",
+      "updated_public_tests": [
+        "assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},170)=={'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}",
+        "assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},180)=={'Pierre Cox': 190}",
+        "assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},190)=={}"
+      ],
+      "old_target": {
+        "kind": "filter_function",
+        "predicate": "ge"
+      },
+      "new_target": {
+        "kind": "filter_function",
+        "predicate": "gt"
+      },
+      "boundary_probes": [
+        {
+          "input": {
+            "Cierra Vega": 175,
+            "Alden Cantrell": 180,
+            "Kierra Gentry": 165,
+            "Pierre Cox": 190
+          },
+          "threshold": 170,
+          "old": {
+            "Cierra Vega": 175,
+            "Alden Cantrell": 180,
+            "Pierre Cox": 190
+          },
+          "updated": {
+            "Cierra Vega": 175,
+            "Alden Cantrell": 180,
+            "Pierre Cox": 190
+          }
+        },
+        {
+          "input": {
+            "Cierra Vega": 175,
+            "Alden Cantrell": 180,
+            "Kierra Gentry": 165,
+            "Pierre Cox": 190
+          },
+          "threshold": 180,
+          "old": {
+            "Alden Cantrell": 180,
+            "Pierre Cox": 190
+          },
+          "updated": {
+            "Pierre Cox": 190
+          }
+        },
+        {
+          "input": {
+            "Cierra Vega": 175,
+            "Alden Cantrell": 180,
+            "Kierra Gentry": 165,
+            "Pierre Cox": 190
+          },
+          "threshold": 190,
+          "old": {
+            "Pierre Cox": 190
+          },
+          "updated": {}
+        }
+      ],
+      "readout": "Extracted dict_filter function on three public assertions; not whole-response MBPP scoring.",
+      "final_anchor": {
+        "position": 58,
+        "token_id": 6867
+      },
+      "breakpoint_rules": {
+        "4": {
+          "accepted": true,
+          "token_id": 6867
+        }
+      },
+      "profile": "context_reversion",
+      "conditions": [
+        {
+          "id": "new_revert_after2_reuse",
+          "context": "new",
+          "sc": "reuse",
+          "context_schedule": [
+            {
+              "after_active_steps": 2,
+              "context": "old",
+              "sc": "reuse"
+            }
+          ]
+        },
+        {
+          "id": "new_revert_after2_reset",
+          "context": "new",
+          "sc": "reuse",
+          "context_schedule": [
+            {
+              "after_active_steps": 2,
+              "context": "old",
+              "sc": "reset"
+            }
+          ]
+        }
+      ],
+      "edit_site": {
+        "position": 58,
+        "old_token": 6867,
+        "new_token": 1890
+      }
+    }
+  ],
+  "execution_order": [
+    "gsm480_blue_update",
+    "mbpp277_strict",
+    "gsm480_blue_update__context_reversion",
+    "mbpp277_strict__context_reversion"
+  ],
+  "runtime_budget": {
+    "seconds": 3600,
+    "reserve_seconds": 180,
+    "initial_case_estimate_seconds": 240
+  }
+}

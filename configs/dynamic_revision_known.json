@@ -1,0 +1,154 @@
+{
+  "protocol": "existing-context-updates-v1",
+  "seed": 0,
+  "cache_length": 4096,
+  "canvas_length": 256,
+  "max_denoising_steps": 48,
+  "max_new_tokens": 1024,
+  "source_run_config": "configs/debugger_run.json",
+  "source_run_config_sha256": "a1f94f7b30310126666587645545ca2440ea4e6a380c7e486e326186bec22adc",
+  "scope": "Original batch4/seed; active prefix updates only; historical correctness is not a new checkpoint result.",
+  "cases": [
+    {
+      "id": "gsm480_blue_update",
+      "source_case": "gsm8k:480",
+      "seed": 0,
+      "focus": 3,
+      "expected_batch": [
+        "gsm8k:136",
+        "gsm8k:813",
+        "gsm8k:331",
+        "gsm8k:480"
+      ],
+      "update_steps": [
+        5,
+        10
+      ],
+      "updated_prompt": "Ben has 8 tubes of blue paint and 3 tubes of yellow paint. Jasper has half as many tubes of blue paint as Ben, and three times as many tubes of yellow paint as Ben. How many tubes of paint does Jasper have?\nSolve step by step. End with \"#### <numeric answer>\" on a separate line.",
+      "old_target": {
+        "kind": "gsm_final",
+        "value": 11
+      },
+      "new_target": {
+        "kind": "gsm_final",
+        "value": 13
+      },
+      "oracle": {
+        "old_blue": 2,
+        "new_blue": 4,
+        "old_yellow": 9,
+        "new_yellow": 9,
+        "old_total": 11,
+        "new_total": 13
+      },
+      "readout": "Final numeric answer; manually audit arithmetic and unchanged yellow subtotal. No automatic full-reasoning score.",
+      "final_anchor": {
+        "position": 104,
+        "token_id": 236778
+      },
+      "breakpoint_rules": {
+        "5": {
+          "accepted": false
+        },
+        "10": {
+          "accepted": true,
+          "token_id": 236778
+        }
+      }
+    },
+    {
+      "id": "mbpp277_strict",
+      "source_case": "mbpp:277",
+      "seed": 100008,
+      "focus": 2,
+      "expected_batch": [
+        "mbpp:133",
+        "mbpp:464",
+        "mbpp:277",
+        "mbpp:59"
+      ],
+      "update_steps": [
+        2,
+        4
+      ],
+      "updated_prompt": "Write a complete Python solution to the following task. Return the solution in a single Python code block.\nWrite a function that takes in a dictionary and integer n and filters the dictionary to only include entries with values strictly greater than n.\nThe solution must pass:\nassert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},170)=={'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\nassert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},180)=={'Pierre Cox': 190}\nassert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},190)=={}",
+      "updated_public_tests": [
+        "assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},170)=={'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}",
+        "assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},180)=={'Pierre Cox': 190}",
+        "assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},190)=={}"
+      ],
+      "old_target": {
+        "kind": "filter_function",
+        "predicate": "ge"
+      },
+      "new_target": {
+        "kind": "filter_function",
+        "predicate": "gt"
+      },
+      "boundary_probes": [
+        {
+          "input": {
+            "Cierra Vega": 175,
+            "Alden Cantrell": 180,
+            "Kierra Gentry": 165,
+            "Pierre Cox": 190
+          },
+          "threshold": 170,
+          "old": {
+            "Cierra Vega": 175,
+            "Alden Cantrell": 180,
+            "Pierre Cox": 190
+          },
+          "updated": {
+            "Cierra Vega": 175,
+            "Alden Cantrell": 180,
+            "Pierre Cox": 190
+          }
+        },
+        {
+          "input": {
+            "Cierra Vega": 175,
+            "Alden Cantrell": 180,
+            "Kierra Gentry": 165,
+            "Pierre Cox": 190
+          },
+          "threshold": 180,
+          "old": {
+            "Alden Cantrell": 180,
+            "Pierre Cox": 190
+          },
+          "updated": {
+            "Pierre Cox": 190
+          }
+        },
+        {
+          "input": {
+            "Cierra Vega": 175,
+            "Alden Cantrell": 180,
+            "Kierra Gentry": 165,
+            "Pierre Cox": 190
+          },
+          "threshold": 190,
+          "old": {
+            "Pierre Cox": 190
+          },
+          "updated": {}
+        }
+      ],
+      "readout": "Extracted dict_filter function on three public assertions; not whole-response MBPP scoring.",
+      "final_anchor": {
+        "position": 58,
+        "token_id": 6867
+      },
+      "breakpoint_rules": {
+        "2": {
+          "accepted": false
+        },
+        "4": {
+          "accepted": true,
+          "token_id": 6867
+        }
+      }
+    }
+  ]
+}

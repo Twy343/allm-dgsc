@@ -10,7 +10,10 @@ import json
 from pathlib import Path
 import re
 
-from summarize_debug_session import write_csv
+try:
+    from scripts.summarize_debug_session import write_csv
+except ModuleNotFoundError:
+    from summarize_debug_session import write_csv
 
 
 PATTERN = re.compile(r'\breturn\s*\{[^{}\n]*\bif\s+[A-Za-z_]\w*\s*'
@@ -22,7 +25,9 @@ def _result(status, passed, details=None):
                 test_details=json.dumps(details) if details is not None else '')
 
 
-def function_tests(text):
+def function_tests(text, predicate='ge'):
+    if predicate not in ('ge', 'gt'):
+        raise ValueError('Expected ge or gt predicate')
     match = re.search(r'def dict_filter\([^\n]*\):\n'
                       r'(?:[ \t]+[^\n]*\n|[ \t]*\n)*?[ \t]+return[^\n]*', text)
     if not match:
@@ -51,7 +56,8 @@ def function_tests(text):
                    'Kierra Gentry': 165, 'Pierre Cox': 190}
         results, errors, details = [], [], []
         for threshold in (170, 180, 190):
-            expected = {k: v for k, v in example.items() if v >= threshold}
+            expected = {k: v for k, v in example.items()
+                        if (v >= threshold if predicate == 'ge' else v > threshold)}
             try:
                 actual = namespace['dict_filter'](dict(example), threshold)
                 results.append(actual == expected)

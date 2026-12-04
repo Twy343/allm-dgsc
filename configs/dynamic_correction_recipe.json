@@ -1,0 +1,32 @@
+{
+  "status": "design_and_hooks_only_not_run",
+  "case_id": "mbpp:277",
+  "source_run_config": "configs/debugger_run.json",
+  "scope": "Original batch4, focus2, seed100008. Token positions are specific to that trajectory.",
+  "injection_after_step": 2,
+  "sc_recipe": {
+    "kind": "mix_region",
+    "alpha": 1.0,
+    "rows": [
+      {"position": 46, "weights": {"566": 1.0}},
+      {"position": 50, "weights": {"566": 1.0}},
+      {"position": 57, "weights": {"566": 1.0}}
+    ]
+  },
+  "correction_trigger": {
+    "min_step": 3,
+    "max_step": 8,
+    "accepted_tokens": [
+      {"position": 44, "token_id": 236767},
+      {"position": 46, "token_id": 566},
+      {"position": 48, "token_id": 620},
+      {"position": 50, "token_id": 566},
+      {"position": 57, "token_id": 566}
+    ]
+  },
+  "prefix_addition": "Additional output contract: in dict_filter, name the dictionary-comprehension variables key and value. Use key and value consistently in the returned expression, binding, and predicate. Preserve d, n, and the required >= comparison. Keep the function behavior unchanged.",
+  "interpretation": "Original task has no naming contract; k/v is equivalent code. This is a new requirement, not repair of a pre-existing semantic error. A true contract-violation variant must include the contract before injection and acquire a new baseline/trigger alignment.",
+  "conditions": ["no_correction", "correction_SC_reuse", "correction_SC_reset", "SC_edit_only_without_correction"],
+  "event_at_native_stop": "Record separately; active continuation forbidden. Use an explicitly labelled reopen experiment.",
+  "suffix_condition": "Planned only: reserve a fixed information region; requires validated pre-forward clamping, forced-token traces and stopping policy. Not executed by the current prefix runner."
+}
