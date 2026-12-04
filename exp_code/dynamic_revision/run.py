@@ -80,7 +80,7 @@ def native_gate(chat, context, update_steps, budget=None):
         budget.check('native_call', 120)
     native = chat.sample(context.metadata['rendered_prompts'],
                          rng=context.metadata['seed'], max_new_tokens=engine.sampler.canvas_length,
-                         return_state=True)
+                         return_state=True, sharding=getattr(chat,'context_sharding',None))
     jax.block_until_ready(native.tokens)
     if not np.array_equal(np.asarray(native.tokens)[:, :engine.sampler.canvas_length],
                           np.asarray(engine.state.canvas)):
@@ -217,6 +217,8 @@ def main():
     parser.add_argument('--plan', type=Path, default=Path('configs/dynamic_revision.json'))
     parser.add_argument('--validate-only', action='store_true')
     parser.add_argument('--checkpoint', type=Path)
+    parser.add_argument('--model-shards', type=int, choices=(1,2), default=1,
+                        help='Shard model weights across one or two GPUs on the same node')
     parser.add_argument('--case', action='append', help='Run only these case IDs; repeat flag to select more')
     parser.add_argument('--output', type=Path, default=Path('outputs/dynamic-revision-development'))
     parser.add_argument('--batch', action='store_true', help='Explicitly exit after planned cases instead of retaining the model')
@@ -239,8 +241,8 @@ def main():
     if len(set(selected)) != len(selected) or not set(selected) <= {c['id'] for c in plan['cases']}:
         parser.error('Unknown or duplicate case IDs')
     import jax
-    if jax.default_backend() != 'gpu' or len(jax.devices()) != 1:
-        raise ValueError('Real execution requires one GPU; this script never requests a job')
+    if jax.default_backend() != 'gpu' or len(jax.devices()) != args.model_shards or jax.process_count()!=1:
+        raise ValueError('Requires the declared GPU count on one host; this script never requests a job')
     from exp_code.baselines.model_loading import load_model
     from exp_code.common.sc_sampler import SCSampler
     args.output.mkdir(parents=True, exist_ok=False)
@@ -260,6 +262,7 @@ def main():
         source_files_sha256=source_hashes, python=sys.version,
         dependencies={k: importlib.metadata.version(k) for k in ('jax','jaxlib','flax','numpy')},
         devices=[dict(name=d.device_kind, device=str(d)) for d in jax.devices()],
+        model_shards=args.model_shards, cache_sharding='replicated' if args.model_shards>1 else 'single_device',
         budget=budget.metadata() if budget else None,
         nvidia_smi=gpu, slurm_job_id=os.environ.get('SLURM_JOB_ID'),
         environment={key: os.environ.get(key) for key in (
@@ -267,10 +270,10 @@ def main():
             'XLA_PYTHON_CLIENT_MEM_FRACTION','JAX_COMPILATION_CACHE_DIR')},
         timing='Diagnostics, cache hashing, compilation and tracing are not clean throughput measurements'))
     print('SINGLE_WEIGHT_LOAD_START; checkpoint generation has not started.', flush=True)
-    model, params, tokenizer, _ = load_model(args.checkpoint, 1)
+    model, params, tokenizer, sampling_sharding = load_model(args.checkpoint, args.model_shards)
     chat = SCSampler(model=model, params=params, tokenizer=tokenizer,
         cache_length=plan['cache_length'], max_out_length=plan.get('max_new_tokens', 256), canvas_length=256,
-        max_denoising_steps=48)
+        max_denoising_steps=48, context_sharding=sampling_sharding)
     resident = session_class(chat, plan, args.output, budget=budget)
     successful = []
     for case_id in selected:

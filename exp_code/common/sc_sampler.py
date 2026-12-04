@@ -54,6 +54,7 @@ class SCDiffusionSampler(_sampler.DiffusionSampler):
 
 @dataclasses.dataclass(frozen=True, kw_only=True)
 class SCSampler(_chat_sampler.Sampler):
+  context_sharding: Any = dataclasses.field(default=None, repr=False)
   sc_mode: SelfConditioningMode = SelfConditioningMode()
   entropy_callback: Any = dataclasses.field(default=None, repr=False)
 

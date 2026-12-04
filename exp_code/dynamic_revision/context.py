@@ -32,15 +32,16 @@ def prepare_context(chat, prompts, seed):
     import dialog
     from gemma.gm.text import _prefill, _sampler
     from exp_code.common.canvas_debugger import CanvasDebugger
+    sharding = getattr(chat, 'context_sharding', None)
 
     rendered = [dialog.Conversation(dialog.User(p)).as_text(format=chat.tokenizer.FORMAT)
                 for p in prompts]
     inputs = chat._get_inputs(prompt=rendered, images=None, add_bos=True,
-                              has_batch_dim=True, sharding=None)
+                              has_batch_dim=True, sharding=sharding)
     started = time.perf_counter()
     initial = _prefill.prefill(model=chat.model, params=chat.params, input=inputs,
         last_state=None, cache_length=chat.cache_length, pad_length=chat.pad_length,
-        rng=_sampler._normalize_rng(seed), sharding=None,
+        rng=_sampler._normalize_rng(seed), sharding=sharding,
         max_out_length=chat.max_out_length)
     jax.block_until_ready(initial.cache)
     prefill_seconds = time.perf_counter() - started
