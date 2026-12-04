@@ -1,6 +1,6 @@
 # Direction 3: checkpoint execution
 
-Updated December 3, 2026. **Expanded suite passed CPU validation; GPU execution
+Updated December 4, 2026. **Expanded suite passed CPU validation; GPU execution
 is pending. No checkpoint generation yet.** See [suite design](DIRECTION3_SUITE.md).
 
 - Job: `14243614`, one GPU, planned one-hour suite, `short,burst`, allowed
@@ -12,10 +12,13 @@ is pending. No checkpoint generation yet.** See [suite design](DIRECTION3_SUITE.
 - The initial inventory plan was replaced before allocation. The first case is
   now GSM480 with its original batch4/seed0: Ben's blue tubes4 to8, Jasper's
   blue subtotal2 to4, yellow subtotal stays9, final11 to13.
-- Active plan: `configs/dynamic_revision_first.json`, prioritizing two context
-  updates (math and code), early/late reuse/reset controls, then context reversion.
-  Sixteen conditional branch requests; no SC content-perturbation sweep.
-  See [first block](DIRECTION3_FIRST.md). The larger suite is retained for later.
+- Active plan: `configs/dynamic_revision_context_block.json`: six context-update
+  cases, early/late reuse/reset controls, then context reversion on math/code.
+  Forty conditional branch requests; no SC content-perturbation sweep.
+  GSM480 and MBPP277 run first. One process loads weights once and progresses
+  automatically through eligible cases. Budget or failed gates save a pending
+  manifest and retain the console; completion within one allocation is not assured.
+  Suffix infilling and induced-error/correction sequences remain follow-ups.
 - Thirty-eight local protocol/oracle/suite checks pass. Server CPU job
   `14250187` completed with exit0 on ins080: eleven real tiny-model integration
   tests passed, including context reversion, repeated pulses and rollback.

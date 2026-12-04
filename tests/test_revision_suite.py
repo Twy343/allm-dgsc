@@ -32,6 +32,14 @@ class RevisionSuiteTests(unittest.TestCase):
             self.assertTrue(all(not c.get('edit') for c in case['conditions']))
         self.assertTrue(any(c.get('context_schedule') for case in plan['cases'] for c in case['conditions']))
 
+    def test_full_context_block_covers_six_cases_without_content_sweep(self):
+        plan=json.loads(Path('configs/dynamic_revision_context_block.json').read_text())
+        summary=plan_summary(plan)
+        self.assertEqual(summary['distinct_prompts'],6)
+        self.assertEqual(summary['branch_requests'],40)
+        self.assertEqual(plan['execution_order'][:2],['gsm480_blue_update','mbpp277_strict'])
+        self.assertTrue(all(not c.get('edit') for case in plan['cases'] for c in case['conditions']))
+
     def test_all_historical_sources_pass_the_correct_original_oracle(self):
         data=json.loads(Path('datasets/dynamic_revision/suite_baselines.json').read_text(encoding='utf-8'))
         cases={c['source_case']:c for c in self.plan['cases']}
