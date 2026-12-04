@@ -3,7 +3,7 @@
 Updated December 4, 2026. **Expanded suite passed CPU validation; GPU execution
 is pending. No checkpoint generation yet.** See [suite design](DIRECTION3_SUITE.md).
 
-- Job: `14243614`, one GPU, planned one-hour suite, `short,burst`, allowed
+- Job: `14243614`, one GPU, maximum two-hour block, `short,burst`, allowed
   `burst_interactive` QoS; PRO 6000 or H100 only.
 - Before releasing the request, both PRO 6000 nodes were drained and all six
   H100 GPUs allocated. Queue estimates can change; they are not start promises.
@@ -13,8 +13,10 @@ is pending. No checkpoint generation yet.** See [suite design](DIRECTION3_SUITE.
   now GSM480 with its original batch4/seed0: Ben's blue tubes4 to8, Jasper's
   blue subtotal2 to4, yellow subtotal stays9, final11 to13.
 - Active plan: `configs/dynamic_revision_context_block.json`: six context-update
-  cases, early/late reuse/reset controls, then context reversion on math/code.
-  Forty conditional branch requests; no SC content-perturbation sweep.
+  cases, early/late reuse/reset controls, then paired SC/canvas interventions
+  under old/new prefixes and context reversion on math/code.
+  Ninety conditional branch requests, not independent samples. These test
+  Direction 3 context/SC interaction; Direction 1/2 benchmarks are not rerun.
   GSM480 and MBPP277 run first. One process loads weights once and progresses
   automatically through eligible cases. Budget or failed gates save a pending
   manifest and retain the console; completion within one allocation is not assured.

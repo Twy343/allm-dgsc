@@ -42,7 +42,8 @@ shifts are outside this execution block.
 
 ## Execution and evidence
 
-One one-hour allocation, one weight load; reserve three minutes for saving.
+The active first-round config is `configs/dynamic_revision_context_block.json`:
+one allocation of at most two hours, one weight load; reserve three minutes for saving.
 Checkpoint gates run before interventions. Results are saved after each branch,
 with raw step/token CSV, context identity, actual intervention delivery,
 requirement scores, stopping status and source/checkpoint identities. Timing

@@ -7,7 +7,7 @@
   "max_new_tokens": 1024,
   "source_run_config": "configs/revision_source_batches.json",
   "source_run_config_sha256": "01258be1e75dbe0098d4578613126ce2db81ed53163084c45c8f8ab589e476b2",
-  "scope": "Direction 3 context-update block: six source prompts, early/late prefix updates, SC reuse/reset controls, and two context-reversion profiles; no content-perturbation sweep.",
+  "scope": "Direction 3 first-round matrix: context updates on six prompts, paired SC/canvas controls under old/new context, and scheduled context reversion; no Direction 1/2 benchmark rerun.",
   "cases": [
     {
       "id": "gsm480_blue_update",
@@ -363,7 +363,7 @@
       ]
     },
     {
-      "id": "gsm480_blue_update__context_reversion",
+      "id": "gsm480_blue_update__deep",
       "source_case": "gsm8k:480",
       "seed": 0,
       "focus": 3,
@@ -404,8 +404,223 @@
           "token_id": 236778
         }
       },
-      "profile": "context_reversion",
+      "profile": "mechanism",
       "conditions": [
+        {
+          "id": "old_reuse",
+          "context": "old",
+          "sc": "reuse"
+        },
+        {
+          "id": "old_reset",
+          "context": "old",
+          "sc": "reset"
+        },
+        {
+          "id": "new_reuse",
+          "context": "new",
+          "sc": "reuse"
+        },
+        {
+          "id": "new_reset",
+          "context": "new",
+          "sc": "reset"
+        },
+        {
+          "id": "old_target_zero",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "zero",
+            "scope": "target"
+          }
+        },
+        {
+          "id": "old_window_zero",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "zero",
+            "scope": "window"
+          }
+        },
+        {
+          "id": "old_distant_zero",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "zero",
+            "scope": "distant"
+          }
+        },
+        {
+          "id": "old_candidate_swap",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "swap"
+          }
+        },
+        {
+          "id": "old_new_mix_half",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "mix",
+            "toward": "new",
+            "alpha": 0.5
+          }
+        },
+        {
+          "id": "old_new_mix_full",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "mix",
+            "toward": "new",
+            "alpha": 1.0
+          }
+        },
+        {
+          "id": "old_old_mix_full",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "mix",
+            "toward": "old",
+            "alpha": 1.0
+          }
+        },
+        {
+          "id": "old_new_mix_repeat2",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "mix",
+            "toward": "new",
+            "alpha": 1.0,
+            "pulses": 2
+          }
+        },
+        {
+          "id": "old_canvas_new",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "canvas"
+          }
+        },
+        {
+          "id": "old_joint_new",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "joint",
+            "alpha": 1.0
+          }
+        },
+        {
+          "id": "new_target_zero",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "zero",
+            "scope": "target"
+          }
+        },
+        {
+          "id": "new_window_zero",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "zero",
+            "scope": "window"
+          }
+        },
+        {
+          "id": "new_distant_zero",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "zero",
+            "scope": "distant"
+          }
+        },
+        {
+          "id": "new_candidate_swap",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "swap"
+          }
+        },
+        {
+          "id": "new_new_mix_half",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "mix",
+            "toward": "new",
+            "alpha": 0.5
+          }
+        },
+        {
+          "id": "new_new_mix_full",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "mix",
+            "toward": "new",
+            "alpha": 1.0
+          }
+        },
+        {
+          "id": "new_old_mix_full",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "mix",
+            "toward": "old",
+            "alpha": 1.0
+          }
+        },
+        {
+          "id": "new_new_mix_repeat2",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "mix",
+            "toward": "new",
+            "alpha": 1.0,
+            "pulses": 2
+          }
+        },
+        {
+          "id": "new_canvas_new",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "canvas"
+          }
+        },
+        {
+          "id": "new_joint_new",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "joint",
+            "alpha": 1.0
+          }
+        },
+        {
+          "id": "new_candidate_swap_repeat",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "swap"
+          },
+          "repeat_of": "new_candidate_swap"
+        },
         {
           "id": "new_revert_after2_reuse",
           "context": "new",
@@ -438,7 +653,7 @@
       }
     },
     {
-      "id": "mbpp277_strict__context_reversion",
+      "id": "mbpp277_strict__deep",
       "source_case": "mbpp:277",
       "seed": 100008,
       "focus": 2,
@@ -526,8 +741,223 @@
           "token_id": 6867
         }
       },
-      "profile": "context_reversion",
+      "profile": "mechanism",
       "conditions": [
+        {
+          "id": "old_reuse",
+          "context": "old",
+          "sc": "reuse"
+        },
+        {
+          "id": "old_reset",
+          "context": "old",
+          "sc": "reset"
+        },
+        {
+          "id": "new_reuse",
+          "context": "new",
+          "sc": "reuse"
+        },
+        {
+          "id": "new_reset",
+          "context": "new",
+          "sc": "reset"
+        },
+        {
+          "id": "old_target_zero",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "zero",
+            "scope": "target"
+          }
+        },
+        {
+          "id": "old_window_zero",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "zero",
+            "scope": "window"
+          }
+        },
+        {
+          "id": "old_distant_zero",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "zero",
+            "scope": "distant"
+          }
+        },
+        {
+          "id": "old_candidate_swap",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "swap"
+          }
+        },
+        {
+          "id": "old_new_mix_half",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "mix",
+            "toward": "new",
+            "alpha": 0.5
+          }
+        },
+        {
+          "id": "old_new_mix_full",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "mix",
+            "toward": "new",
+            "alpha": 1.0
+          }
+        },
+        {
+          "id": "old_old_mix_full",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "mix",
+            "toward": "old",
+            "alpha": 1.0
+          }
+        },
+        {
+          "id": "old_new_mix_repeat2",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "mix",
+            "toward": "new",
+            "alpha": 1.0,
+            "pulses": 2
+          }
+        },
+        {
+          "id": "old_canvas_new",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "canvas"
+          }
+        },
+        {
+          "id": "old_joint_new",
+          "context": "old",
+          "sc": "reuse",
+          "edit": {
+            "kind": "joint",
+            "alpha": 1.0
+          }
+        },
+        {
+          "id": "new_target_zero",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "zero",
+            "scope": "target"
+          }
+        },
+        {
+          "id": "new_window_zero",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "zero",
+            "scope": "window"
+          }
+        },
+        {
+          "id": "new_distant_zero",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "zero",
+            "scope": "distant"
+          }
+        },
+        {
+          "id": "new_candidate_swap",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "swap"
+          }
+        },
+        {
+          "id": "new_new_mix_half",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "mix",
+            "toward": "new",
+            "alpha": 0.5
+          }
+        },
+        {
+          "id": "new_new_mix_full",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "mix",
+            "toward": "new",
+            "alpha": 1.0
+          }
+        },
+        {
+          "id": "new_old_mix_full",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "mix",
+            "toward": "old",
+            "alpha": 1.0
+          }
+        },
+        {
+          "id": "new_new_mix_repeat2",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "mix",
+            "toward": "new",
+            "alpha": 1.0,
+            "pulses": 2
+          }
+        },
+        {
+          "id": "new_canvas_new",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "canvas"
+          }
+        },
+        {
+          "id": "new_joint_new",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "joint",
+            "alpha": 1.0
+          }
+        },
+        {
+          "id": "new_candidate_swap_repeat",
+          "context": "new",
+          "sc": "reuse",
+          "edit": {
+            "kind": "swap"
+          },
+          "repeat_of": "new_candidate_swap"
+        },
         {
           "id": "new_revert_after2_reuse",
           "context": "new",
@@ -567,11 +997,11 @@
     "gsm813_stock",
     "gsm29_price",
     "mbpp19_unique",
-    "gsm480_blue_update__context_reversion",
-    "mbpp277_strict__context_reversion"
+    "gsm480_blue_update__deep",
+    "mbpp277_strict__deep"
   ],
   "runtime_budget": {
-    "seconds": 3600,
+    "seconds": 7200,
     "reserve_seconds": 180,
     "initial_case_estimate_seconds": 240
   }
