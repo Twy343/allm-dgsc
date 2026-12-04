@@ -58,19 +58,26 @@ def engine_signature(engine):
     return hashed.hexdigest()
 
 
-def native_gate(chat, context, update_steps):
+def native_gate(chat, context, update_steps, budget=None):
     """Actual native parity AND restored full-state/trace identity, or fail."""
     import jax
     import numpy as np
 
     engine = context.engine
+    def advance(stop):
+        while engine.state.step < stop and not engine.finished:
+            if budget:
+                budget.check('step', 10)
+            engine.step()
     engine.save('start')
     for step in update_steps:
-        engine.until(step)
+        advance(step)
         if not engine.finished:
             engine.save('t'+str(step))
-    engine.run()
+    advance(engine.sampler.max_denoising_steps)
     engine.save('end')
+    if budget:
+        budget.check('native_call', 120)
     native = chat.sample(context.metadata['rendered_prompts'],
                          rng=context.metadata['seed'], max_new_tokens=engine.sampler.canvas_length,
                          return_state=True)
@@ -81,7 +88,7 @@ def native_gate(chat, context, update_steps):
     del native
     original = engine_signature(engine)
     engine.restore('start')
-    engine.run()
+    advance(engine.sampler.max_denoising_steps)
     repeated = engine_signature(engine)
     engine.restore('end')
     if original != repeated:
@@ -93,12 +100,13 @@ def native_gate(chat, context, update_steps):
 class ResearchSession(cmd.Cmd):
     prompt = '(revision model resident) '
 
-    def __init__(self, chat, plan, output):
+    def __init__(self, chat, plan, output, budget=None):
         super().__init__()
         self.chat, self.plan, self.output = chat, plan, output
         self.cases = {case['id']: case for case in plan['cases']}
         self.attempts = {}
         self.last_engine = None
+        self.budget = budget
 
     def run_case(self, case_id):
         from .context import prepare_context, fork_context, export_branch
@@ -227,7 +235,7 @@ def main():
         return
     if args.checkpoint is None:
         parser.error('--checkpoint required for GPU execution; use --validate-only for configuration checks')
-    selected = args.case or [plan['cases'][0]['id']]
+    selected = args.case or plan.get('execution_order', [plan['cases'][0]['id']])
     if len(set(selected)) != len(selected) or not set(selected) <= {c['id'] for c in plan['cases']}:
         parser.error('Unknown or duplicate case IDs')
     import jax
@@ -241,6 +249,8 @@ def main():
     manifest = json.loads((args.checkpoint/'verified-manifest.json').read_text(encoding='utf-8'))
     if digest_manifest_files(manifest['files']) != manifest['sha256']:
         raise ValueError('Checkpoint manifest digest mismatch')
+    from .budget import RuntimeBudget
+    budget = RuntimeBudget.from_settings(plan['runtime_budget']) if plan.get('runtime_budget') else None
     gpu = subprocess.run(['nvidia-smi', '--query-gpu=name,uuid,driver_version,memory.total',
         '--format=csv,noheader'], capture_output=True, text=True, timeout=15, check=True).stdout.strip()
     write_json(args.output/'session.json', dict(protocol=summary, plan=plan,
@@ -250,6 +260,7 @@ def main():
         source_files_sha256=source_hashes, python=sys.version,
         dependencies={k: importlib.metadata.version(k) for k in ('jax','jaxlib','flax','numpy')},
         devices=[dict(name=d.device_kind, device=str(d)) for d in jax.devices()],
+        budget=budget.metadata() if budget else None,
         nvidia_smi=gpu, slurm_job_id=os.environ.get('SLURM_JOB_ID'),
         environment={key: os.environ.get(key) for key in (
             'CUDA_VISIBLE_DEVICES','JAX_PLATFORMS','XLA_FLAGS','XLA_PYTHON_CLIENT_PREALLOCATE',
@@ -260,13 +271,20 @@ def main():
     chat = SCSampler(model=model, params=params, tokenizer=tokenizer,
         cache_length=plan['cache_length'], max_out_length=plan.get('max_new_tokens', 256), canvas_length=256,
         max_denoising_steps=48)
-    resident = session_class(chat, plan, args.output)
-    successful = [resident.run_case(case_id) for case_id in selected]
+    resident = session_class(chat, plan, args.output, budget=budget)
+    successful = []
+    for case_id in selected:
+        successful.append(resident.run_case(case_id))
+        if getattr(resident, 'deferred', False) or getattr(resident, 'blocked', False):
+            break
+    pending = selected[len(successful):]
     write_json(args.output/'execution_status.json', dict(
-        status='planned_cases_finished' if all(successful) else 'case_errors_model_retained',
-        case_status=dict(zip(selected, successful)), model_executed=True,
+        status='deferred' if pending or getattr(resident,'deferred',False) else 'planned_cases_finished' if all(successful) else 'case_errors_model_retained',
+        case_status=dict(zip(selected, successful)), pending=pending,
+        pending_conditions=getattr(resident,'todo',{}),
+        outcomes=getattr(resident,'case_outcomes',{}), model_executed=True,
         interpretation='Inspect each eligibility record; finished is not successful revision.'))
-    if args.batch and not all(successful):
+    if args.batch and (pending or not all(successful)):
         raise SystemExit(1)
     if not args.batch:
         while True:

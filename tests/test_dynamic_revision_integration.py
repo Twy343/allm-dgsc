@@ -13,8 +13,10 @@ from gemma import gm
 from gemma.diffusion import _models, _sampler
 from gemma.gm.nn.gemma4 import _config, _modules
 from gemma.gm.utils import _types
+from unittest import mock
 
 from exp_code.dynamic_revision.context import array_hash, fork_context, prepare_context
+from exp_code.dynamic_revision.conditions import advance_branch, apply_condition_edit
 
 
 class TinyChat:
@@ -90,5 +92,88 @@ class RevisionIntegrationTests(unittest.TestCase):
                 np.testing.assert_array_equal(a[key], b[key])
 
 
-if __name__ == '__main__':
-    unittest.main()
+class WideTinyChat(TinyChat):
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.cache_length,self.max_out_length=512,256
+
+    def _initialize_sampler_loop(self,sampling):
+        return _sampler.DiffusionSampler(model=self.model,end_tokens=(),forbidden_tokens=(),
+            sampling=None,cache_length=512,special_tokens=None,canvas_length=256,
+            max_denoising_steps=4,text_vocab_size=32)
+
+
+class ConditionIntegrationTests(RevisionIntegrationTests):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.chat=WideTinyChat(cls.chat.model,cls.chat.params,cls.chat.config)
+
+    def branch(self,step=1):
+        original=prepare_context(self.chat,['original'],11)
+        updated=prepare_context(self.chat,['updated'],11)
+        original.engine.until(step);original.engine.save('base')
+        engine=fork_context(original.engine,updated,mode='active',policy='reuse',snapshot='base')
+        engine.edits[-1]['context_label']='new'
+        return original,updated,engine
+
+    def test_swap_preserves_entropy_and_changes_only_one_feedback_row(self):
+        _,_,engine=self.branch()
+        before=engine.state
+        condition=dict(context='new',sc='reuse',edit=dict(kind='swap'))
+        case=dict(edit_site=dict(position=1,old_token=2,new_token=4))
+        apply_condition_edit(engine,case,condition,0)
+        np.testing.assert_array_equal(engine.state.canvas,before.canvas)
+        np.testing.assert_array_equal(jax.random.key_data(engine.state.rng),jax.random.key_data(before.rng))
+        np.testing.assert_array_equal(engine.state.sc_embeddings[:,2:],before.sc_embeddings[:,2:])
+        a=jax.nn.softmax(before.sc_logits[0,1].astype(jnp.float32))
+        b=jax.nn.softmax(engine.state.sc_logits[0,1].astype(jnp.float32))
+        np.testing.assert_allclose(np.sort(a),np.sort(b),rtol=0,atol=1e-7)
+
+    def test_two_pulses_and_repeat_have_exact_state_and_trace(self):
+        original,updated,first=self.branch()
+        case=dict(edit_site=dict(position=1,old_token=2,new_token=4))
+        condition=dict(context='new',sc='reuse',edit=dict(kind='mix',toward='new',alpha=.5,pulses=2))
+        first,delivery=advance_branch(first,case,condition,0)
+        second=fork_context(original.engine,updated,mode='active',policy='reuse',snapshot='base')
+        second,_=advance_branch(second,case,condition,0)
+        self.assertEqual(delivery['applied_pulses'],2)
+        for field in ('canvas','sc_embeddings','sc_logits','done'):
+            np.testing.assert_array_equal(getattr(first.state,field),getattr(second.state,field))
+        for a,b in zip(first.recorder.events,second.recorder.events,strict=True):
+            np.testing.assert_array_equal(a['after'],b['after'])
+
+    def test_canvas_and_joint_edit_roll_back_on_failed_second_operation(self):
+        _,_,engine=self.branch()
+        case=dict(edit_site=dict(position=1,old_token=2,new_token=4))
+        before=engine.state;edits=list(engine.edits)
+        with mock.patch.object(engine,'change_canvas',side_effect=ValueError('controlled failure')):
+            with self.assertRaises(ValueError):
+                apply_condition_edit(engine,case,dict(edit=dict(kind='joint',alpha=1.)),0)
+        self.assertIs(engine.state,before)
+        self.assertEqual(engine.edits,edits)
+        apply_condition_edit(engine,case,dict(edit=dict(kind='canvas')),0)
+        self.assertEqual(int(engine.state.canvas[0,1]),4)
+        np.testing.assert_array_equal(engine.state.sc_embeddings,before.sc_embeddings)
+        self.assertIs(engine.state.rng,before.rng)
+
+    def test_declared_context_reversion_uses_original_kv_and_keeps_time(self):
+        original,updated,engine=self.branch()
+        condition=dict(context='new',sc='reuse',context_schedule=[dict(after_active_steps=2,context='old',sc='reset')])
+        engine,delivery=advance_branch(engine,{},condition,0,contexts={'old':original,'new':updated})
+        self.assertTrue(delivery['context_schedule_complete'])
+        self.assertEqual(delivery['final_context'],'old')
+        self.assertIs(engine.cache,original.engine.cache)
+        self.assertEqual(engine.state.step,4)
+        self.assertEqual(engine.recorder.events[-1]['position_offsets'].tolist(),[3])
+
+    def test_late_reversion_is_not_claimed_when_schedule_ends_first(self):
+        original,updated,engine=self.branch(step=3)
+        condition=dict(context='new',sc='reuse',context_schedule=[dict(after_active_steps=2,context='old',sc='reuse')])
+        _,delivery=advance_branch(engine,{},condition,0,contexts={'old':original,'new':updated})
+        self.assertFalse(delivery['context_schedule_complete'])
+        self.assertEqual(delivery['final_context'],'new')
+        self.assertEqual(delivery['applied_context_switches'],[])
+
+
+if __name__ == '__main__':unittest.main()

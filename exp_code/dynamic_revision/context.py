@@ -105,7 +105,7 @@ def fork_context(source, target_context, *, mode, policy, snapshot=None, focus=0
     return target
 
 
-def export_branch(engine, folder, *, case_id, seed, tokenizer, target, previous_target=None, focus=0, scorer=None):
+def export_branch(engine, folder, *, case_id, seed, tokenizer, target, previous_target=None, focus=0, scorer=None, targets_by_context=None):
     from pathlib import Path
     from .protocol import score
     import numpy as np
@@ -130,15 +130,21 @@ def export_branch(engine, folder, *, case_id, seed, tokenizer, target, previous_
     import csv
     with (folder/'semantic_steps.csv').open('w', encoding='utf-8-sig', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=['completed_step', 'parseable', 'correct',
-            'required_field_accuracy', 'unaffected_field_accuracy', 'context_phase', 'answer_json'])
+            'required_field_accuracy', 'unaffected_field_accuracy', 'context_phase',
+            'context_label','prefix_kv_sha256','answer_json'])
         writer.writeheader()
         for event in engine.recorder.events:
             if not event['active'][focus]:
                 continue
-            result = scorer(tokenizer.decode(np.asarray(event['after'][focus])), target, previous_target)
-            update = next((e for e in engine.edits if e['kind'] == 'prefix_context_update'), None)
+            updates=[e for e in engine.edits if e['kind']=='prefix_context_update']
+            applicable=[e for e in updates if e['first_affected_step'] <= event['step']+1]
+            update=applicable[-1] if applicable else None
+            label=update.get('context_label','current') if update else 'old' if updates else 'current'
+            step_target=(targets_by_context or {}).get(label,target)
+            result = scorer(tokenizer.decode(np.asarray(event['after'][focus])), step_target, previous_target)
             writer.writerow(dict(completed_step=event['step']+1,
                 **{k: result[k] for k in ('parseable', 'correct', 'required_field_accuracy', 'unaffected_field_accuracy')},
-                context_phase='before_update' if update and event['step']+1 < update['first_affected_step'] else 'current_context',
+                context_phase='before_update' if updates and update is None else 'current_context',
+                context_label=label,prefix_kv_sha256=update['target_prefix_kv_sha256'] if update else None,
                 answer_json=json.dumps(result['answer'], ensure_ascii=False)))
     return summary

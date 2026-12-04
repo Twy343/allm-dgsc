@@ -7,9 +7,12 @@ from pathlib import Path
 import re
 import time
 import traceback
+from types import SimpleNamespace
 
 from exp_code.common.debug_config import resolve_batch
 from exp_code.baselines.scoring import score_gsm8k
+from .conditions import validate_conditions, advance_branch
+from .budget import BudgetStop
 
 
 def validate_plan(plan):
@@ -44,8 +47,20 @@ def validate_plan(plan):
             elif target['kind'] == 'filter_function':
                 if target['predicate'] not in ('ge', 'gt'):
                     raise ValueError('Unknown filter predicate')
+            elif target['kind'] == 'duplicate_function':
+                if type(target['unique']) is not bool:
+                    raise ValueError('Duplicate oracle requires a Boolean contract')
             else:
                 raise ValueError('Unknown scoring kind')
+        if case.get('final_anchor'):
+            anchor = case['final_anchor']
+            if not 0 <= anchor['position'] < 256:
+                raise ValueError('Anchor outside canvas')
+            if any(str(t) not in case['breakpoint_rules'] for t in case['update_steps']):
+                raise ValueError('Missing breakpoint rule')
+        validate_conditions(case)
+    if plan.get('execution_order') and (len(plan['execution_order']) != len(ids) or set(plan['execution_order']) != set(ids)):
+        raise ValueError('Execution order must cover each profile exactly once')
     return plan
 
 
@@ -63,12 +78,17 @@ def score(text, target, previous_target=None):
         result = score_gsm8k(text, '#### '+str(target['value']))
         answer, parseable = result['prediction'], result['status'] == 'ok'
         correct, details = result['passed'], result
-    else:
+    elif target['kind'] == 'filter_function':
         from scripts.review_filter_operator import function_tests
         result = function_tests(text, predicate=target['predicate'])
         status = result['function_only_status']
         parseable = status == 'tested' or status.startswith('runtime_failure:')
         correct = parseable and result['tests_passed'] == result['tests_total']
+        answer, details = None, result
+    else:
+        from .duplicate_score import evaluate
+        result = evaluate(text, unique=target['unique'])
+        correct, parseable = result['correct'], result['parseable']
         answer, details = None, result
     return dict(correct=bool(correct), parseable=parseable, answer=answer,
                 required_field_accuracy=None, unaffected_field_accuracy=None,
@@ -81,16 +101,21 @@ def plan_summary(plan):
         protocol=plan['protocol'], cases=[{key: case[key] for key in (
             'id','source_case','seed','focus','update_steps','old_target','new_target')}
             for case in plan['cases']],
-        scope='Original batch4; active updates only. Historical baselines do not substitute for fresh gates.')
+        distinct_prompts=len({c['source_case'] for c in plan['cases']}),
+        branch_requests=sum(len(c.get('conditions',[]))*len(c['update_steps']) for c in plan['cases']),
+        execution_order=plan.get('execution_order',[]),
+        scope='Original batch4; active updates only. Profiles/configurations are not independent prompts.')
 
 
 def breakpoint_check(case, source, snapshot):
     focus = case['focus']
     state, events = source.snapshots[snapshot][:2]
-    anchor = case['final_anchor']
-    pos = anchor['position']
     if bool(state.done[focus]):
         return dict(eligible=False, reason='focus_already_stopped')
+    anchor = case.get('final_anchor')
+    if not anchor:
+        return dict(eligible=True, reason='fixed_clock; no semantic acceptance claim')
+    pos = anchor['position']
     if int(source.state.canvas[focus, pos]) != anchor['token_id']:
         return dict(eligible=False, reason='final_anchor_moved; re-alignment needs a new design')
     rule = case['breakpoint_rules'][str(state.step)]
@@ -105,89 +130,240 @@ from .run import ResearchSession, native_gate, engine_signature, write_json
 
 
 class KnownCaseSession(ResearchSession):
-    """Same resident console, original batches and task-specific scoring."""
+    """Coverage then mechanism profiles, one model and at most one cached source."""
+    def __init__(self, chat, plan, output, budget=None):
+        super().__init__(chat, plan, output, budget)
+        from .journal import ResultJournal
+        from .protocol import digest
+        self.journal = ResultJournal(output)
+        self.case_outcomes = {}
+        self.deferred = self.blocked = False
+        self.source_cache = None
+        self.todo = {c['id']:[dict(step=t,condition=k['id']) for t in c['update_steps']
+                             for k in self._conditions(c)] for c in self.cases.values()}
+        session = output/'session.json'
+        self.run_identity = digest(json.loads(session.read_text(encoding='utf-8')) if session.exists() else plan)
+
+    @staticmethod
+    def _conditions(case):
+        return case.get('conditions') or [dict(id='unchanged_context',context='old',sc='reuse'),
+            dict(id='prefix_reuse',context='new',sc='reuse'),dict(id='prefix_reset',context='new',sc='reset')]
+
+    def _save_queue(self):
+        write_json(self.output/'queue_state.json',dict(outcomes=self.case_outcomes,pending=self.todo,
+            blocked=self.blocked,deferred=self.deferred,budget=self.budget.metadata() if self.budget else None))
+
+    def _finished_task(self,case_id,step,name=None):
+        self.todo[case_id]=[r for r in self.todo[case_id]
+            if not(r['step']==step and (name is None or r['condition']==name))]
+        self._save_queue()
+
+    def _check(self, phase, estimate):
+        if self.budget:
+            self.budget.check(phase, estimate)
+
+    def _observe(self, phase, started):
+        if self.budget:
+            self.budget.observe(phase, time.perf_counter()-started)
+
+    def _original(self, case, prompts):
+        from .protocol import digest
+        from .context import prepare_context
+        key = digest(dict(prompts=prompts, seed=case['seed']))
+        if self.source_cache and self.source_cache[0] == key:
+            print('REUSE_VERIFIED_SOURCE_CONTEXT',case['source_case'],flush=True)
+            return self.source_cache[1:]
+        steps = sorted({t for c in self.cases.values()
+                        if c['seed']==case['seed'] and case_prompts(self.plan,c)[0]==prompts
+                        for t in c['update_steps']})
+        if len(steps)>2:
+            raise ValueError('Cached source permits at most two declared breakpoints')
+        self._check('source_gate',600)
+        started=time.perf_counter()
+        context=prepare_context(self.chat,prompts,case['seed'])
+        self.last_engine=context.engine
+        context.engine.recorder.progress_label=case['source_case']+':original'
+        gate=native_gate(self.chat,context,steps,self.budget)
+        self._observe('source_gate',started)
+        self.source_cache=(key,context,gate)
+        return context,gate
 
     def run_case(self, case_id):
         from .context import prepare_context, fork_context, export_branch
-
+        from .protocol import digest
         if case_id not in self.cases:
             raise ValueError('Unknown case')
-        case = self.cases[case_id]
-        count = self.attempts.get(case_id, 0) + 1
-        self.attempts[case_id] = count
-        folder = self.output / f'{case_id}-attempt-{count:02d}'
+        case=self.cases[case_id]
+        count=self.attempts.get(case_id,0)+1
+        self.attempts[case_id]=count
+        folder=self.output/f'{case_id}-attempt-{count:02d}'
         folder.mkdir(exist_ok=False)
-        records = []
-        focus, seed = case['focus'], case['seed']
-        def export(engine, label, target):
-            return export_branch(engine, folder/label, case_id=case['source_case'],
-                seed=seed, tokenizer=self.chat.tokenizer, target=target,
-                previous_target=case['old_target'], focus=focus, scorer=score)
+        records=[]
+        focus,seed=case['focus'],case['seed']
+        def export(engine,label,target):
+            return export_branch(engine,folder/label,case_id=case['source_case'],seed=seed,
+                tokenizer=self.chat.tokenizer,target=target,previous_target=case['old_target'],
+                focus=focus,scorer=score,targets_by_context={'old':case['old_target'],'new':case['new_target']})
         try:
-            original_prompts, updated_prompts = case_prompts(self.plan, case)
-            print('KNOWN_BASELINE_PREFILL', case_id, 'original batch/seed', seed, flush=True)
-            original = prepare_context(self.chat, original_prompts, seed)
-            self.last_engine = original.engine
-            original.engine.recorder.progress_label = case_id+':original'
-            write_json(folder/'original_context.json', original.metadata)
-            write_json(folder/'original_gate.json', native_gate(self.chat, original, case['update_steps']))
-            old = export(original.engine, 'original', case['old_target'])
+            self._check('case',240)
+            original_prompts,updated_prompts=case_prompts(self.plan,case)
+            print('KNOWN_BASELINE_PREFILL',case_id,'original batch/seed',seed,flush=True)
+            original,gate=self._original(case,original_prompts)
+            write_json(folder/'original_context.json',original.metadata)
+            write_json(folder/'original_gate.json',gate)
+            old=export(original.engine,'original',case['old_target'])
             if not bool(original.engine.state.done[focus]) or not old['semantic_score']['correct']:
-                write_json(folder/'summary.json', dict(status='source_ineligible',
-                    reason='Fresh original focus must naturally stop and score correctly', source=old))
+                self.case_outcomes[case_id]='source_ineligible'
+                write_json(folder/'summary.json',dict(status='source_ineligible',source=old))
+                self.todo[case_id]=[]
+                self._save_queue()
                 return True
-            print('UPDATED_PREFIX_PREFILL', case_id, flush=True)
-            updated = prepare_context(self.chat, updated_prompts, seed)
-            self.last_engine = updated.engine
-            updated.engine.recorder.progress_label = case_id+':fresh-target'
-            write_json(folder/'updated_context.json', updated.metadata)
-            write_json(folder/'updated_gate.json', native_gate(self.chat, updated, []))
-            fresh = export(updated.engine, 'fresh_target', case['new_target'])
+            self._check('target_gate',600)
+            started=time.perf_counter()
+            print('UPDATED_PREFIX_PREFILL',case_id,flush=True)
+            updated=prepare_context(self.chat,updated_prompts,seed)
+            self.last_engine=updated.engine
+            updated.engine.recorder.progress_label=case_id+':fresh-target'
+            write_json(folder/'updated_context.json',updated.metadata)
+            write_json(folder/'updated_gate.json',native_gate(self.chat,updated,[],self.budget))
+            self._observe('target_gate',started)
+            fresh=export(updated.engine,'fresh_target',case['new_target'])
             if not bool(updated.engine.state.done[focus]) or not fresh['semantic_score']['correct']:
-                write_json(folder/'summary.json', dict(status='fresh_target_ineligible',
-                    reason='Do not attribute revision failure to stale SC when the fresh target fails', fresh=fresh))
+                self.case_outcomes[case_id]='fresh_target_ineligible'
+                write_json(folder/'summary.json',dict(status='fresh_target_ineligible',fresh=fresh))
+                self.todo[case_id]=[]
+                self._save_queue()
                 return True
+            conditions=self._conditions(case)
+            signatures={}
             for step in case['update_steps']:
-                snapshot = 't'+str(step)
-                if snapshot not in original.engine.snapshots or bool(original.engine.snapshots[snapshot][0].done[focus]):
-                    records.append(dict(step=step, status='focus_stopped_before_update'))
+                snapshot='t'+str(step)
+                if snapshot not in original.engine.snapshots:
+                    records.append(dict(step=step,status='breakpoint_not_reached'))
+                    self._finished_task(case_id,step)
                     continue
-                eligibility = breakpoint_check(case, original.engine, snapshot)
-                write_json(folder/f'eligibility-{step}.json', eligibility)
+                eligibility=breakpoint_check(case,original.engine,snapshot)
+                write_json(folder/f'eligibility-{step}.json',eligibility)
                 if not eligibility['eligible']:
-                    records.append(dict(step=step, status='breakpoint_ineligible', details=eligibility))
+                    records.append(dict(step=step,status='breakpoint_ineligible',details=eligibility))
+                    self._finished_task(case_id,step)
                     continue
-                for name, context, policy in [('unchanged_context', original, 'reuse'),
-                    ('prefix_reuse', updated, 'reuse'), ('prefix_reset', updated, 'reset')]:
-                    label = f'after-{step}-{name}'
-                    engine = fork_context(original.engine, context, mode='active',
-                                          policy=policy, snapshot=snapshot, focus=focus)
-                    self.last_engine = engine
-                    engine.recorder.progress_label = label
-                    started = time.perf_counter()
-                    engine.run()
-                    seconds = time.perf_counter()-started
-                    result = export(engine, label, case['new_target'])
-                    if name == 'unchanged_context':
-                        equal = engine_signature(engine) == engine_signature(original.engine)
-                        write_json(folder/label/'fork_gate.json', dict(full_state_and_trace_equal=equal))
-                        if not equal:
+                saved=original.engine.snapshots[snapshot]
+                fingerprint=engine_signature(SimpleNamespace(state=saved[0],recorder=SimpleNamespace(events=saved[1])))
+                for condition in conditions:
+                    name=condition['id']
+                    context=original if condition['context']=='old' else updated
+                    identity=dict(run=self.run_identity,scenario=digest(case),step=step,
+                        condition=condition,source_snapshot=fingerprint,prefix_KV=context.metadata['prefix_kv_sha256'])
+                    complete=self.journal.lookup(identity)
+                    if complete:
+                        records.append(dict(complete['record'],status='reused_valid'))
+                        signatures[(step,name)]=complete['state_sha256']
+                        write_json(folder/'progress.json',records)
+                        self._finished_task(case_id,step,name)
+                        continue
+                    self._check('branch',120)
+                    label=f'after-{step}-{name}'
+                    engine=fork_context(original.engine,context,mode='active',policy=condition['sc'],
+                                        snapshot=snapshot,focus=focus)
+                    self.last_engine=engine
+                    engine.edits[-1]['context_label']=condition['context']
+                    engine.recorder.progress_label=label
+                    started=time.perf_counter()
+                    try:
+                        engine,delivery=advance_branch(engine,case,condition,focus,self.budget,
+                            contexts={'old':original,'new':updated},
+                            on_engine=lambda e:setattr(self,'last_engine',e))
+                    except BudgetStop:
+                        engine=self.last_engine
+                        export(engine,label,case['new_target'])
+                        write_json(folder/label/'validation.json',dict(status='partial_budget',complete=False))
+                        raise
+                    active_target=case['old_target'] if delivery['final_context']=='old' else case['new_target']
+                    result=export(engine,label,active_target)
+                    state_sha=engine_signature(engine)
+                    if condition['context']=='old' and condition['sc']=='reuse' and not condition.get('edit') and not condition.get('context_schedule'):
+                        if state_sha != engine_signature(original.engine):
                             raise ValueError('Unchanged-context fork drifted; invalidate attempt')
-                    events = [e for e in engine.recorder.events if e['active'][focus]]
-                    focus_steps = events[-1]['step']+1
-                    records.append(dict(step=step, condition=name, status='complete',
-                        focus_total_steps=focus_steps, focus_continuation_steps=focus_steps-step,
-                        batch_total_steps=engine.state.step, instrumented_seconds=seconds,
-                        new_requirement_score=result['semantic_score'],
-                        old_requirement_score=score(result['decoded_canvas'], case['old_target'])))
-                    write_json(folder/'progress.json', records)
-                    print('KNOWN_REVISION_COMPLETE', label, result['semantic_score']['correct'], flush=True)
-            write_json(folder/'summary.json', dict(status='completed', case=case_id, records=records,
-                scope='Active canvas0, original batch4. Final number/function tests do not certify reasoning preservation.'))
-        except (Exception, KeyboardInterrupt):
-            write_json(folder/'failure.json', dict(status='failed', traceback=traceback.format_exc(),
-                                                  model_retained=True, completed=records))
-            print(traceback.format_exc(), flush=True)
-            print('CASE_FAILED_MODEL_RETAINED', case_id, flush=True)
+                    if condition.get('repeat_of') and state_sha != signatures[(step,condition['repeat_of'])]:
+                        raise ValueError('Repeated intervention state/trace differs; invalidate attempt')
+                    write_json(folder/label/'validation.json',dict(status='passed',complete=True,
+                        state_sha256=state_sha,delivery=delivery))
+                    events=[e for e in engine.recorder.events if e['active'][focus]]
+                    focus_steps=events[-1]['step']+1
+                    record=dict(step=step,condition=name,status='complete',branch=str((folder/label).relative_to(self.output)),
+                        focus_total_steps=focus_steps,focus_continuation_steps=focus_steps-step,
+                        batch_total_steps=engine.state.step,instrumented_seconds=time.perf_counter()-started,
+                        delivery=delivery,active_requirement_score=result['semantic_score'],
+                        new_requirement_score=score(result['decoded_canvas'],case['new_target']),
+                        old_requirement_score=score(result['decoded_canvas'],case['old_target']))
+                    records.append(record)
+                    signatures[(step,name)]=state_sha
+                    self.journal.remember(identity,folder/label,record,state_sha)
+                    self._finished_task(case_id,step,name)
+                    self._observe('branch',started)
+                    write_json(folder/'progress.json',records)
+                    print('KNOWN_REVISION_COMPLETE',case_id,label,result['semantic_score']['correct'],flush=True)
+            executed=sum(r['status'] in ('complete','reused_valid') for r in records)
+            status='completed' if executed else 'no_eligible_breakpoint'
+            self.case_outcomes[case_id]=status
+            write_json(folder/'summary.json',dict(status=status,case=case_id,records=records,
+                scope='Paired active canvas0; profiles are not independent prompts; inspect actual delivery and scores.'))
+            self._save_queue()
+        except BudgetStop as error:
+            self.deferred=True
+            self.case_outcomes[case_id]='deferred_budget'
+            write_json(folder/'summary.json',dict(status='deferred_budget',reason=str(error),records=records))
+            self._save_queue()
+            return False
+        except (Exception,KeyboardInterrupt):
+            self.blocked=True
+            self.source_cache=None
+            self.case_outcomes[case_id]='failed'
+            write_json(folder/'failure.json',dict(status='failed',traceback=traceback.format_exc(),model_retained=True,completed=records))
+            print(traceback.format_exc(),flush=True)
+            print('CASE_FAILED_MODEL_RETAINED',case_id,flush=True)
+            self._save_queue()
             return False
         return True
+
+    def do_run(self,arg):
+        self.blocked=self.deferred=False
+        if arg.strip()=='pending':
+            for case_id in self.plan.get('execution_order',self.cases):
+                if self.todo.get(case_id):
+                    self.run_case(case_id)
+                if self.blocked or self.deferred:
+                    break
+            return
+        super().do_run(arg)
+
+    def do_status(self,arg):
+        self._save_queue()
+        print(json.dumps(dict(outcomes=self.case_outcomes,
+            pending_counts={k:len(v) for k,v in self.todo.items()},
+            budget=self.budget.metadata() if self.budget else None)),flush=True)
+
+    def do_reload(self,arg):
+        """Restricted idle recovery: retain weights; invalidate source snapshots."""
+        import importlib
+        from .protocol import digest
+        before=self.chat
+        hashes={str(p):hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in sorted(Path('exp_code').rglob('*.py'))}
+        write_json(self.output/f'reload-{time.time_ns()}.json',dict(source_files_sha256=hashes,
+            original_identity=self.run_identity,model_retained=True,snapshots_invalidated=True))
+        for name in ('protocol','budget','rules','conditions','context','duplicate_score','journal','run','known_cases'):
+            importlib.reload(importlib.import_module('exp_code.dynamic_revision.'+name))
+        revised=importlib.import_module('exp_code.dynamic_revision.known_cases')
+        self.__class__=revised.KnownCaseSession
+        if self.budget:
+            self.budget.__class__=importlib.import_module('exp_code.dynamic_revision.budget').RuntimeBudget
+        self.journal.__class__=importlib.import_module('exp_code.dynamic_revision.journal').ResultJournal
+        self.run_identity=digest(dict(previous=self.run_identity,updated_sources=hashes))
+        self.source_cache=None
+        self.last_engine=None
+        self.blocked=self.deferred=False
+        assert self.chat is before
+        self._save_queue()
+        print('RELOADED_IDLE; weights retained; rerun native gates before further branches.',flush=True)

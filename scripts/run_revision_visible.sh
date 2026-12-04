@@ -25,14 +25,14 @@ JAX_PLATFORMS=cpu python -m unittest discover -s tests -p test_dynamic_revision_
   echo 'CPU_TINY_CONTEXT_GATE_FAILED; allocation retained for diagnosis.'
   exec /bin/bash --noprofile --norc -i
 }
-python -m exp_code.dynamic_revision.run --plan configs/dynamic_revision_known.json --validate-only || {
+python -m exp_code.dynamic_revision.run --plan configs/dynamic_revision_suite.json --validate-only || {
   echo 'CONFIG_VALIDATION_FAILED; allocation retained for diagnosis.'
   exec /bin/bash --noprofile --norc -i
 }
 if python -u -m exp_code.dynamic_revision.run \
-    --plan configs/dynamic_revision_known.json \
+    --plan configs/dynamic_revision_suite.json \
     --checkpoint "$allm_root/models/diffusiongemma-26B-A4B-it" \
-    --case gsm480_blue_update --output "outputs/revision-known-${SLURM_JOB_ID}"; then
+    --output "outputs/revision-suite-${SLURM_JOB_ID}"; then
   echo 'Explicit resident-console exit; allocation will end.'
 else
   worker_exit=$?
