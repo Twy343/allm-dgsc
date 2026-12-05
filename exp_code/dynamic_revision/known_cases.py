@@ -360,6 +360,32 @@ class KnownCaseSession(ResearchSession):
             pending_counts={k:len(v) for k,v in self.todo.items()},
             budget=self.budget.metadata() if self.budget else None)),flush=True)
 
+    def do_plan(self,arg):
+        """plan REPO_JSON: apply a validated idle plan without reloading weights."""
+        from .protocol import digest
+        path=Path(arg.strip()).resolve()
+        if not path.is_relative_to(Path.cwd().resolve()):
+            raise ValueError('Plan must be inside the execution checkout')
+        plan=validate_plan(json.loads(path.read_text(encoding='utf-8')))
+        if plan['cache_length']!=self.plan['cache_length']:
+            raise ValueError('Idle plan changes cannot resize the sampler')
+        pending={}
+        for case in plan['cases']:
+            cid=case['id']
+            if cid in self.cases and digest(case)==digest(self.cases[cid]):
+                pending[cid]=self.todo[cid]
+            else:
+                pending[cid]=[dict(step=t,condition=c['id']) for t in case['update_steps']
+                              for c in self._conditions(case)]
+        write_json(self.output/f'plan-update-{time.time_ns()}.json',dict(
+            path=str(path),plan=plan,plan_sha256=digest(plan),weights_retained=True,
+            note='Applied only at resident command boundary. Existing evidence retained.'))
+        write_json(self.output/'active_plan.json',plan)
+        self.plan,self.cases,self.todo=plan,{c['id']:c for c in plan['cases']},pending
+        self.blocked=self.deferred=False
+        self._save_queue()
+        print('IDLE_PLAN_APPLIED',plan_summary(plan),flush=True)
+
     def do_reload(self,arg):
         """Restricted idle recovery: retain weights; invalidate source snapshots."""
         import importlib,sys

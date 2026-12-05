@@ -15,7 +15,10 @@ def truth(value):
 def review(root):
     root=Path(root)
     session=json.loads((root/'session.json').read_text(encoding='utf-8'))
-    cases={c['id']:c for c in session['plan']['cases']}
+    active=root/'active_plan.json'
+    plan=json.loads(active.read_text(encoding='utf-8')) if active.exists() else session['plan']
+    # Include earlier cases too: re-alignment never erases their evidence.
+    cases={c['id']:c for c in session['plan']['cases']+plan['cases']}
     journal_path=root/'completed_conditions.json'
     entries=json.loads(journal_path.read_text(encoding='utf-8')) if journal_path.exists() else {}
     rows=[]

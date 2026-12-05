@@ -52,6 +52,16 @@ class RevisionSuiteTests(unittest.TestCase):
         np.testing.assert_array_equal(canvas_stop_view(raw,()),raw)
         self.assertEqual(raw[0,3],5)
 
+    def test_idle_realignment_plan_preserves_completed_requests_and_model(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            model=object();session=KnownCaseSession(model,self.plan,Path(tmp))
+            session.todo['gsm136_population']=[]
+            session.do_plan('configs/dynamic_revision_h100.json')
+            self.assertIs(session.chat,model)
+            self.assertEqual(session.todo['gsm136_population'],[])
+            self.assertEqual(session.cases['gsm480_blue_update__h100a']['final_anchor']['position'],101)
+            self.assertTrue((Path(tmp)/'active_plan.json').exists())
+
     def test_all_historical_sources_pass_the_correct_original_oracle(self):
         data=json.loads(Path('datasets/dynamic_revision/suite_baselines.json').read_text(encoding='utf-8'))
         cases={c['source_case']:c for c in self.plan['cases']}
