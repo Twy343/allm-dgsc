@@ -152,7 +152,7 @@
     "gsm480_alternating_context"
   ],
   "runtime_budget": {
-    "seconds": 5400,
+    "seconds": 10800,
     "reserve_seconds": 180,
     "initial_case_estimate_seconds": 240
   },

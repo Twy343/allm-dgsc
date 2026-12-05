@@ -11,5 +11,5 @@ fi
 echo "Waiting for allocation $prior_job to end naturally, then one PRO6000/H100. No concurrent GPU allocation."
 exec srun -A edu -p short,burst --qos=burst_interactive --gres=gpu:1 \
   --constraint='R6000|h100' --dependency="afterany:$prior_job" \
-  -c 4 --mem=32G -t 01:30:00 --job-name=allm-revision-cycles \
+  -c 4 --mem=32G -t 03:00:00 --job-name=allm-revision-cycles \
   --pty /bin/bash scripts/run_revision_cycles_visible.sh

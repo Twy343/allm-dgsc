@@ -7,8 +7,9 @@ There were35 pending requests in the earlier67-request plan at the deadline.
 
 Follow-up srun14262421 was submitted on login001 with an explicit
 `afterany:14243614` dependency: only one active GPU allocation at a time.
-It is pending at this snapshot, not generating. It requests one PRO6000/H100,
-90 minutes, and runs only the six new three-update conditions in
+It is pending at this snapshot, not generating. The original job ID, submission
+time and queued request are retained; no duplicate allocation was submitted. It requests one PRO6000/H100,
+three hours (updated in place at00:44 EST), and initially runs the six new three-update conditions in
 `configs/dynamic_revision_cycles_first.json`. Old completed cases are not rerun.
 Tmux `allm-revision-cycles`; log `allm-revision-cycles-14262421.log` in the same
 server log directory. Tests/weights load/native gates precede actual experiments.
