@@ -163,7 +163,7 @@ class CanvasDebugger:
     self.recorder.record_context(s.step,np.asarray(self.positions[:,0]))
     if self._captured_logits is None:raise RuntimeError('Missing breakpoint logits')
     self.state=DebugState(int(out.step),out.canvas,out.sc_embeddings,out.rng,out.done,
-        jnp.asarray(self._captured_logits))
+        self._captured_logits)
     return self.state
 
   def until(self,completed_steps):

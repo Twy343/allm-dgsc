@@ -24,6 +24,32 @@ class Context:
     engine: object
     canvas_rng: object
     metadata: dict
+    cache_on_host: bool = False
+    cache_shardings: object = None
+
+
+def park_context(context, branch=None):
+    """Copy an inactive KV cache to CPU bitwise; never move model weights."""
+    import jax
+    import numpy as np
+    if not context.cache_on_host:
+        cache=context.engine.cache
+        context.cache_shardings=jax.tree.map(lambda x:x.sharding,cache)
+        context.engine.cache=jax.tree.map(lambda x:np.array(x,copy=True),cache)
+        context.cache_on_host=True
+        print('PREFIX_CACHE_PARKED',context.metadata['prefix_kv_sha256'],flush=True)
+    if branch is not None:
+        branch.cache=context.engine.cache
+
+
+def activate_context(context):
+    """Restore the identical KV values and original placement before a step."""
+    import jax
+    if context.cache_on_host:
+        context.engine.cache=jax.device_put(context.engine.cache,context.cache_shardings)
+        jax.block_until_ready(context.engine.cache)
+        context.cache_on_host=False
+        print('PREFIX_CACHE_ACTIVATED',context.metadata['prefix_kv_sha256'],flush=True)
 
 
 def prepare_context(chat, prompts, seed):
@@ -60,6 +86,7 @@ def prepare_context(chat, prompts, seed):
         prefix_kv_sha256=cache_digest.hexdigest(),
         canvas_start_positions=engine.positions[:, 0].tolist(),
         prefill_seconds=prefill_seconds,
+        cache_logical_bytes=sum(x.size*x.dtype.itemsize for x in jax.tree.leaves(initial.cache)),
         cache_protocol='Full prefill with last_state=None; cache hashing excluded from prefill timer')
     return Context(engine, canvas_rng, metadata)
 

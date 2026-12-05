@@ -179,6 +179,11 @@ class KnownCaseSession(ResearchSession):
         if len(steps)>2:
             raise ValueError('Cached source permits at most two declared breakpoints')
         self._check('source_gate',600)
+        # Retire a different source before allocating the replacement prefix.
+        self.source_cache=None
+        self.last_engine=None
+        import gc
+        gc.collect()
         started=time.perf_counter()
         context=prepare_context(self.chat,prompts,case['seed'])
         self.last_engine=context.engine
@@ -189,7 +194,7 @@ class KnownCaseSession(ResearchSession):
         return context,gate
 
     def run_case(self, case_id):
-        from .context import prepare_context, fork_context, export_branch
+        from .context import prepare_context, fork_context, export_branch, park_context, activate_context
         from .protocol import digest
         if case_id not in self.cases:
             raise ValueError('Unknown case')
@@ -221,6 +226,7 @@ class KnownCaseSession(ResearchSession):
             self._check('target_gate',600)
             started=time.perf_counter()
             print('UPDATED_PREFIX_PREFILL',case_id,flush=True)
+            park_context(original)
             updated=prepare_context(self.chat,updated_prompts,seed)
             self.last_engine=updated.engine
             updated.engine.recorder.progress_label=case_id+':fresh-target'
@@ -264,6 +270,10 @@ class KnownCaseSession(ResearchSession):
                         continue
                     self._check('branch',120)
                     label=f'after-{step}-{name}'
+                    for other in (original,updated):
+                        if other is not context:
+                            park_context(other)
+                    activate_context(context)
                     engine=fork_context(original.engine,context,mode='active',policy=condition['sc'],
                                         snapshot=snapshot,focus=focus)
                     self.last_engine=engine
@@ -352,7 +362,7 @@ class KnownCaseSession(ResearchSession):
 
     def do_reload(self,arg):
         """Restricted idle recovery: retain weights; invalidate source snapshots."""
-        import importlib
+        import importlib,sys
         from .protocol import digest
         before=self.chat
         if self.last_engine is not None:
@@ -368,6 +378,8 @@ class KnownCaseSession(ResearchSession):
                 for p in sorted(Path('exp_code').rglob('*.py'))}
         write_json(self.output/f'reload-{time.time_ns()}.json',dict(source_files_sha256=hashes,
             original_identity=self.run_identity,model_retained=True,snapshots_invalidated=True))
+        if 'exp_code.common.canvas_debugger' in sys.modules:
+            importlib.reload(sys.modules['exp_code.common.canvas_debugger'])
         for name in ('protocol','budget','rules','conditions','context','duplicate_score','journal','run','known_cases'):
             importlib.reload(importlib.import_module('exp_code.dynamic_revision.'+name))
         revised=importlib.import_module('exp_code.dynamic_revision.known_cases')

@@ -99,9 +99,11 @@ def advance_branch(engine, case, condition, focus, budget=None, contexts=None, o
         if len(switches) < len(schedule):
             event = schedule[len(switches)]
             if engine.state.step-base_step >= event['after_active_steps'] and not bool(engine.state.done[focus]):
-                from .context import fork_context
+                from .context import fork_context, park_context, activate_context
                 name='__context_cycle'
                 engine.save(name)
+                park_context(contexts[current_context],branch=engine)
+                activate_context(contexts[event['context']])
                 engine=fork_context(engine,contexts[event['context']],mode='active',
                     policy=event['sc'],snapshot=name,focus=focus)
                 current_context=event['context']

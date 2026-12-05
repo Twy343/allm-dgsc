@@ -15,7 +15,7 @@ from gemma.gm.nn.gemma4 import _config, _modules
 from gemma.gm.utils import _types
 from unittest import mock
 
-from exp_code.dynamic_revision.context import array_hash, fork_context, prepare_context
+from exp_code.dynamic_revision.context import array_hash, fork_context, prepare_context, park_context, activate_context
 from exp_code.dynamic_revision.conditions import advance_branch, apply_condition_edit
 
 
@@ -174,6 +174,23 @@ class ConditionIntegrationTests(RevisionIntegrationTests):
         self.assertFalse(delivery['context_schedule_complete'])
         self.assertEqual(delivery['final_context'],'new')
         self.assertEqual(delivery['applied_context_switches'],[])
+
+    def test_host_cache_roundtrip_keeps_identical_branch(self):
+        original,updated,first=self.branch()
+        first.run()
+        expected=np.array(first.state.canvas)
+        cache_hash=[array_hash(x) for x in jax.tree.leaves(updated.engine.cache)]
+        park_context(updated,branch=first)
+        self.assertTrue(updated.cache_on_host)
+        self.assertTrue(all(isinstance(x,np.ndarray) for x in jax.tree.leaves(first.cache)))
+        activate_context(updated)
+        self.assertFalse(updated.cache_on_host)
+        self.assertEqual(cache_hash,[array_hash(x) for x in jax.tree.leaves(updated.engine.cache)])
+        second=fork_context(original.engine,updated,mode='active',policy='reuse',snapshot='base')
+        second.run()
+        np.testing.assert_array_equal(second.state.canvas,expected)
+        np.testing.assert_array_equal(second.state.sc_embeddings,first.state.sc_embeddings)
+        self.assertIsInstance(second.state.sc_logits,np.ndarray)
 
 
 if __name__ == '__main__':unittest.main()

@@ -112,9 +112,11 @@ def native_gate(chat, context, update_steps, budget=None):
     gc.collect()
     original = engine_signature(engine)
     engine.restore('start')
-    advance(engine.sampler.max_denoising_steps)
-    repeated = engine_signature(engine)
-    engine.restore('end')
+    try:
+        advance(engine.sampler.max_denoising_steps)
+        repeated = engine_signature(engine)
+    finally:
+        engine.restore('end')
     if original != repeated:
         raise ValueError('Same-process restore/state/trace replay failed')
     return dict(native_canvas_equal=True, restored_state_and_trace_equal=True,
