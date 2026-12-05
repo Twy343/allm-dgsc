@@ -16,11 +16,11 @@ controls, 31 selected step traces, three figures, and exact execution-source
 provenance. The evidence supports case-level conclusions, not population rates.
 See [method taxonomy](docs/INTERVENTION_TAXONOMY.md) for what counts as an operator.
 
-Direction 2 tested whether moving self-conditioning probability changes nearby code.
-The MBPP277 pilot completed five conditions with one eligibility skip. A separate
-H100 experiment moved a complete conditional six token positions on two clipping
-prompts. In two fresh workers, none of the four comparisons retained it at the first
-native step. [Pilot results](docs/DIRECTION2_RESULTS.md) · [Whole-conditional results](docs/DIRECTION2_CONSTRUCTS_RESULTS.md)
+Direction 2 tested whether shifting self-conditioning predictions changes where
+code appears during generation. The MBPP277 pilot completed five conditions,
+with one eligibility skip. In the whole-conditional follow-up, none of the four
+comparisons across two prompts and two workers retained the shifted conditional.
+[Results and evidence](docs/DIRECTION2_RESULTS.md)
 
 Direction 3 now has [two context-update case studies](results/direction3_context_updates/round1/README.md)
 and a [continuous revision example](results/direction3_context_updates/reversal/README.md):
