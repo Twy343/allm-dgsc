@@ -753,7 +753,8 @@
         "observed_first_stable_correct_with_reuse": 16,
         "second_update_not_before_step": 17,
         "note": "Chosen from completed first-revision trace before running any reversion trial; correctness gates trigger timing, not model inputs."
-      }
+      },
+      "stop_on_focus": true
     }
   ],
   "execution_order": [

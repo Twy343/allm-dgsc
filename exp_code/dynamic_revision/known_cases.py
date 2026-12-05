@@ -348,7 +348,10 @@ class KnownCaseSession(ResearchSession):
                             on_engine=lambda e:setattr(self,'last_engine',e),
                             readout=lambda e,label:score(self.chat.tokenizer.decode(
                                 canvas_stop_view(e.state.canvas,e.sampler.end_tokens)[focus]),
-                                case['old_target'] if label=='old' else case['new_target']))
+                                case['old_target'] if label=='old' else case['new_target']),
+                            stop_on_focus=case.get('stop_on_focus',False) and not (
+                                condition['context']=='old' and condition['sc']=='reuse' and
+                                not condition.get('edit') and not condition.get('context_schedule')))
                     except BudgetStop:
                         engine=self.last_engine
                         export(engine,label,case['new_target'])

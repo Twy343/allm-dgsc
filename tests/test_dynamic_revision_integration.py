@@ -103,6 +103,23 @@ class WideTinyChat(TinyChat):
             max_denoising_steps=4,text_vocab_size=32)
 
 
+class FixedTwoStops:
+    def should_stop(self,*,step,**kwargs):
+        return jnp.array([step>=1,step>=3])
+
+
+class TwoBatchChat(WideTinyChat):
+    def _get_inputs(self,**kwargs):
+        ids=[1,7,8,9] if 'updated' in kwargs['prompt'][0] else [1,5,6]
+        return _types.Input(text=jnp.tile(jnp.array([ids],jnp.int32),(2,1)),images=None,
+                            config=self.config.input_config)
+
+    def _initialize_sampler_loop(self,sampling):
+        return _sampler.DiffusionSampler(model=self.model,end_tokens=(),forbidden_tokens=(),
+            sampling=None,cache_length=512,special_tokens=None,canvas_length=256,
+            max_denoising_steps=4,text_vocab_size=32,early_stop_fn=FixedTwoStops())
+
+
 class ConditionIntegrationTests(RevisionIntegrationTests):
     @classmethod
     def setUpClass(cls):
@@ -219,6 +236,22 @@ class ConditionIntegrationTests(RevisionIntegrationTests):
         from exp_code.dynamic_revision.run import engine_signature
         self.assertTrue(delivery['context_schedule_complete'])
         self.assertEqual(engine_signature(switched),engine_signature(hold))
+
+    def test_focus_stop_matches_native_frozen_output_while_other_member_continues(self):
+        chat=TwoBatchChat(self.chat.model,self.chat.params,self.chat.config)
+        original=prepare_context(chat,['original','original'],11)
+        updated=prepare_context(chat,['updated','updated'],11)
+        original.engine.until(1);original.engine.save('base')
+        a=fork_context(original.engine,updated,mode='active',policy='reuse',snapshot='base')
+        b=fork_context(original.engine,updated,mode='active',policy='reuse',snapshot='base')
+        a,delivery=advance_branch(a,{},dict(context='new'),0,stop_on_focus=True)
+        b,_=advance_branch(b,{},dict(context='new'),0)
+        self.assertEqual(a.state.step,2);self.assertEqual(b.state.step,4)
+        self.assertFalse(a.finished)
+        np.testing.assert_array_equal(a.state.canvas[0],b.state.canvas[0])
+        for x,y in zip(a.recorder.events,b.recorder.events[:2],strict=True):
+            np.testing.assert_array_equal(x['after'][0],y['after'][0])
+        self.assertEqual(delivery['continuation_scope'],'focus_adaptive_stop')
 
 
 if __name__ == '__main__':unittest.main()

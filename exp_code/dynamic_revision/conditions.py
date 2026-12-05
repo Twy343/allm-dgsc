@@ -95,7 +95,7 @@ def apply_condition_edit(engine, case, condition, focus):
     return engine.edits[len(edits):]
 
 
-def advance_branch(engine, case, condition, focus, budget=None, contexts=None, on_engine=None, readout=None):
+def advance_branch(engine, case, condition, focus, budget=None, contexts=None, on_engine=None, readout=None, stop_on_focus=False):
     applied, requested = 0, condition.get('edit',{}).get('pulses',1)
     base_step = engine.state.step
     schedule = condition.get('context_schedule', [])
@@ -106,6 +106,8 @@ def advance_branch(engine, case, condition, focus, budget=None, contexts=None, o
     if any(e.get('when_current_correct') for e in schedule) and readout is None:
         raise ValueError('Correctness-gated context switches require an explicit readout')
     while not engine.finished:
+        if stop_on_focus and bool(engine.state.done[focus]):
+            break
         if budget:
             budget.check('step', 10)
         if len(switches) < len(schedule):
@@ -141,4 +143,5 @@ def advance_branch(engine, case, condition, focus, budget=None, contexts=None, o
                 applied_pulses=applied,
                 final_context=current_context,requested_context_switches=len(schedule),
                 applied_context_switches=switches,context_schedule_complete=len(switches)==len(schedule),
+                continuation_scope='focus_adaptive_stop' if stop_on_focus else 'whole_batch',
                 alignment='Fixed physical coordinates; later semantic shifts are not silently tracked.')
