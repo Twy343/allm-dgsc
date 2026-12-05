@@ -49,8 +49,11 @@ def review(root):
             applied_context_switches=len(delivery['applied_context_switches']),
             delivery_complete=pulses_complete and delivery['context_schedule_complete'],
             old_correct=record['old_requirement_score']['correct'],
+            old_parseable=record['old_requirement_score'].get('parseable'),
             new_correct=record['new_requirement_score']['correct'],
+            new_parseable=record['new_requirement_score'].get('parseable'),
             active_correct=record['active_requirement_score']['correct'],
+            active_parseable=record['active_requirement_score'].get('parseable'),
             stop_reason=metadata['stop_reason'],focus_total_steps=record['focus_total_steps'],
             branch=record['branch'])
         for offset in (1,3,5):
@@ -60,6 +63,8 @@ def review(root):
             row[f'plus_{offset}_observed']=outcome is not None
             row[f'plus_{offset}_context']=outcome['context_label'] if outcome else None
             row[f'plus_{offset}_correct']=truth(outcome['correct']) if outcome else None
+            row[f'plus_{offset}_parseable']=truth(outcome.get('parseable')) if outcome else None
+            row[f'plus_{offset}_answer']=outcome.get('answer_json') if outcome else None
             row[f'plus_{offset}_entropy']=float(event['mean_entropy']) if event else None
             row[f'plus_{offset}_reopened']=int(event['reopened_count']) if event else None
         rows.append(row)
