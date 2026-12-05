@@ -1,0 +1,50 @@
+{
+  "branches\\gsm8k480-step5-prefix_reset\\gsm8k-480_tokens.csv.gz": {
+    "original_sha256": "480b288d21b52d85db5b70dee631d83ff9944af06d5ae38a9760fc46cbaf8de8",
+    "source": "revision-suite-14243614\\gsm480_blue_update__h100a-attempt-01\\after-5-prefix_reset\\gsm8k-480_tokens.csv"
+  },
+  "branches\\gsm8k480-step5-prefix_reuse\\gsm8k-480_tokens.csv.gz": {
+    "original_sha256": "b5d972feb84d269254004e2d557511c4ad5126dcb1f17eadd49ba0cb0cd6851b",
+    "source": "revision-suite-14243614\\gsm480_blue_update__h100a-attempt-01\\after-5-prefix_reuse\\gsm8k-480_tokens.csv"
+  },
+  "branches\\gsm8k480-step5-unchanged_context\\gsm8k-480_tokens.csv.gz": {
+    "original_sha256": "b3aa2893c6cd08c0439c60c6406ffe64a79b2fbaab651d60128f37b1cafc0211",
+    "source": "revision-suite-14243614\\gsm480_blue_update__h100a-attempt-01\\after-5-unchanged_context\\gsm8k-480_tokens.csv"
+  },
+  "branches\\gsm8k480-step10-unchanged_context\\gsm8k-480_tokens.csv.gz": {
+    "original_sha256": "b3aa2893c6cd08c0439c60c6406ffe64a79b2fbaab651d60128f37b1cafc0211",
+    "source": "revision-suite-14243614\\gsm480_blue_update__h100a-attempt-01\\after-10-unchanged_context\\gsm8k-480_tokens.csv"
+  },
+  "branches\\gsm8k480-step10-prefix_reset\\gsm8k-480_tokens.csv.gz": {
+    "original_sha256": "6e2a32e7f02a2f0ba2021d9803057cada9c98c2bc3c8695cdbfde7da103d53e8",
+    "source": "revision-recovery-14243614-1\\gsm480_blue_update__h100a-attempt-01\\after-10-prefix_reset\\gsm8k-480_tokens.csv"
+  },
+  "branches\\gsm8k480-step10-prefix_reuse\\gsm8k-480_tokens.csv.gz": {
+    "original_sha256": "d81444d2ae82a2bb2559da08f2f3eb2505b7a3c257c762db87aeca45918a5404",
+    "source": "revision-recovery-14243614-1\\gsm480_blue_update__h100a-attempt-01\\after-10-prefix_reuse\\gsm8k-480_tokens.csv"
+  },
+  "branches\\mbpp277-step2-prefix_reset\\mbpp-277_tokens.csv.gz": {
+    "original_sha256": "1fe6d77b76503716c6d64cc8984abef7cbb574418efbac1d545f4dfa50d9fb1b",
+    "source": "revision-recovery-14243614-1\\mbpp277_strict__clock-attempt-01\\after-2-prefix_reset\\mbpp-277_tokens.csv"
+  },
+  "branches\\mbpp277-step2-prefix_reuse\\mbpp-277_tokens.csv.gz": {
+    "original_sha256": "24b2141c5eedf00a7b3dc49409a96e48d13749c29f6ce3b818fe66d37d9132d6",
+    "source": "revision-recovery-14243614-1\\mbpp277_strict__clock-attempt-01\\after-2-prefix_reuse\\mbpp-277_tokens.csv"
+  },
+  "branches\\mbpp277-step2-unchanged_context\\mbpp-277_tokens.csv.gz": {
+    "original_sha256": "10817be2438cb68fcc91d20b52ebf313da1ad9ec769b90c06c09e8136fdc6df6",
+    "source": "revision-recovery-14243614-1\\mbpp277_strict__clock-attempt-01\\after-2-unchanged_context\\mbpp-277_tokens.csv"
+  },
+  "branches\\mbpp277-step4-prefix_reset\\mbpp-277_tokens.csv.gz": {
+    "original_sha256": "5d6036a7ab27c1f8c5c3ef39951370b6a15cdc03114b09fdaf4d0cf4d658f025",
+    "source": "revision-recovery-14243614-1\\mbpp277_strict__clock-attempt-01\\after-4-prefix_reset\\mbpp-277_tokens.csv"
+  },
+  "branches\\mbpp277-step4-prefix_reuse\\mbpp-277_tokens.csv.gz": {
+    "original_sha256": "212ca0a149b42866ff6f897bd2005bf192e976034a614ad1e0c34c9661936c5e",
+    "source": "revision-recovery-14243614-1\\mbpp277_strict__clock-attempt-01\\after-4-prefix_reuse\\mbpp-277_tokens.csv"
+  },
+  "branches\\mbpp277-step4-unchanged_context\\mbpp-277_tokens.csv.gz": {
+    "original_sha256": "10817be2438cb68fcc91d20b52ebf313da1ad9ec769b90c06c09e8136fdc6df6",
+    "source": "revision-recovery-14243614-1\\mbpp277_strict__clock-attempt-01\\after-4-unchanged_context\\mbpp-277_tokens.csv"
+  }
+}

@@ -1,0 +1,81 @@
+[
+  {
+    "run": "revision-suite-14243614",
+    "summary": {
+      "validated_branch_records": 4,
+      "distinct_source_prompts": 1,
+      "undelivered_branch_records": 0,
+      "case_outcomes": {
+        "gsm480_blue_update": "no_eligible_breakpoint",
+        "mbpp277_strict": "failed"
+      },
+      "pending_requests": 59,
+      "attempts": [
+        {
+          "folder": "gsm480_blue_update-attempt-01",
+          "status": "recorded_failure",
+          "summary_file": null
+        },
+        {
+          "folder": "gsm480_blue_update-attempt-02",
+          "status": "recorded_failure",
+          "summary_file": null
+        },
+        {
+          "folder": "gsm480_blue_update-attempt-03",
+          "status": "recorded_failure",
+          "summary_file": null
+        },
+        {
+          "folder": "gsm480_blue_update-attempt-04",
+          "status": "no_eligible_breakpoint",
+          "summary_file": "gsm480_blue_update-attempt-04\\summary.json"
+        },
+        {
+          "folder": "gsm480_blue_update__h100a-attempt-01",
+          "status": "no_summary",
+          "summary_file": null
+        },
+        {
+          "folder": "mbpp277_strict-attempt-01",
+          "status": "recorded_failure",
+          "summary_file": null
+        }
+      ],
+      "limitation": "Configurations/retries are not independent samples. Step correctness follows the active context. Entropy/reopening cover the raw whole canvas. Final-number/function scoring does not establish full-reasoning correctness. Inspect skipped/failed attempts separately; no success rate is computed."
+    }
+  },
+  {
+    "run": "revision-recovery-14243614-1",
+    "summary": {
+      "validated_branch_records": 8,
+      "distinct_source_prompts": 2,
+      "undelivered_branch_records": 0,
+      "case_outcomes": {
+        "gsm480_blue_update": "no_eligible_breakpoint",
+        "mbpp277_strict": "failed",
+        "gsm480_blue_update__h100a": "completed",
+        "mbpp277_strict__clock": "completed"
+      },
+      "pending_requests": 51,
+      "attempts": [
+        {
+          "folder": "gsm480_blue_update__deep__h100a-attempt-01",
+          "status": "recorded_failure",
+          "summary_file": null
+        },
+        {
+          "folder": "gsm480_blue_update__h100a-attempt-01",
+          "status": "completed",
+          "summary_file": "gsm480_blue_update__h100a-attempt-01\\summary.json"
+        },
+        {
+          "folder": "mbpp277_strict__clock-attempt-01",
+          "status": "completed",
+          "summary_file": "mbpp277_strict__clock-attempt-01\\summary.json"
+        }
+      ],
+      "limitation": "Configurations/retries are not independent samples. Step correctness follows the active context. Entropy/reopening cover the raw whole canvas. Final-number/function scoring does not establish full-reasoning correctness. Inspect skipped/failed attempts separately; no success rate is computed."
+    }
+  }
+]

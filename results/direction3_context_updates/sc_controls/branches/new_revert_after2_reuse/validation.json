@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "complete": true,
+  "state_sha256": "9e30477399712aed3b227cab500982b97a23991596fe49ecdd1fca5c92ba454e",
+  "delivery": {
+    "requested_pulses": 0,
+    "applied_pulses": 0,
+    "final_context": "old",
+    "requested_context_switches": 1,
+    "applied_context_switches": [
+      {
+        "after_completed_step": 12,
+        "context": "old",
+        "sc": "reuse",
+        "preceding_requirement_score": null,
+        "rule": "declared_delay"
+      }
+    ],
+    "context_schedule_complete": true,
+    "continuation_scope": "whole_batch",
+    "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+  }
+}

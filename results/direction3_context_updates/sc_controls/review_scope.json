@@ -1,0 +1,36 @@
+{
+  "selected_cases": [
+    "gsm480_blue_update__deep__h100a"
+  ],
+  "completed_branches": 16,
+  "distinct_prompts": 1,
+  "entire_run_review": {
+    "validated_branch_records": 20,
+    "distinct_source_prompts": 1,
+    "undelivered_branch_records": 0,
+    "case_outcomes": {
+      "gsm480_blue_update": "no_eligible_breakpoint",
+      "mbpp277_strict": "failed",
+      "gsm480_blue_update__h100a": "completed",
+      "mbpp277_strict__clock": "completed",
+      "gsm480_reversal_after_repair__h100a": "completed",
+      "gsm480_blue_update__deep__h100a": "deferred_budget"
+    },
+    "pending_requests": 35,
+    "attempts": [
+      {
+        "folder": "gsm480_blue_update__deep__h100a-attempt-01",
+        "status": "deferred_budget",
+        "summary_file": "gsm480_blue_update__deep__h100a-attempt-01\\summary.json"
+      },
+      {
+        "folder": "gsm480_reversal_after_repair__h100a-attempt-01",
+        "status": "completed",
+        "summary_file": "gsm480_reversal_after_repair__h100a-attempt-01\\summary.json"
+      }
+    ],
+    "limitation": "Configurations/retries are not independent samples. Step correctness follows the active context. Entropy/reopening cover the raw whole canvas. Final-number/function scoring does not establish full-reasoning correctness. Inspect skipped/failed attempts separately; no success rate is computed."
+  },
+  "source_run": "revision-recovery-14243614-2",
+  "evidence": "All journal artifact hashes and branch validation were checked before export."
+}

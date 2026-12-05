@@ -1,0 +1,26 @@
+{
+  "seed": 100008,
+  "prompts": [
+    "Write a complete Python solution to the following task. Return the solution in a single Python code block.\nWrite a function to calculate the sum of the negative numbers of a given list of numbers.\nThe solution must pass:\nassert sum_negativenum([2, 4, -6, -9, 11, -12, 14, -5, 17])==-32\nassert sum_negativenum([10,15,-14,13,-18,12,-20])==-52\nassert sum_negativenum([19, -65, 57, 39, 152,-639, 121, 44, 90, -190])==-894",
+    "Write a complete Python solution to the following task. Return the solution in a single Python code block.\nWrite a function to check if all values are same in a dictionary.\nThe solution must pass:\nassert check_value({'Cierra Vega': 12, 'Alden Cantrell': 12, 'Kierra Gentry': 12, 'Pierre Cox': 12},10)==False\nassert check_value({'Cierra Vega': 12, 'Alden Cantrell': 12, 'Kierra Gentry': 12, 'Pierre Cox': 12},12)==True\nassert check_value({'Cierra Vega': 12, 'Alden Cantrell': 12, 'Kierra Gentry': 12, 'Pierre Cox': 12},5)==False",
+    "Write a complete Python solution to the following task. Return the solution in a single Python code block.\nWrite a function that takes in a dictionary and integer n and filters the dictionary to only include entries with values strictly greater than n.\nThe solution must pass:\nassert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},170)=={'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\nassert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},180)=={'Pierre Cox': 190}\nassert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},190)=={}",
+    "Write a complete Python solution to the following task. Return the solution in a single Python code block.\nWrite a function to find the nth octagonal number.\nThe solution must pass:\nassert is_octagonal(5) == 65\nassert is_octagonal(10) == 280\nassert is_octagonal(15) == 645"
+  ],
+  "rendered_prompts": [
+    "<|turn>user\nWrite a complete Python solution to the following task. Return the solution in a single Python code block.\nWrite a function to calculate the sum of the negative numbers of a given list of numbers.\nThe solution must pass:\nassert sum_negativenum([2, 4, -6, -9, 11, -12, 14, -5, 17])==-32\nassert sum_negativenum([10,15,-14,13,-18,12,-20])==-52\nassert sum_negativenum([19, -65, 57, 39, 152,-639, 121, 44, 90, -190])==-894<turn|>\n<|turn>model\n",
+    "<|turn>user\nWrite a complete Python solution to the following task. Return the solution in a single Python code block.\nWrite a function to check if all values are same in a dictionary.\nThe solution must pass:\nassert check_value({'Cierra Vega': 12, 'Alden Cantrell': 12, 'Kierra Gentry': 12, 'Pierre Cox': 12},10)==False\nassert check_value({'Cierra Vega': 12, 'Alden Cantrell': 12, 'Kierra Gentry': 12, 'Pierre Cox': 12},12)==True\nassert check_value({'Cierra Vega': 12, 'Alden Cantrell': 12, 'Kierra Gentry': 12, 'Pierre Cox': 12},5)==False<turn|>\n<|turn>model\n",
+    "<|turn>user\nWrite a complete Python solution to the following task. Return the solution in a single Python code block.\nWrite a function that takes in a dictionary and integer n and filters the dictionary to only include entries with values strictly greater than n.\nThe solution must pass:\nassert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},170)=={'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\nassert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},180)=={'Pierre Cox': 190}\nassert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},190)=={}<turn|>\n<|turn>model\n",
+    "<|turn>user\nWrite a complete Python solution to the following task. Return the solution in a single Python code block.\nWrite a function to find the nth octagonal number.\nThe solution must pass:\nassert is_octagonal(5) == 65\nassert is_octagonal(10) == 280\nassert is_octagonal(15) == 645<turn|>\n<|turn>model\n"
+  ],
+  "prompt_token_sha256": "f9e9934caaaee825f90c2dd77858402e448c18fe4790d88979e033cd48fbfaef",
+  "prefix_kv_sha256": "047e2da62e06615b697bdba006322630916c4c89f83d158d0480c448f6940d68",
+  "canvas_start_positions": [
+    181,
+    187,
+    252,
+    90
+  ],
+  "prefill_seconds": 1.432140925899148,
+  "cache_logical_bytes": 3692954080,
+  "cache_protocol": "Full prefill with last_state=None; cache hashing excluded from prefill timer"
+}

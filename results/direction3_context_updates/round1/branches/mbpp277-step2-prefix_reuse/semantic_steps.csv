@@ -1,0 +1,7 @@
+﻿completed_step,parseable,correct,required_field_accuracy,unaffected_field_accuracy,context_phase,context_label,prefix_kv_sha256,answer_json
+1,False,False,,,before_update,old,,null
+2,False,False,,,before_update,old,,null
+3,False,False,,,current_context,new,047e2da62e06615b697bdba006322630916c4c89f83d158d0480c448f6940d68,null
+4,False,False,,,current_context,new,047e2da62e06615b697bdba006322630916c4c89f83d158d0480c448f6940d68,null
+5,True,True,,,current_context,new,047e2da62e06615b697bdba006322630916c4c89f83d158d0480c448f6940d68,null
+6,True,True,,,current_context,new,047e2da62e06615b697bdba006322630916c4c89f83d158d0480c448f6940d68,null

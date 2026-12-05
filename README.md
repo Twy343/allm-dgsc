@@ -18,12 +18,15 @@ See [method taxonomy](docs/INTERVENTION_TAXONOMY.md) for what counts as an opera
 
 Direction 2 tested whether relocating self-conditioning probability moves neighboring
 predictions in generated code. The MBPP277 pilot completed five conditions with one
-eligibility skip. The whole-conditional follow-up has no new native intervention
-observations. [Results and evidence](docs/DIRECTION2_RESULTS.md)
-Direction 3 has a [six-case context-update suite](docs/DIRECTION3_SUITE.md):
-coverage controls, SC/canvas interventions and scheduled context reversion,
-using one resident model. Real-checkpoint gates and Direction 3 results remain
-pending. See [execution status](docs/DIRECTION3_RUN.md).
+eligibility skip. [Results and evidence](docs/DIRECTION2_RESULTS.md)
+
+Direction 3 now has [two context-update case studies](results/direction3_context_updates/round1/README.md)
+and a [continuous revision example](results/direction3_context_updates/reversal/README.md):
+the same active generation changes `11 -> 13 -> 11` after two context updates.
+Matched controls and full-checkpoint replay gates pass; these are case-level
+observations, not population rates. Further context experiments are queued; a [simple delivery-agent illustration](docs/DIRECTION3_AGENT.md)
+is implemented but has no model result yet. See [suite design](docs/DIRECTION3_SUITE.md)
+and [execution status](docs/DIRECTION3_RUN.md).
 
 ## Layout
 
@@ -53,8 +56,9 @@ allm-dgsc/
 and full/disabled/top-k/threshold SC modes. The three experiment directories
 contain intervention or evaluation operators. The validated resident debugger
 used for the archived study is included in its exact execution-source package;
-its scope is canvas0. Context/KV refresh and multi-canvas resume are not yet
-validated by that debugger.
+its scope is canvas0. Direction 3 separately validates prefix/KV replacement
+and same-context restored-state/trace parity on active canvas0. Multi-canvas
+resume and forced suffix updates remain unvalidated.
 
 ## Experiments
 
@@ -63,8 +67,8 @@ validated by that debugger.
    downstream consistency.
 2. **Positional intervention:** move or anchor candidate token probability mass
    and measure coordinated responses at neighboring positions.
-3. **Dynamic revision:** reopen a converged canvas under updated context and
-   measure required edits, unnecessary edits, and preservation.
+3. **Dynamic revision:** update context during denoising and measure required
+   edits, unnecessary edits, preservation and repeated revision.
 
 Shared prerequisites include full/disabled/sparse SC baselines, matched controls,
 fixed-step trajectories, and logging of canvas, logits, probabilities, SC,

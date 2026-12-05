@@ -37,10 +37,20 @@ def validate_conditions(case):
             if edit or len(schedule) > 2:
                 raise ValueError('Initial context cycles are separate from SC content edits')
             times = [e['after_active_steps'] for e in schedule]
-            if times != sorted(set(times)) or any(type(t) is not int or not 1 <= t <= 4 for t in times):
-                raise ValueError('Declare one or two ascending context-switch times within four steps')
+            if times != sorted(set(times)) or any(type(t) is not int or not 1 <= t < 48 for t in times):
+                raise ValueError('Declare ascending context-switch times within the native schedule')
+            if any(start+t>=48 for start in case['update_steps'] for t in times):
+                raise ValueError('Context switch exceeds the remaining native schedule')
             if any(e['context'] not in ('old','new') or e['sc'] not in ('reuse','reset') for e in schedule):
                 raise ValueError('Invalid scheduled context/SC policy')
+            if any(type(e.get('when_current_correct',False)) is not bool for e in schedule):
+                raise ValueError('Correctness trigger must be Boolean')
+        if condition.get('equivalent_to'):
+            previous=seen.get(condition['equivalent_to'])
+            if (not previous or any(condition[k]!=previous[k] for k in ('context','sc')) or edit or
+                previous.get('edit') or previous.get('context_schedule') or not schedule or
+                any(e['context']!=condition['context'] or e['sc']!='reuse' for e in schedule)):
+                raise ValueError('Equivalence is reserved for same-context, SC-preserving rebind controls')
         if condition.get('repeat_of'):
             previous = seen.get(condition['repeat_of'])
             if not previous or any(condition.get(k) != previous.get(k) for k in ('context','sc','edit','context_schedule')):
@@ -85,7 +95,7 @@ def apply_condition_edit(engine, case, condition, focus):
     return engine.edits[len(edits):]
 
 
-def advance_branch(engine, case, condition, focus, budget=None, contexts=None, on_engine=None):
+def advance_branch(engine, case, condition, focus, budget=None, contexts=None, on_engine=None, readout=None, stop_on_focus=False):
     applied, requested = 0, condition.get('edit',{}).get('pulses',1)
     base_step = engine.state.step
     schedule = condition.get('context_schedule', [])
@@ -93,20 +103,33 @@ def advance_branch(engine, case, condition, focus, budget=None, contexts=None, o
     current_context = condition['context']
     if schedule and contexts is None:
         raise ValueError('Scheduled switches require prepared context caches')
+    if any(e.get('when_current_correct') for e in schedule) and readout is None:
+        raise ValueError('Correctness-gated context switches require an explicit readout')
     while not engine.finished:
+        if stop_on_focus and bool(engine.state.done[focus]):
+            break
         if budget:
             budget.check('step', 10)
         if len(switches) < len(schedule):
             event = schedule[len(switches)]
             if engine.state.step-base_step >= event['after_active_steps'] and not bool(engine.state.done[focus]):
-                from .context import fork_context
+                preceding=readout(engine,current_context) if event.get('when_current_correct') else None
+                ready=preceding is None or preceding['correct']
+            else:
+                ready=False
+            if ready:
+                from .context import fork_context, park_context, activate_context
                 name='__context_cycle'
                 engine.save(name)
+                park_context(contexts[current_context],branch=engine)
+                activate_context(contexts[event['context']])
                 engine=fork_context(engine,contexts[event['context']],mode='active',
                     policy=event['sc'],snapshot=name,focus=focus)
                 current_context=event['context']
                 engine.edits[-1]['context_label']=current_context
-                switches.append(dict(after_completed_step=engine.state.step,context=current_context,sc=event['sc']))
+                switches.append(dict(after_completed_step=engine.state.step,context=current_context,sc=event['sc'],
+                    preceding_requirement_score=preceding,
+                    rule='not_before_declared_delay_and_current_correct' if event.get('when_current_correct') else 'declared_delay'))
                 if on_engine:
                     on_engine(engine)
         started = time.perf_counter()
@@ -120,4 +143,5 @@ def advance_branch(engine, case, condition, focus, budget=None, contexts=None, o
                 applied_pulses=applied,
                 final_context=current_context,requested_context_switches=len(schedule),
                 applied_context_switches=switches,context_schedule_complete=len(switches)==len(schedule),
+                continuation_scope='focus_adaptive_stop' if stop_on_focus else 'whole_batch',
                 alignment='Fixed physical coordinates; later semantic shifts are not silently tracked.')

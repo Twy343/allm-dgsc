@@ -1,0 +1,30 @@
+{
+  "case_id": "mbpp:277",
+  "seed": 100008,
+  "actual_total_steps": 7,
+  "canvases": 1,
+  "steps_per_canvas": "[7]",
+  "stop_reasons": "[\"adaptive\"]",
+  "steps_csv": "mbpp-277_steps.csv",
+  "tokens_csv": "mbpp-277_tokens.csv",
+  "decoded_canvas": "<|channel>thought\n<channel|>```python\ndef dict_filter(d, n):\n    \"\"\"\n    Filters a dictionary to include only entries with values \n    greater than or equal to n.\n    \"\"\"\n    return {k: v for k, v in d.items() if v >= n}\n\n# Test cases\nif __name__ == \"__main__\":\n    assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}, 170) == {'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\n    assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}, 180) == {'Alden Cantrell': 180, 'Pierre Cox': 190}\n    assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': ",
+  "scope": "canvas0",
+  "edits": [],
+  "focus_adaptive_stop": true,
+  "stop_reason": "adaptive",
+  "semantic_score": {
+    "correct": true,
+    "parseable": true,
+    "answer": null,
+    "required_field_accuracy": null,
+    "unaffected_field_accuracy": null,
+    "details": {
+      "function_only_status": "tested",
+      "tests_passed": 3,
+      "tests_total": 3,
+      "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": true}]"
+    },
+    "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+  },
+  "semantic_output_view": "Native EOS-masked view; raw canvas and token traces are preserved."
+}

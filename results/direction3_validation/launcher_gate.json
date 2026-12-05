@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "cases": [
+    "success",
+    "worker_failure_exit137",
+    "gate_failure_blocks_worker"
+  ],
+  "actual_checkpoint_executed": false,
+  "worker_mocked": true,
+  "launcher_sha256": "83d4495fe502443c36b8f0cd50d8cc1c7de5572aef4e35d6c05aa1d4e8ee2d0a",
+  "evidence": "Actual deployed launcher; real source/dependency identity check in success/worker-failure cases; correct CLI arguments checked; dummy interactive shell retained in all cases. No live allocation was exited."
+}

@@ -15,7 +15,7 @@ from gemma.gm.nn.gemma4 import _config, _modules
 from gemma.gm.utils import _types
 from unittest import mock
 
-from exp_code.dynamic_revision.context import array_hash, fork_context, prepare_context
+from exp_code.dynamic_revision.context import array_hash, fork_context, prepare_context, park_context, activate_context
 from exp_code.dynamic_revision.conditions import advance_branch, apply_condition_edit
 
 
@@ -103,6 +103,23 @@ class WideTinyChat(TinyChat):
             max_denoising_steps=4,text_vocab_size=32)
 
 
+class FixedTwoStops:
+    def should_stop(self,*,step,**kwargs):
+        return jnp.array([step>=1,step>=3])
+
+
+class TwoBatchChat(WideTinyChat):
+    def _get_inputs(self,**kwargs):
+        ids=[1,7,8,9] if 'updated' in kwargs['prompt'][0] else [1,5,6]
+        return _types.Input(text=jnp.tile(jnp.array([ids],jnp.int32),(2,1)),images=None,
+                            config=self.config.input_config)
+
+    def _initialize_sampler_loop(self,sampling):
+        return _sampler.DiffusionSampler(model=self.model,end_tokens=(),forbidden_tokens=(),
+            sampling=None,cache_length=512,special_tokens=None,canvas_length=256,
+            max_denoising_steps=4,text_vocab_size=32,early_stop_fn=FixedTwoStops())
+
+
 class ConditionIntegrationTests(RevisionIntegrationTests):
     @classmethod
     def setUpClass(cls):
@@ -174,6 +191,91 @@ class ConditionIntegrationTests(RevisionIntegrationTests):
         self.assertFalse(delivery['context_schedule_complete'])
         self.assertEqual(delivery['final_context'],'new')
         self.assertEqual(delivery['applied_context_switches'],[])
+
+    def test_two_switch_cycle_preserves_continuous_time_and_final_cache(self):
+        original,updated,engine=self.branch()
+        condition=dict(context='new',sc='reuse',context_schedule=[
+            dict(after_active_steps=1,context='old',sc='reuse'),
+            dict(after_active_steps=2,context='new',sc='reuse')])
+        engine,delivery=advance_branch(engine,{},condition,0,contexts={'old':original,'new':updated})
+        self.assertTrue(delivery['context_schedule_complete'])
+        self.assertEqual([e['after_completed_step'] for e in delivery['applied_context_switches']],[2,3])
+        self.assertEqual([e['context'] for e in delivery['applied_context_switches']],['old','new'])
+        self.assertEqual(engine.state.step,4)
+        self.assertIs(engine.cache,updated.engine.cache)
+        self.assertEqual([e['step'] for e in engine.recorder.events],list(range(4)))
+
+    def test_two_identical_rebinds_match_uninterrupted_state_and_trace(self):
+        original,updated,engine=self.branch()
+        condition=dict(context='new',sc='reuse',context_schedule=[
+            dict(after_active_steps=t,context='new',sc='reuse') for t in (1,2)])
+        engine,delivery=advance_branch(engine,{},condition,0,contexts={'old':original,'new':updated})
+        hold=fork_context(original.engine,updated,mode='active',policy='reuse',snapshot='base')
+        hold.run()
+        from exp_code.dynamic_revision.run import engine_signature
+        self.assertEqual(len(delivery['applied_context_switches']),2)
+        self.assertEqual(engine_signature(engine),engine_signature(hold))
+
+    def test_host_cache_roundtrip_keeps_identical_branch(self):
+        original,updated,first=self.branch()
+        first.run()
+        expected=np.array(first.state.canvas)
+        cache_hash=[array_hash(x) for x in jax.tree.leaves(updated.engine.cache)]
+        park_context(updated,branch=first)
+        self.assertTrue(updated.cache_on_host)
+        self.assertTrue(all(isinstance(x,np.ndarray) for x in jax.tree.leaves(first.cache)))
+        activate_context(updated)
+        self.assertFalse(updated.cache_on_host)
+        self.assertEqual(cache_hash,[array_hash(x) for x in jax.tree.leaves(updated.engine.cache)])
+        second=fork_context(original.engine,updated,mode='active',policy='reuse',snapshot='base')
+        second.run()
+        np.testing.assert_array_equal(second.state.canvas,expected)
+        np.testing.assert_array_equal(second.state.sc_embeddings,first.state.sc_embeddings)
+        self.assertIsInstance(second.state.sc_logits,np.ndarray)
+
+    def test_compiled_callback_does_not_keep_retired_engine_alive(self):
+        import gc,weakref
+        context=prepare_context(self.chat,['original'],11)
+        context.engine.step()
+        reference=weakref.ref(context.engine)
+        del context
+        gc.collect()
+        self.assertIsNone(reference())
+
+    def test_correctness_gated_switch_waits_for_observed_current_answer(self):
+        original,updated,engine=self.branch()
+        condition=dict(context='new',sc='reuse',context_schedule=[dict(
+            after_active_steps=1,context='old',sc='reuse',when_current_correct=True)])
+        _,delivery=advance_branch(engine,{},condition,0,contexts={'old':original,'new':updated},
+            readout=lambda e,label:dict(correct=e.state.step>=3,answer='fixture'))
+        self.assertEqual(delivery['applied_context_switches'][0]['after_completed_step'],3)
+        self.assertTrue(delivery['applied_context_switches'][0]['preceding_requirement_score']['correct'])
+
+    def test_same_context_scheduled_rebind_matches_hold_exactly(self):
+        original,updated,engine=self.branch()
+        condition=dict(context='new',sc='reuse',context_schedule=[dict(after_active_steps=1,context='new',sc='reuse')])
+        switched,delivery=advance_branch(engine,{},condition,0,contexts={'old':original,'new':updated})
+        hold=fork_context(original.engine,updated,mode='active',policy='reuse',snapshot='base')
+        hold.run()
+        from exp_code.dynamic_revision.run import engine_signature
+        self.assertTrue(delivery['context_schedule_complete'])
+        self.assertEqual(engine_signature(switched),engine_signature(hold))
+
+    def test_focus_stop_matches_native_frozen_output_while_other_member_continues(self):
+        chat=TwoBatchChat(self.chat.model,self.chat.params,self.chat.config)
+        original=prepare_context(chat,['original','original'],11)
+        updated=prepare_context(chat,['updated','updated'],11)
+        original.engine.until(1);original.engine.save('base')
+        a=fork_context(original.engine,updated,mode='active',policy='reuse',snapshot='base')
+        b=fork_context(original.engine,updated,mode='active',policy='reuse',snapshot='base')
+        a,delivery=advance_branch(a,{},dict(context='new'),0,stop_on_focus=True)
+        b,_=advance_branch(b,{},dict(context='new'),0)
+        self.assertEqual(a.state.step,2);self.assertEqual(b.state.step,4)
+        self.assertFalse(a.finished)
+        np.testing.assert_array_equal(a.state.canvas[0],b.state.canvas[0])
+        for x,y in zip(a.recorder.events,b.recorder.events[:2],strict=True):
+            np.testing.assert_array_equal(x['after'][0],y['after'][0])
+        self.assertEqual(delivery['continuation_scope'],'focus_adaptive_stop')
 
 
 if __name__ == '__main__':unittest.main()

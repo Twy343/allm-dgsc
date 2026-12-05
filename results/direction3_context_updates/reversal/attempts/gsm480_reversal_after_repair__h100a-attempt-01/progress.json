@@ -1,0 +1,313 @@
+[
+  {
+    "step": 10,
+    "condition": "hold_new",
+    "status": "complete",
+    "branch": "gsm480_reversal_after_repair__h100a-attempt-01/after-10-hold_new",
+    "focus_total_steps": 32,
+    "focus_continuation_steps": 22,
+    "batch_total_steps": 32,
+    "instrumented_seconds": 36.082376713864505,
+    "delivery": {
+      "requested_pulses": 0,
+      "applied_pulses": 0,
+      "final_context": "new",
+      "requested_context_switches": 0,
+      "applied_context_switches": [],
+      "context_schedule_complete": true,
+      "continuation_scope": "focus_adaptive_stop",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "13",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "13",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "13",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "13",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "13",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "13",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "rebind_same_new",
+    "status": "complete",
+    "branch": "gsm480_reversal_after_repair__h100a-attempt-01/after-10-rebind_same_new",
+    "focus_total_steps": 32,
+    "focus_continuation_steps": 22,
+    "batch_total_steps": 32,
+    "instrumented_seconds": 41.43345791613683,
+    "delivery": {
+      "requested_pulses": 0,
+      "applied_pulses": 0,
+      "final_context": "new",
+      "requested_context_switches": 1,
+      "applied_context_switches": [
+        {
+          "after_completed_step": 17,
+          "context": "new",
+          "sc": "reuse",
+          "preceding_requirement_score": {
+            "correct": true,
+            "parseable": true,
+            "answer": "13",
+            "required_field_accuracy": null,
+            "unaffected_field_accuracy": null,
+            "details": {
+              "passed": true,
+              "prediction": "13",
+              "expected": "13",
+              "status": "ok"
+            },
+            "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+          },
+          "rule": "not_before_declared_delay_and_current_correct"
+        }
+      ],
+      "context_schedule_complete": true,
+      "continuation_scope": "focus_adaptive_stop",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "13",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "13",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "13",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "13",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "13",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "13",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "revert_old_reuse",
+    "status": "complete",
+    "branch": "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reuse",
+    "focus_total_steps": 32,
+    "focus_continuation_steps": 22,
+    "batch_total_steps": 32,
+    "instrumented_seconds": 41.550512054003775,
+    "delivery": {
+      "requested_pulses": 0,
+      "applied_pulses": 0,
+      "final_context": "old",
+      "requested_context_switches": 1,
+      "applied_context_switches": [
+        {
+          "after_completed_step": 17,
+          "context": "old",
+          "sc": "reuse",
+          "preceding_requirement_score": {
+            "correct": true,
+            "parseable": true,
+            "answer": "13",
+            "required_field_accuracy": null,
+            "unaffected_field_accuracy": null,
+            "details": {
+              "passed": true,
+              "prediction": "13",
+              "expected": "13",
+              "status": "ok"
+            },
+            "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+          },
+          "rule": "not_before_declared_delay_and_current_correct"
+        }
+      ],
+      "context_schedule_complete": true,
+      "continuation_scope": "focus_adaptive_stop",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "11",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "revert_old_reset",
+    "status": "complete",
+    "branch": "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reset",
+    "focus_total_steps": 30,
+    "focus_continuation_steps": 20,
+    "batch_total_steps": 30,
+    "instrumented_seconds": 38.66378975100815,
+    "delivery": {
+      "requested_pulses": 0,
+      "applied_pulses": 0,
+      "final_context": "old",
+      "requested_context_switches": 1,
+      "applied_context_switches": [
+        {
+          "after_completed_step": 17,
+          "context": "old",
+          "sc": "reset",
+          "preceding_requirement_score": {
+            "correct": true,
+            "parseable": true,
+            "answer": "13",
+            "required_field_accuracy": null,
+            "unaffected_field_accuracy": null,
+            "details": {
+              "passed": true,
+              "prediction": "13",
+              "expected": "13",
+              "status": "ok"
+            },
+            "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+          },
+          "rule": "not_before_declared_delay_and_current_correct"
+        }
+      ],
+      "context_schedule_complete": true,
+      "continuation_scope": "focus_adaptive_stop",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "11",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  }
+]
