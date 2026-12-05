@@ -348,6 +348,8 @@ def main():
         successful.append(resident.run_case(case_id))
         if getattr(resident, 'deferred', False) or getattr(resident, 'blocked', False):
             break
+        if hasattr(resident,'pause_requested') and resident.pause_requested():
+            break
     pending = selected[len(successful):]
     write_json(args.output/'execution_status.json', dict(
         status='deferred' if pending or getattr(resident,'deferred',False) else 'planned_cases_finished' if all(successful) else 'case_errors_model_retained',

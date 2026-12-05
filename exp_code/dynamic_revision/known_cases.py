@@ -158,25 +158,39 @@ class KnownCaseSession(ResearchSession):
                 raise ValueError('Resume requires matching checkpoint, dependencies and physical GPU: '+key)
         old_plan=json.loads((root/'active_plan.json').read_text(encoding='utf-8')) if (root/'active_plan.json').exists() else previous['plan']
         old_cases={c['id']:c for c in old_plan['cases']}
-        if any(cid not in old_cases or digest(case)!=digest(old_cases[cid]) for cid,case in self.cases.items()):
+        if any(cid in old_cases and digest(case)!=digest(old_cases[cid]) for cid,case in self.cases.items()):
             raise ValueError('Resume case definitions differ')
         queue=json.loads((root/'queue_state.json').read_text(encoding='utf-8'))
-        journal=json.loads((root/'completed_conditions.json').read_text(encoding='utf-8'))
         complete=set()
-        for entry in journal.values():
+        chain=[];cursor=root
+        while cursor is not None:
+            if cursor in chain or len(chain)>=8:
+                raise ValueError('Invalid recovery chain')
+            chain.append(cursor)
+            history=json.loads((cursor/'session.json').read_text(encoding='utf-8'))
+            if any(history[k]!=current[k] for k in ('declared_checkpoint_sha256','dependencies','nvidia_smi')):
+                raise ValueError('Recovery-chain hardware/checkpoint mismatch')
+            parent=history.get('resume_from')
+            cursor=Path(parent).resolve() if parent else None
+        entries=[]
+        for base in reversed(chain):
+            journal_path=base/'completed_conditions.json'
+            journal=json.loads(journal_path.read_text(encoding='utf-8')) if journal_path.exists() else {}
+            entries.extend((base,entry) for entry in journal.values())
+        for base,entry in entries:
             for relative,expected in entry['artifacts'].items():
-                path=(root/relative).resolve()
-                if not path.is_relative_to(root) or not path.is_file() or file_hash(path)!=expected:
+                path=(base/relative).resolve()
+                if not path.is_relative_to(base) or not path.is_file() or file_hash(path)!=expected:
                     raise ValueError('Prior branch artifact mismatch')
             record=entry['record']
-            validation=json.loads((root/record['branch']/'validation.json').read_text(encoding='utf-8'))
+            validation=json.loads((base/record['branch']/'validation.json').read_text(encoding='utf-8'))
             if not validation.get('complete') or validation.get('status')!='passed' or validation.get('state_sha256')!=entry['state_sha256']:
                 raise ValueError('Prior branch is not a complete validated state')
             cid=Path(record['branch']).parts[0].rsplit('-attempt-',1)[0]
             complete.add((cid,record['step'],record['condition']))
             self.prior_signatures[(cid,record['step'],record['condition'])]=entry['state_sha256']
         for cid,tasks in self.todo.items():
-            pending=queue['pending'][cid]
+            pending=queue['pending'].get(cid,tasks)
             for task in tasks:
                 if task not in pending and (cid,task['step'],task['condition']) not in complete:
                     if queue.get('outcomes',{}).get(cid) not in ('source_ineligible','fresh_target_ineligible','no_eligible_breakpoint'):
@@ -255,6 +269,9 @@ class KnownCaseSession(ResearchSession):
         from .protocol import digest
         if case_id not in self.cases:
             raise ValueError('Unknown case')
+        if not self.todo.get(case_id):
+            print('RETAINED_COMPLETED_REQUESTS',case_id,flush=True)
+            return True
         case=self.cases[case_id]
         count=self.attempts.get(case_id,0)+1
         self.attempts[case_id]=count
@@ -422,8 +439,17 @@ class KnownCaseSession(ResearchSession):
                     self.run_case(case_id)
                 if self.blocked or self.deferred:
                     break
+                if self.pause_requested():
+                    break
             return
         super().do_run(arg)
+
+    def pause_requested(self):
+        flag=self.output/'pause_after_case'
+        if not flag.exists():return False
+        flag.rename(self.output/f'pause-handled-{time.time_ns()}')
+        print('PAUSED_AT_CASE_BOUNDARY; weights retained; resident commands available.',flush=True)
+        return True
 
     def do_status(self,arg):
         self._save_queue()

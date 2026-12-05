@@ -159,6 +159,14 @@ class RevisionSuiteTests(unittest.TestCase):
             before.journal.remember({},branch,record,'state');before._save_queue()
             resumed=KnownCaseSession(model,self.plan,new);resumed.resume_from(old)
             self.assertNotIn(task,resumed.todo[cid]);self.assertIs(resumed.chat,model)
+            (new/'session.json').write_text(json.dumps(dict(metadata,plan=self.plan,resume_from=str(old))))
+            third=root/'third';third.mkdir()
+            (third/'session.json').write_text(json.dumps(dict(metadata,plan=self.plan,resume_from=str(new))))
+            inherited=KnownCaseSession(model,self.plan,third);inherited.resume_from(new)
+            self.assertNotIn(task,inherited.todo[cid])
+            inherited.todo[cid]=[]
+            self.assertTrue(inherited.run_case(cid))
+            self.assertFalse(list(third.glob('*-attempt-*')))
             validation.write_text('{}')
             with self.assertRaises(ValueError):KnownCaseSession(model,self.plan,new).resume_from(old)
 
