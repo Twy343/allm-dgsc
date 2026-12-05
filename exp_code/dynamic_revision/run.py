@@ -274,6 +274,7 @@ def main():
     parser.add_argument('--checkpoint', type=Path)
     parser.add_argument('--model-shards', type=int, choices=(1,2), default=1,
                         help='Shard model weights across one or two GPUs on the same node')
+    parser.add_argument('--resume-from',type=Path,help='Verify completed evidence and inherit pending requests from an earlier resident run')
     parser.add_argument('--case', action='append', help='Run only these case IDs; repeat flag to select more')
     parser.add_argument('--output', type=Path, default=Path('outputs/dynamic-revision-development'))
     parser.add_argument('--batch', action='store_true', help='Explicitly exit after planned cases instead of retaining the model')
@@ -313,6 +314,7 @@ def main():
     write_json(args.output/'session.json', dict(protocol=summary, plan=plan,
         execution_status='initializing; no results yet', selected=selected,
         checkpoint=str(args.checkpoint), declared_checkpoint_sha256=manifest['sha256'],
+        resume_from=str(args.resume_from.resolve()) if args.resume_from else None,
         checkpoint_verification='Manifest self-consistency only; payload hashes not recomputed by this script',
         source_files_sha256=source_hashes, python=sys.version,
         dependencies={k: importlib.metadata.version(k) for k in ('jax','jaxlib','flax','numpy')},
@@ -330,8 +332,19 @@ def main():
         cache_length=plan['cache_length'], max_out_length=plan.get('max_new_tokens', 256), canvas_length=256,
         max_denoising_steps=48, context_sharding=sampling_sharding)
     resident = session_class(chat, plan, args.output, budget=budget)
+    if args.resume_from:
+        if not hasattr(resident,'resume_from'):
+            raise ValueError('Resume is supported only for registered known-case plans')
+        try:
+            resident.resume_from(args.resume_from)
+        except Exception:
+            resident.blocked=True
+            write_json(args.output/'resume_failure.json',dict(traceback=traceback.format_exc(),model_retained=True))
+            print('RESUME_REJECTED_MODEL_RETAINED',traceback.format_exc(),flush=True)
     successful = []
     for case_id in selected:
+        if getattr(resident,'blocked',False):
+            break
         successful.append(resident.run_case(case_id))
         if getattr(resident, 'deferred', False) or getattr(resident, 'blocked', False):
             break

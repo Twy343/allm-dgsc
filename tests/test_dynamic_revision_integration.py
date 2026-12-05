@@ -192,5 +192,14 @@ class ConditionIntegrationTests(RevisionIntegrationTests):
         np.testing.assert_array_equal(second.state.sc_embeddings,first.state.sc_embeddings)
         self.assertIsInstance(second.state.sc_logits,np.ndarray)
 
+    def test_compiled_callback_does_not_keep_retired_engine_alive(self):
+        import gc,weakref
+        context=prepare_context(self.chat,['original'],11)
+        context.engine.step()
+        reference=weakref.ref(context.engine)
+        del context
+        gc.collect()
+        self.assertIsNone(reference())
+
 
 if __name__ == '__main__':unittest.main()

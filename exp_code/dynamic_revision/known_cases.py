@@ -143,6 +143,57 @@ class KnownCaseSession(ResearchSession):
                              for k in self._conditions(c)] for c in self.cases.values()}
         session = output/'session.json'
         self.run_identity = digest(json.loads(session.read_text(encoding='utf-8')) if session.exists() else plan)
+        self.reference_gates={}
+
+    def resume_from(self,root):
+        """Keep verified prior results; regenerate and validate all live states."""
+        from .protocol import digest
+        from .journal import file_hash
+        root=Path(root).resolve()
+        previous=json.loads((root/'session.json').read_text(encoding='utf-8'))
+        current=json.loads((self.output/'session.json').read_text(encoding='utf-8'))
+        for key in ('declared_checkpoint_sha256','dependencies','nvidia_smi'):
+            if previous[key]!=current[key]:
+                raise ValueError('Resume requires matching checkpoint, dependencies and physical GPU: '+key)
+        old_plan=json.loads((root/'active_plan.json').read_text(encoding='utf-8')) if (root/'active_plan.json').exists() else previous['plan']
+        old_cases={c['id']:c for c in old_plan['cases']}
+        if any(cid not in old_cases or digest(case)!=digest(old_cases[cid]) for cid,case in self.cases.items()):
+            raise ValueError('Resume case definitions differ')
+        queue=json.loads((root/'queue_state.json').read_text(encoding='utf-8'))
+        journal=json.loads((root/'completed_conditions.json').read_text(encoding='utf-8'))
+        complete=set()
+        for entry in journal.values():
+            for relative,expected in entry['artifacts'].items():
+                path=(root/relative).resolve()
+                if not path.is_relative_to(root) or not path.is_file() or file_hash(path)!=expected:
+                    raise ValueError('Prior branch artifact mismatch')
+            record=entry['record']
+            validation=json.loads((root/record['branch']/'validation.json').read_text(encoding='utf-8'))
+            if not validation.get('complete') or validation.get('status')!='passed' or validation.get('state_sha256')!=entry['state_sha256']:
+                raise ValueError('Prior branch is not a complete validated state')
+            cid=Path(record['branch']).parts[0].rsplit('-attempt-',1)[0]
+            complete.add((cid,record['step'],record['condition']))
+        for cid,tasks in self.todo.items():
+            pending=queue['pending'][cid]
+            for task in tasks:
+                if task not in pending and (cid,task['step'],task['condition']) not in complete:
+                    if queue.get('outcomes',{}).get(cid) not in ('source_ineligible','fresh_target_ineligible','no_eligible_breakpoint'):
+                        raise ValueError('Missing validated evidence for a retired request')
+            self.todo[cid]=pending
+            references=[]
+            for attempt in sorted(root.glob(cid+'-attempt-*')):
+                gate=attempt/'original_gate.json';context=attempt/'original_context.json'
+                if gate.exists() and context.exists():
+                    data=json.loads(gate.read_text(encoding='utf-8'))
+                    if data.get('status')=='passed':
+                        references.append(dict(gate=data,context=json.loads(context.read_text(encoding='utf-8'))))
+            if references:self.reference_gates[cid]=references[-1]
+        self.case_outcomes=dict(queue.get('outcomes',{}))
+        write_json(self.output/'resume_verified.json',dict(parent=str(root),verified_completed_requests=len(complete),
+            inherited_pending=sum(map(len,self.todo.values())),
+            policy='Weights reloaded after process death. States regenerated; native gates and available prior state/trace identity are checked.'))
+        self._save_queue()
+        print('RESUME_EVIDENCE_VERIFIED',len(complete),'pending',sum(map(len,self.todo.values())),flush=True)
 
     @staticmethod
     def _conditions(case):
@@ -189,6 +240,10 @@ class KnownCaseSession(ResearchSession):
         self.last_engine=context.engine
         context.engine.recorder.progress_label=case['source_case']+':original'
         gate=native_gate(self.chat,context,steps,self.budget)
+        reference=self.reference_gates.get(case['id'])
+        if reference and (reference['context']['prefix_kv_sha256']!=context.metadata['prefix_kv_sha256'] or
+                          reference['gate']['state_trace_sha256']!=gate['state_trace_sha256']):
+            raise ValueError('Regenerated source differs from prior validated state/trace')
         self._observe('source_gate',started)
         self.source_cache=(key,context,gate)
         return context,gate
@@ -243,6 +298,8 @@ class KnownCaseSession(ResearchSession):
             conditions=self._conditions(case)
             signatures={}
             for step in case['update_steps']:
+                if not any(task['step']==step for task in self.todo[case_id]):
+                    continue
                 snapshot='t'+str(step)
                 if snapshot not in original.engine.snapshots:
                     records.append(dict(step=step,status='breakpoint_not_reached'))
@@ -258,6 +315,8 @@ class KnownCaseSession(ResearchSession):
                 fingerprint=engine_signature(SimpleNamespace(state=saved[0],recorder=SimpleNamespace(events=saved[1])))
                 for condition in conditions:
                     name=condition['id']
+                    if dict(step=step,condition=name) not in self.todo[case_id]:
+                        continue
                     context=original if condition['context']=='old' else updated
                     identity=dict(run=self.run_identity,scenario=digest(case),step=step,
                         condition=condition,source_snapshot=fingerprint,prefix_KV=context.metadata['prefix_kv_sha256'])
