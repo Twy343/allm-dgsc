@@ -1,0 +1,6 @@
+{
+  "status": "failed",
+  "traceback": "Traceback (most recent call last):\n  File \"/insomnia001/depts/edu/users/yc4953/projects/allm-dgsc-revision-suite-20261203/exp_code/dynamic_revision/known_cases.py\", line 211, in run_case\n    original,gate=self._original(case,original_prompts)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/insomnia001/depts/edu/users/yc4953/projects/allm-dgsc-revision-suite-20261203/exp_code/dynamic_revision/known_cases.py\", line 183, in _original\n    context=prepare_context(self.chat,prompts,case['seed'])\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/insomnia001/depts/edu/users/yc4953/projects/allm-dgsc-revision-suite-20261203/exp_code/dynamic_revision/context.py\", line 48, in prepare_context\n    jax.block_until_ready(initial.cache)\n  File \"/insomnia001/depts/edu/users/yc4953/envs/allm/lib/python3.12/site-packages/jax/_src/api.py\", line 2790, in block_until_ready\n    xc.batched_block_until_ready(arrays)\njax.errors.JaxRuntimeError: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 12.25GiB with allocator GPU_0_bfc on device 0. [tf-allocator-allocation-error=''] [executable_name='jit_scatter']\n",
+  "model_retained": true,
+  "completed": []
+}

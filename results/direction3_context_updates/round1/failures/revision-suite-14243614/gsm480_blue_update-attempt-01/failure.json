@@ -1,0 +1,6 @@
+{
+  "status": "failed",
+  "traceback": "Traceback (most recent call last):\n  File \"/insomnia001/depts/edu/users/yc4953/projects/allm-dgsc-revision-suite-20261203/exp_code/dynamic_revision/known_cases.py\", line 211, in run_case\n    original,gate=self._original(case,original_prompts)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/insomnia001/depts/edu/users/yc4953/projects/allm-dgsc-revision-suite-20261203/exp_code/dynamic_revision/known_cases.py\", line 186, in _original\n    gate=native_gate(self.chat,context,steps,self.budget)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/insomnia001/depts/edu/users/yc4953/projects/allm-dgsc-revision-suite-20261203/exp_code/dynamic_revision/run.py\", line 87, in native_gate\n    raise ValueError('Native fresh-canvas parity failed; no revision branches permitted')\nValueError: Native fresh-canvas parity failed; no revision branches permitted\n",
+  "model_retained": true,
+  "completed": []
+}

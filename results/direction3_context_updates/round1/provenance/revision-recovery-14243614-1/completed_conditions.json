@@ -1,0 +1,578 @@
+{
+  "382c74639afc02a904da219f8728bc7e2a7da69c406762a316e51d19d32a3ae0": {
+    "record": {
+      "step": 10,
+      "condition": "prefix_reuse",
+      "status": "complete",
+      "branch": "gsm480_blue_update__h100a-attempt-01/after-10-prefix_reuse",
+      "focus_total_steps": 32,
+      "focus_continuation_steps": 22,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 55.58415420493111,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "new",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "13",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "13",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "13",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "9572d8ca4065834905b62420ef56627329a5cdb61a8528bf1dcd1c1eee253f74",
+    "artifacts": {
+      "gsm480_blue_update__h100a-attempt-01/after-10-prefix_reuse/branch.json": "0988e508377651cc3f633d2148ce13de69bf5f7f7d6f7a75c0945577234e2279",
+      "gsm480_blue_update__h100a-attempt-01/after-10-prefix_reuse/gsm8k-480.npz": "e78f04a68aae79aeb7c8f5fe697a6fe70386e40a3fcdeb1f06b041d91c66fbf7",
+      "gsm480_blue_update__h100a-attempt-01/after-10-prefix_reuse/gsm8k-480_steps.csv": "fb12e9fc52b0f80149f9f3f1f03a066ab673274619c3332cb63d4be57287f305",
+      "gsm480_blue_update__h100a-attempt-01/after-10-prefix_reuse/gsm8k-480_tokens.csv": "d81444d2ae82a2bb2559da08f2f3eb2505b7a3c257c762db87aeca45918a5404",
+      "gsm480_blue_update__h100a-attempt-01/after-10-prefix_reuse/semantic_steps.csv": "201da4b94676428894082d42d61dbfae6e2fcd10b6c4e6bacb8933c0c9f21848",
+      "gsm480_blue_update__h100a-attempt-01/after-10-prefix_reuse/validation.json": "3047af46f474006ba860d96e30849d34114c33c6f0bcb20400eb43241531e318"
+    }
+  },
+  "f0fdfef807b3b3e63aac051c0169f91560a48a32ab9aa39381d58903fd11cef5": {
+    "record": {
+      "step": 10,
+      "condition": "prefix_reset",
+      "status": "complete",
+      "branch": "gsm480_blue_update__h100a-attempt-01/after-10-prefix_reset",
+      "focus_total_steps": 23,
+      "focus_continuation_steps": 13,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 55.3178911623545,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "new",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "13",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "13",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "13",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "048ebe8d8877d3c9210f87653e94e3fc07e783e8bc404bb6bdc67e902eccc1b8",
+    "artifacts": {
+      "gsm480_blue_update__h100a-attempt-01/after-10-prefix_reset/branch.json": "10f849de83b651b6d44f2d67f8f28191b5e5e5367bd2dd25a9f1ea4b9da3d7ce",
+      "gsm480_blue_update__h100a-attempt-01/after-10-prefix_reset/gsm8k-480.npz": "4fac2b4611c29c5d9e26fdf4b95a7af265f6a1a1338e378ef14b3b0394111948",
+      "gsm480_blue_update__h100a-attempt-01/after-10-prefix_reset/gsm8k-480_steps.csv": "ca1919eb6cc60d2e651db7d8c1ea4e716e724d5fea549adb3cbda51e49e171d6",
+      "gsm480_blue_update__h100a-attempt-01/after-10-prefix_reset/gsm8k-480_tokens.csv": "6e2a32e7f02a2f0ba2021d9803057cada9c98c2bc3c8695cdbfde7da103d53e8",
+      "gsm480_blue_update__h100a-attempt-01/after-10-prefix_reset/semantic_steps.csv": "249da24ed98831cd5c3b2241994ce6b0f7d08c1e0049c935f946be263f2bd35c",
+      "gsm480_blue_update__h100a-attempt-01/after-10-prefix_reset/validation.json": "0c16622e57c930e709ff19421bbdc6451fdf30334393dce8d010557f01aa1733"
+    }
+  },
+  "2997d0341ee78f90543307823d64e57f35bf09097b333ff6a94121d122f907c8": {
+    "record": {
+      "step": 2,
+      "condition": "unchanged_context",
+      "status": "complete",
+      "branch": "mbpp277_strict__clock-attempt-01/after-2-unchanged_context",
+      "focus_total_steps": 7,
+      "focus_continuation_steps": 5,
+      "batch_total_steps": 48,
+      "instrumented_seconds": 69.77612422732636,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "old",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 3,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": true}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 1,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": false}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": false}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 3,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": true}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "574bd7ad2f9ed4f4b679ceef1ae0b3c6fb91054b14e61ff46f7ba1b166a2653f",
+    "artifacts": {
+      "mbpp277_strict__clock-attempt-01/after-2-unchanged_context/branch.json": "c29c598f130edbbf2a230fe285baf88db9778a1afca9e50dbf03ea3ba985b51a",
+      "mbpp277_strict__clock-attempt-01/after-2-unchanged_context/mbpp-277.npz": "96eeb3e99ee9f8f8942b6c8340f31895cc169e5a2ec7e232f018a910d2391443",
+      "mbpp277_strict__clock-attempt-01/after-2-unchanged_context/mbpp-277_steps.csv": "ca7ddb779020a8bbd5905b7f6e7fb47cd69cd9de20f2a6e37f4e709f63d3a3d4",
+      "mbpp277_strict__clock-attempt-01/after-2-unchanged_context/mbpp-277_tokens.csv": "10817be2438cb68fcc91d20b52ebf313da1ad9ec769b90c06c09e8136fdc6df6",
+      "mbpp277_strict__clock-attempt-01/after-2-unchanged_context/semantic_steps.csv": "279e21e3e38a64abfaad90737bdd2d290e4f87a3e12f1fcb7c6150ec58854ead",
+      "mbpp277_strict__clock-attempt-01/after-2-unchanged_context/validation.json": "a20535dd16198b15e6d1bad7a4da51ad2af827124f363ee4591d573172a72774"
+    }
+  },
+  "54178b7f85d2a2da4cc47cfc5563529e73e7e8c4cf3573ebeab7bc51272631f2": {
+    "record": {
+      "step": 2,
+      "condition": "prefix_reuse",
+      "status": "complete",
+      "branch": "mbpp277_strict__clock-attempt-01/after-2-prefix_reuse",
+      "focus_total_steps": 6,
+      "focus_continuation_steps": 4,
+      "batch_total_steps": 42,
+      "instrumented_seconds": 60.81052108993754,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "new",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 3,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{}\", \"actual_repr\": \"{}\", \"passed\": true}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 3,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{}\", \"actual_repr\": \"{}\", \"passed\": true}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 1,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": false}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{}\", \"passed\": false}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "0def74eaf7d76e508f046fc878e98a98a63c4d03650693211674f2cf04377853",
+    "artifacts": {
+      "mbpp277_strict__clock-attempt-01/after-2-prefix_reuse/branch.json": "a67b4b247d1341e9e754d47c49429556d1ed8bccfd3c46dc043992b41bcdc463",
+      "mbpp277_strict__clock-attempt-01/after-2-prefix_reuse/mbpp-277.npz": "28818fdaade14eeb8343237b6cd53451d26136efd3941cbcd6611b14fa5ba9dd",
+      "mbpp277_strict__clock-attempt-01/after-2-prefix_reuse/mbpp-277_steps.csv": "8a7c4b441eed81d601eafc2622337d2e2f14be69ead9b57e115756460edfb344",
+      "mbpp277_strict__clock-attempt-01/after-2-prefix_reuse/mbpp-277_tokens.csv": "24b2141c5eedf00a7b3dc49409a96e48d13749c29f6ce3b818fe66d37d9132d6",
+      "mbpp277_strict__clock-attempt-01/after-2-prefix_reuse/semantic_steps.csv": "69cff2b281c1d3723d4c9dfcd3dc951df0aeb46e4b16dac623ac776b9b440969",
+      "mbpp277_strict__clock-attempt-01/after-2-prefix_reuse/validation.json": "9f7c9eeb597512493c5262d2f80c1e94ad3cf71dbff81006ab0df335c7a1dd05"
+    }
+  },
+  "eeae8c7743a1e713ac42b59e287d0614a288b588838de20c437bdfd3ba4740e2": {
+    "record": {
+      "step": 2,
+      "condition": "prefix_reset",
+      "status": "complete",
+      "branch": "mbpp277_strict__clock-attempt-01/after-2-prefix_reset",
+      "focus_total_steps": 9,
+      "focus_continuation_steps": 7,
+      "batch_total_steps": 42,
+      "instrumented_seconds": 60.92486695991829,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "new",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 3,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{}\", \"actual_repr\": \"{}\", \"passed\": true}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 3,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{}\", \"actual_repr\": \"{}\", \"passed\": true}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 1,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": false}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{}\", \"passed\": false}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "3f3f9c3ecf05d2619751f6805634998ef2344bfe9938ba7503b043543603d8d0",
+    "artifacts": {
+      "mbpp277_strict__clock-attempt-01/after-2-prefix_reset/branch.json": "f7b501e614c102b63db1ba76abe5b8de6950748d8782c5d8a8897c91dfb8647f",
+      "mbpp277_strict__clock-attempt-01/after-2-prefix_reset/mbpp-277.npz": "ed4c45acb6eef5b6cee459d42a8992efbd345e45a054cc16da0e48162e321f1a",
+      "mbpp277_strict__clock-attempt-01/after-2-prefix_reset/mbpp-277_steps.csv": "e450aae2d640a1df3f2b970c11ee7b8d733f4e731486ba6b295b7cfe1b3f6457",
+      "mbpp277_strict__clock-attempt-01/after-2-prefix_reset/mbpp-277_tokens.csv": "1fe6d77b76503716c6d64cc8984abef7cbb574418efbac1d545f4dfa50d9fb1b",
+      "mbpp277_strict__clock-attempt-01/after-2-prefix_reset/semantic_steps.csv": "3860c8a0f5a7f3877d95e750281d21de270dffd78b1eb2cd3651e8243b11f940",
+      "mbpp277_strict__clock-attempt-01/after-2-prefix_reset/validation.json": "65c6d7d2f06df1cd9f06028f1546429164dceac2f7c7d57b462eae63e157636c"
+    }
+  },
+  "88f1f7eb0360a14ce412aad4882e9880b9cae5388557fc719fe651b2885446e9": {
+    "record": {
+      "step": 4,
+      "condition": "unchanged_context",
+      "status": "complete",
+      "branch": "mbpp277_strict__clock-attempt-01/after-4-unchanged_context",
+      "focus_total_steps": 7,
+      "focus_continuation_steps": 3,
+      "batch_total_steps": 48,
+      "instrumented_seconds": 66.75510633783415,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "old",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 3,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": true}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 1,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": false}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": false}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 3,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": true}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "574bd7ad2f9ed4f4b679ceef1ae0b3c6fb91054b14e61ff46f7ba1b166a2653f",
+    "artifacts": {
+      "mbpp277_strict__clock-attempt-01/after-4-unchanged_context/branch.json": "8ef22f89022ba47e954f4aa75749196b1f820c971b296aaf69e38835d326fa6e",
+      "mbpp277_strict__clock-attempt-01/after-4-unchanged_context/mbpp-277.npz": "96eeb3e99ee9f8f8942b6c8340f31895cc169e5a2ec7e232f018a910d2391443",
+      "mbpp277_strict__clock-attempt-01/after-4-unchanged_context/mbpp-277_steps.csv": "ca7ddb779020a8bbd5905b7f6e7fb47cd69cd9de20f2a6e37f4e709f63d3a3d4",
+      "mbpp277_strict__clock-attempt-01/after-4-unchanged_context/mbpp-277_tokens.csv": "10817be2438cb68fcc91d20b52ebf313da1ad9ec769b90c06c09e8136fdc6df6",
+      "mbpp277_strict__clock-attempt-01/after-4-unchanged_context/semantic_steps.csv": "e24a0bddfd87963601a90517248c35e48ce0946b7b3519e5212becf560f6f4ef",
+      "mbpp277_strict__clock-attempt-01/after-4-unchanged_context/validation.json": "a20535dd16198b15e6d1bad7a4da51ad2af827124f363ee4591d573172a72774"
+    }
+  },
+  "1616fa7d33ec88dbc48ae0bc3dbe3111f8f045f74e851f3b39fe5efc33bc0b46": {
+    "record": {
+      "step": 4,
+      "condition": "prefix_reuse",
+      "status": "complete",
+      "branch": "mbpp277_strict__clock-attempt-01/after-4-prefix_reuse",
+      "focus_total_steps": 16,
+      "focus_continuation_steps": 12,
+      "batch_total_steps": 48,
+      "instrumented_seconds": 66.62742331624031,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "new",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 3,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{}\", \"actual_repr\": \"{}\", \"passed\": true}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 3,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{}\", \"actual_repr\": \"{}\", \"passed\": true}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 1,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": false}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{}\", \"passed\": false}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "2c42a6f30e3c26f0476e7554cbb4682b29671074c69f34a4d06fe18b1b55fe5c",
+    "artifacts": {
+      "mbpp277_strict__clock-attempt-01/after-4-prefix_reuse/branch.json": "512c4b3a1170da7f96e6ce2c09d6b96358b234f7accd748e6a3e7e3fec01e16c",
+      "mbpp277_strict__clock-attempt-01/after-4-prefix_reuse/mbpp-277.npz": "2cc5b7cceaa86bad43ad7aed82a9599be3b6a6c3df0b7619201f5d5a1fc2fbac",
+      "mbpp277_strict__clock-attempt-01/after-4-prefix_reuse/mbpp-277_steps.csv": "3cd867935b219d62194bd26b2b2ceb7707e788aafe2e147b9242caebb707c7f7",
+      "mbpp277_strict__clock-attempt-01/after-4-prefix_reuse/mbpp-277_tokens.csv": "212ca0a149b42866ff6f897bd2005bf192e976034a614ad1e0c34c9661936c5e",
+      "mbpp277_strict__clock-attempt-01/after-4-prefix_reuse/semantic_steps.csv": "7a29a2f1285ac159dd6a436732826b70b3308b11e3a475570ab533ca9910c9d8",
+      "mbpp277_strict__clock-attempt-01/after-4-prefix_reuse/validation.json": "1a5d09a49f16785f3f7f86828e08622a216002a11c58faa32995d6b8a88284d7"
+    }
+  },
+  "132216df2ad063f87e7ca6f872e33111e4f7b031b2e2025844f7bc1f2c6d1cc3": {
+    "record": {
+      "step": 4,
+      "condition": "prefix_reset",
+      "status": "complete",
+      "branch": "mbpp277_strict__clock-attempt-01/after-4-prefix_reset",
+      "focus_total_steps": 8,
+      "focus_continuation_steps": 4,
+      "batch_total_steps": 48,
+      "instrumented_seconds": 66.40136493416503,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "new",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 3,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{}\", \"actual_repr\": \"{}\", \"passed\": true}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 3,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{}\", \"actual_repr\": \"{}\", \"passed\": true}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": null,
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "function_only_status": "tested",
+          "tests_passed": 1,
+          "tests_total": 3,
+          "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": false}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{}\", \"passed\": false}]"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "01e2a7c395bd596617426b771a0bab997301333311777318fc72e737b16520ff",
+    "artifacts": {
+      "mbpp277_strict__clock-attempt-01/after-4-prefix_reset/branch.json": "9bc883c709d4ea6a2eaa80ffc89a004e42c0be1f4c4f0694c7a322398d9a797a",
+      "mbpp277_strict__clock-attempt-01/after-4-prefix_reset/mbpp-277.npz": "d58d52581bdf9dc7031af51b38864a94520116de5dd9737f25620d398272c45f",
+      "mbpp277_strict__clock-attempt-01/after-4-prefix_reset/mbpp-277_steps.csv": "b93d394d4bd22b6bf94b96ef779a32c671a64fe608a7c6ee98f130bdd788d0b0",
+      "mbpp277_strict__clock-attempt-01/after-4-prefix_reset/mbpp-277_tokens.csv": "5d6036a7ab27c1f8c5c3ef39951370b6a15cdc03114b09fdaf4d0cf4d658f025",
+      "mbpp277_strict__clock-attempt-01/after-4-prefix_reset/semantic_steps.csv": "690540d06301135e7c4c3e225e6838c64a3c28343d4f04552e970ec2e76664f6",
+      "mbpp277_strict__clock-attempt-01/after-4-prefix_reset/validation.json": "20d8cbfd12181e9285512ec8db83e54a2b25b03edd64fdd36be0c37a9d36c625"
+    }
+  }
+}

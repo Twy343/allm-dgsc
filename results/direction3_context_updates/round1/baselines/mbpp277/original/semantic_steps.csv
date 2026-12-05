@@ -1,0 +1,8 @@
+﻿completed_step,parseable,correct,required_field_accuracy,unaffected_field_accuracy,context_phase,context_label,prefix_kv_sha256,answer_json
+1,False,False,,,current_context,current,,null
+2,False,False,,,current_context,current,,null
+3,False,False,,,current_context,current,,null
+4,True,False,,,current_context,current,,null
+5,True,True,,,current_context,current,,null
+6,True,True,,,current_context,current,,null
+7,True,True,,,current_context,current,,null

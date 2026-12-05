@@ -1,0 +1,74 @@
+[
+  {
+    "archive_dir": "branches/gsm8k480-step5-prefix_reset",
+    "source_run": "revision-suite-14243614",
+    "source_branch": "gsm480_blue_update__h100a-attempt-01/after-5-prefix_reset",
+    "state_sha256": "1f106338db03da1555b0680f30a85c16b7ef8eb384b138ff2368feaf66ae40d9"
+  },
+  {
+    "archive_dir": "branches/gsm8k480-step5-prefix_reuse",
+    "source_run": "revision-suite-14243614",
+    "source_branch": "gsm480_blue_update__h100a-attempt-01/after-5-prefix_reuse",
+    "state_sha256": "d2c608b6f26079c8565fd4bf1dd6327150b31b0ea7e053ff4812db4479b202c9"
+  },
+  {
+    "archive_dir": "branches/gsm8k480-step5-unchanged_context",
+    "source_run": "revision-suite-14243614",
+    "source_branch": "gsm480_blue_update__h100a-attempt-01/after-5-unchanged_context",
+    "state_sha256": "0c17027912c5182a392d87f2747bed71557465dce79a0ed1b4212c03c3912f6c"
+  },
+  {
+    "archive_dir": "branches/gsm8k480-step10-prefix_reset",
+    "source_run": "revision-recovery-14243614-1",
+    "source_branch": "gsm480_blue_update__h100a-attempt-01/after-10-prefix_reset",
+    "state_sha256": "048ebe8d8877d3c9210f87653e94e3fc07e783e8bc404bb6bdc67e902eccc1b8"
+  },
+  {
+    "archive_dir": "branches/gsm8k480-step10-prefix_reuse",
+    "source_run": "revision-recovery-14243614-1",
+    "source_branch": "gsm480_blue_update__h100a-attempt-01/after-10-prefix_reuse",
+    "state_sha256": "9572d8ca4065834905b62420ef56627329a5cdb61a8528bf1dcd1c1eee253f74"
+  },
+  {
+    "archive_dir": "branches/gsm8k480-step10-unchanged_context",
+    "source_run": "revision-suite-14243614",
+    "source_branch": "gsm480_blue_update__h100a-attempt-01/after-10-unchanged_context",
+    "state_sha256": "0c17027912c5182a392d87f2747bed71557465dce79a0ed1b4212c03c3912f6c"
+  },
+  {
+    "archive_dir": "branches/mbpp277-step2-prefix_reset",
+    "source_run": "revision-recovery-14243614-1",
+    "source_branch": "mbpp277_strict__clock-attempt-01/after-2-prefix_reset",
+    "state_sha256": "3f3f9c3ecf05d2619751f6805634998ef2344bfe9938ba7503b043543603d8d0"
+  },
+  {
+    "archive_dir": "branches/mbpp277-step2-prefix_reuse",
+    "source_run": "revision-recovery-14243614-1",
+    "source_branch": "mbpp277_strict__clock-attempt-01/after-2-prefix_reuse",
+    "state_sha256": "0def74eaf7d76e508f046fc878e98a98a63c4d03650693211674f2cf04377853"
+  },
+  {
+    "archive_dir": "branches/mbpp277-step2-unchanged_context",
+    "source_run": "revision-recovery-14243614-1",
+    "source_branch": "mbpp277_strict__clock-attempt-01/after-2-unchanged_context",
+    "state_sha256": "574bd7ad2f9ed4f4b679ceef1ae0b3c6fb91054b14e61ff46f7ba1b166a2653f"
+  },
+  {
+    "archive_dir": "branches/mbpp277-step4-prefix_reset",
+    "source_run": "revision-recovery-14243614-1",
+    "source_branch": "mbpp277_strict__clock-attempt-01/after-4-prefix_reset",
+    "state_sha256": "01e2a7c395bd596617426b771a0bab997301333311777318fc72e737b16520ff"
+  },
+  {
+    "archive_dir": "branches/mbpp277-step4-prefix_reuse",
+    "source_run": "revision-recovery-14243614-1",
+    "source_branch": "mbpp277_strict__clock-attempt-01/after-4-prefix_reuse",
+    "state_sha256": "2c42a6f30e3c26f0476e7554cbb4682b29671074c69f34a4d06fe18b1b55fe5c"
+  },
+  {
+    "archive_dir": "branches/mbpp277-step4-unchanged_context",
+    "source_run": "revision-recovery-14243614-1",
+    "source_branch": "mbpp277_strict__clock-attempt-01/after-4-unchanged_context",
+    "state_sha256": "574bd7ad2f9ed4f4b679ceef1ae0b3c6fb91054b14e61ff46f7ba1b166a2653f"
+  }
+]

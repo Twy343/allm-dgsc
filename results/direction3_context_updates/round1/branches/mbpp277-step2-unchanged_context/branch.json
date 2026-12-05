@@ -1,0 +1,49 @@
+{
+  "case_id": "mbpp:277",
+  "seed": 100008,
+  "actual_total_steps": 7,
+  "canvases": 1,
+  "steps_per_canvas": "[7]",
+  "stop_reasons": "[\"adaptive\"]",
+  "steps_csv": "mbpp-277_steps.csv",
+  "tokens_csv": "mbpp-277_tokens.csv",
+  "decoded_canvas": "<|channel>thought\n<channel|>```python\ndef dict_filter(d, n):\n    \"\"\"\n    Filters a dictionary to include only entries with values \n    greater than or equal to n.\n    \"\"\"\n    return {k: v for k, v in d.items() if v >= n}\n\n# Test cases\nif __name__ == \"__main__\":\n    assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}, 170) == {'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\n    assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}, 180) == {'Alden Cantrell': 180, 'Pierre Cox': 190}\n    assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': ",
+  "scope": "canvas0",
+  "edits": [
+    {
+      "kind": "prefix_context_update",
+      "mode": "active",
+      "sc_policy": "reuse",
+      "after_source_step": 2,
+      "first_affected_step": 3,
+      "source_canvas_sha256": "159503b5ea3e459b071a7eb225dbf636d59c6ef2c51adfff77784b424a25ed10",
+      "target_prefix_kv_sha256": "e459f2d560444ffe28d0233061b8b027938e01fdf9b966593e38484cf946d062",
+      "positions": [
+        181,
+        187,
+        275,
+        90
+      ],
+      "schedule": "preserved original step/RNG",
+      "note": "Prefix rebuilt; canvas is not edited by the context update.",
+      "context_label": "old"
+    }
+  ],
+  "focus_adaptive_stop": true,
+  "stop_reason": "adaptive",
+  "semantic_score": {
+    "correct": true,
+    "parseable": true,
+    "answer": null,
+    "required_field_accuracy": null,
+    "unaffected_field_accuracy": null,
+    "details": {
+      "function_only_status": "tested",
+      "tests_passed": 3,
+      "tests_total": 3,
+      "test_details": "[{\"threshold\": 170, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 180, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"actual_repr\": \"{'Alden Cantrell': 180, 'Pierre Cox': 190}\", \"passed\": true}, {\"threshold\": 190, \"input_repr\": \"{'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}\", \"expected_repr\": \"{'Pierre Cox': 190}\", \"actual_repr\": \"{'Pierre Cox': 190}\", \"passed\": true}]"
+    },
+    "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+  },
+  "semantic_output_view": "Native EOS-masked view; raw canvas and token traces are preserved."
+}
