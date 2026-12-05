@@ -1,6 +1,6 @@
 # Direction 3: live context revision
 
-Updated December5, 2026, 00:36 EST. Job14243614 ended by Slurm TIMEOUT at
+Updated December5, 2026. Job14243614 ended by Slurm TIMEOUT at
 00:35:48 after2:00:20. It was not voluntarily released; extension was denied.
 All32 completed branch records on two prompts are downloaded and archived.
 There were35 pending requests in the earlier67-request plan at the deadline.
@@ -9,10 +9,12 @@ Follow-up srun14262421 was submitted on login001 with an explicit
 `afterany:14243614` dependency: only one active GPU allocation at a time.
 It is pending at this snapshot, not generating. The original job ID, submission
 time and queued request are retained; no duplicate allocation was submitted. It requests one PRO6000/H100,
-three hours (updated in place at00:44 EST), and initially runs the six new three-update conditions in
-`configs/dynamic_revision_cycles_first.json`. Old completed cases are not rerun.
+three hours (updated in place at00:44 EST). The pending worker is extended to
+`configs/dynamic_revision_environment.json`: six math-cycle configurations followed
+by two simple delivery-agent branches. Old completed cases are not rerun.
 Tmux `allm-revision-cycles`; log `allm-revision-cycles-14262421.log` in the same
-server log directory. Tests/weights load/native gates precede actual experiments.
+server log directory. A passed CPU gate is checked against deployed source/dependency identities;
+weights load and full-checkpoint native gates still precede actual experiments.
 
 ## Verified results
 
@@ -98,3 +100,15 @@ unknown. Additional existing math/code prompts remain pending. MBPP content-edit
 current-token alignment and are not counted as executed. Suffix information-region
 updates and SC-induced-error followed by an explicit correction remain follow-ups.
 No duplicate GPU request or recurring monitor was created; SLLM is untouched.
+
+## Simple agent illustration (pending)
+
+See [agent design](DIRECTION3_AGENT.md). One delivery task, one step2 update,
+two matched branches: unchanged state versus A->G closed, with SC retained.
+The same ongoing plan should reroute S->A->G to S->B->G. The sandbox executes
+emitted move/deliver actions on copied state and checks legal delivery with the
+original package and goal. No live external tools or agent-specific SC/timing
+grid is added. The new oracle and adapter pass40 local checks; server CPU gate
+14262566 passed29 checks in75.090s (job elapsed1:53) on ins014. Deployed
+source/dependency identities match that gate exactly; the queued job was released
+after staging. The earlier gate14262542 is retained as a separate record. This is not a model-level agent success claim.

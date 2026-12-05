@@ -17,9 +17,21 @@ cd "$repo_dir" || exit 1
 exec > >(tee --output-error=warn -a "$allm_root/logs/allm-revision-cycles-${SLURM_JOB_ID}.log") 2>&1
 printf 'CYCLES_ALLOCATION_READY job=%s host=%s; not generation yet.\n' "$SLURM_JOB_ID" "$(hostname)"
 nvidia-smi
-if JAX_PLATFORMS=cpu python -m unittest discover -s tests -p test_dynamic_revision_integration.py -v; then
+echo 'Checking the passed CPU gate source identities; no repeated CPU test suite on the GPU allocation.'
+if python - <<'PY'
+import hashlib,importlib.metadata,json
+from pathlib import Path
+gate=json.loads(Path('results/direction3_validation/cpu_agent_gate.json').read_text())
+assert gate['status']=='passed' and gate['job_state']=='COMPLETED' and gate['exit_code']=='0:0'
+for name,expected in gate['source_files_sha256'].items():
+    assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==expected,name
+for name,expected in gate['dependencies'].items():
+    assert importlib.metadata.version(name)==expected,name
+print('CPU_GATE_SOURCE_IDENTITIES_VERIFIED',gate['slurm_job_id'],gate['tests'])
+PY
+then
   python -u -m exp_code.dynamic_revision.run \
-    --plan configs/dynamic_revision_cycles_first.json --model-shards 1 \
+    --plan configs/dynamic_revision_environment.json --model-shards 1 \
     --checkpoint "$allm_root/models/diffusiongemma-26B-A4B-it" \
     --output "outputs/revision-cycles-${SLURM_JOB_ID}"
   worker_exit=$?

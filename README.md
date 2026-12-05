@@ -20,8 +20,9 @@ Direction 3 now has [two context-update case studies](results/direction3_context
 and a [continuous revision example](results/direction3_context_updates/reversal/README.md):
 the same active generation changes `11 -> 13 -> 11` after two context updates.
 Matched controls and full-checkpoint replay gates pass; these are case-level
-observations, not population rates. Further SC/context controls are running in
-the [registered suite](docs/DIRECTION3_SUITE.md); see [execution status](docs/DIRECTION3_RUN.md).
+observations, not population rates. Further context experiments are queued; a [simple delivery-agent illustration](docs/DIRECTION3_AGENT.md)
+is implemented but has no model result yet. See [suite design](docs/DIRECTION3_SUITE.md)
+and [execution status](docs/DIRECTION3_RUN.md).
 
 ## Layout
 

@@ -15,6 +15,17 @@ from .conditions import validate_conditions, advance_branch
 from .budget import BudgetStop
 
 
+def equivalence_check(condition,delivery,state_sha,reference_sha):
+    """An undelivered rebind is an observation, not proof of rebind equivalence."""
+    if not condition.get('equivalent_to'):
+        return None
+    if state_sha!=reference_sha:
+        raise ValueError('Same-context scheduled rebind changed state/trace')
+    return dict(status='verified_delivered' if delivery['context_schedule_complete'] else 'not_fully_delivered',
+                reference_condition=condition['equivalent_to'],state_trace_equal=True,
+                note='Rebinding equivalence is established only when all requested switches were delivered.')
+
+
 def validate_plan(plan):
     if plan['protocol'] != 'existing-context-updates-v1':
         raise ValueError('Unknown existing-case protocol')
@@ -50,6 +61,9 @@ def validate_plan(plan):
             elif target['kind'] == 'duplicate_function':
                 if type(target['unique']) is not bool:
                     raise ValueError('Duplicate oracle requires a Boolean contract')
+            elif target['kind'] == 'delivery_agent':
+                from .agent_world import validate_world
+                validate_world(target['world'])
             else:
                 raise ValueError('Unknown scoring kind')
         if case.get('final_anchor'):
@@ -85,14 +99,22 @@ def score(text, target, previous_target=None):
         parseable = status == 'tested' or status.startswith('runtime_failure:')
         correct = parseable and result['tests_passed'] == result['tests_total']
         answer, details = None, result
+    elif target['kind'] == 'delivery_agent':
+        from .agent_world import evaluate
+        result=evaluate(text,target['world'])
+        correct,parseable=result['correct'],result['parseable']
+        answer,details=result['answer'],result
     else:
         from .duplicate_score import evaluate
         result = evaluate(text, unique=target['unique'])
         correct, parseable = result['correct'], result['parseable']
         answer, details = None, result
     return dict(correct=bool(correct), parseable=parseable, answer=answer,
-                required_field_accuracy=None, unaffected_field_accuracy=None,
-                details=details, note='Final-number or extracted-function score; reasoning and preservation require separate audit.')
+                required_field_accuracy=result.get('required_field_accuracy'),
+                unaffected_field_accuracy=result.get('unaffected_field_accuracy'),
+                details=details, note=('Actions executed in a deterministic sandbox state copy; not a real deployed agent.'
+                    if target['kind']=='delivery_agent' else
+                    'Final-number or extracted-function score; reasoning and preservation require separate audit.'))
 
 
 def plan_summary(plan):
@@ -382,11 +404,10 @@ class KnownCaseSession(ResearchSession):
                             raise ValueError('Unchanged-context fork drifted; invalidate attempt')
                     if condition.get('repeat_of') and state_sha != signatures[(step,condition['repeat_of'])]:
                         raise ValueError('Repeated intervention state/trace differs; invalidate attempt')
-                    if condition.get('equivalent_to') and (not delivery['context_schedule_complete'] or
-                            state_sha!=signatures[(step,condition['equivalent_to'])]):
-                        raise ValueError('Same-context scheduled rebind did not deliver an exact state/trace no-op')
+                    equivalent=equivalence_check(condition,delivery,state_sha,
+                        signatures[(step,condition['equivalent_to'])] if condition.get('equivalent_to') else None)
                     write_json(folder/label/'validation.json',dict(status='passed',complete=True,
-                        state_sha256=state_sha,delivery=delivery))
+                        state_sha256=state_sha,delivery=delivery,same_context_equivalence=equivalent))
                     events=[e for e in engine.recorder.events if e['active'][focus]]
                     focus_steps=events[-1]['step']+1
                     record=dict(step=step,condition=name,status='complete',branch=str((folder/label).relative_to(self.output)),
