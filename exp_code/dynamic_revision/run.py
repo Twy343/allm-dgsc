@@ -234,11 +234,26 @@ class ResearchSession(cmd.Cmd):
         """Idle OOM recovery: collect dead buffers/executables, retaining weights."""
         import gc,jax
         params=self.chat.params
+        effect_error=None
+        try:
+            jax.effects_barrier()
+        except jax.errors.JaxRuntimeError as error:
+            if 'RESOURCE_EXHAUSTED' not in str(error):
+                raise
+            # JAX0.11.2 leaves its ordered-callback token set populated when
+            # block_until_ready raises. Subsequent calls inherit the same OOM
+            # even after dead buffers have been freed. Reset only at this idle,
+            # explicitly requested recovery boundary, after surfacing the error.
+            from jax._src import dispatch
+            effect_error=str(error)
+            dispatch.runtime_tokens.clear()
         gc.collect()
         jax.clear_caches()
         gc.collect()
         assert self.chat.params is params
+        jax.block_until_ready(params)
         metadata=dict(weights_retained=True,parameter_object_id=id(params),
+            cleared_failed_ordered_effect=effect_error,
             devices=[dict(device=str(d),stats=d.memory_stats()) for d in jax.devices()])
         write_json(self.output/f'memory-recovery-{time.time_ns()}.json',metadata)
         print('IDLE_MEMORY_RECOVERY',metadata,flush=True)
