@@ -1,0 +1,2 @@
+# Research evidence must retain byte-identical CSV line endings and token text.
+results/direction3_context_updates/round1/** -text -whitespace
