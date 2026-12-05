@@ -43,6 +43,25 @@ class RevisionSuiteTests(unittest.TestCase):
             self.assertEqual({c['context'] for c in case['conditions'] if c.get('edit')},{'old','new'})
         self.assertEqual(plan['runtime_budget']['seconds'],7200)
 
+    def test_native_output_masks_only_positions_after_first_stop(self):
+        import numpy as np
+        from exp_code.dynamic_revision.run import canvas_stop_view
+        raw=np.array([[1,2,9,5,9],[5,6,7,8,3]])
+        expected=np.array([[1,2,9,0,0],[5,6,7,8,3]])
+        np.testing.assert_array_equal(canvas_stop_view(raw,(9,)),expected)
+        np.testing.assert_array_equal(canvas_stop_view(raw,()),raw)
+        self.assertEqual(raw[0,3],5)
+
+    def test_idle_realignment_plan_preserves_completed_requests_and_model(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            model=object();session=KnownCaseSession(model,self.plan,Path(tmp))
+            session.todo['gsm136_population']=[]
+            session.do_plan('configs/dynamic_revision_h100.json')
+            self.assertIs(session.chat,model)
+            self.assertEqual(session.todo['gsm136_population'],[])
+            self.assertEqual(session.cases['gsm480_blue_update__h100a']['final_anchor']['position'],101)
+            self.assertTrue((Path(tmp)/'active_plan.json').exists())
+
     def test_all_historical_sources_pass_the_correct_original_oracle(self):
         data=json.loads(Path('datasets/dynamic_revision/suite_baselines.json').read_text(encoding='utf-8'))
         cases={c['source_case']:c for c in self.plan['cases']}
@@ -124,6 +143,32 @@ class RevisionSuiteTests(unittest.TestCase):
             self.assertIsNone(journal.lookup(dict(identity,snapshot='other')))
             result.write_text('{"correct":true}')
             self.assertIsNone(journal.lookup(identity))
+
+    def test_restart_resume_verifies_evidence_before_skipping_a_request(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);old=root/'old';new=root/'new';old.mkdir();new.mkdir()
+            metadata=dict(declared_checkpoint_sha256='same',dependencies={},nvidia_smi='same GPU')
+            for folder in (old,new):
+                (folder/'session.json').write_text(json.dumps(dict(metadata,plan=self.plan)))
+            model=object();before=KnownCaseSession(model,self.plan,old)
+            cid=self.plan['cases'][0]['id'];task=before.todo[cid].pop(0)
+            branch=old/(cid+'-attempt-01')/'control';branch.mkdir(parents=True)
+            validation=branch/'validation.json'
+            validation.write_text(json.dumps(dict(status='passed',complete=True,state_sha256='state')))
+            record=dict(branch=str(branch.relative_to(old)),step=task['step'],condition=task['condition'])
+            before.journal.remember({},branch,record,'state');before._save_queue()
+            resumed=KnownCaseSession(model,self.plan,new);resumed.resume_from(old)
+            self.assertNotIn(task,resumed.todo[cid]);self.assertIs(resumed.chat,model)
+            (new/'session.json').write_text(json.dumps(dict(metadata,plan=self.plan,resume_from=str(old))))
+            third=root/'third';third.mkdir()
+            (third/'session.json').write_text(json.dumps(dict(metadata,plan=self.plan,resume_from=str(new))))
+            inherited=KnownCaseSession(model,self.plan,third);inherited.resume_from(new)
+            self.assertNotIn(task,inherited.todo[cid])
+            inherited.todo[cid]=[]
+            self.assertTrue(inherited.run_case(cid))
+            self.assertFalse(list(third.glob('*-attempt-*')))
+            validation.write_text('{}')
+            with self.assertRaises(ValueError):KnownCaseSession(model,self.plan,new).resume_from(old)
 
     def test_exhausted_budget_retains_model_and_all_unrun_tasks(self):
         with tempfile.TemporaryDirectory() as tmp:

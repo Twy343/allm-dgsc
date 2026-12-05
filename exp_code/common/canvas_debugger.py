@@ -4,6 +4,7 @@ Steps and RNG splitting follow the pinned upstream DiffusionSampler. Edits
 occur after sampling step t; SC and canvas changes are logged separately.
 """
 import dataclasses
+import weakref
 from typing import Any
 import jax
 import jax.numpy as jnp
@@ -67,7 +68,11 @@ class CanvasDebugger:
       return out.replace(sc_embeddings=out.sc_embeddings.astype(kwargs['sc_embeddings'].dtype))
     self._sample_step=jax.jit(sample_with_carry_cast)
     self._captured_logits=None
-    def capture_logits(values):self._captured_logits=np.array(values,copy=True)
+    owner=weakref.ref(self)
+    def capture_logits(values):
+      engine=owner()
+      if engine is None:raise RuntimeError('Debugger released before callback completion')
+      engine._captured_logits=np.array(values,copy=True)
     def advance_native(params,cache,full_mask,carry,stop_at):
       # Keep the original while-carry and derive attention inside the same
       # compiled region. Returning a separate sample_step changes the GPU
@@ -163,7 +168,7 @@ class CanvasDebugger:
     self.recorder.record_context(s.step,np.asarray(self.positions[:,0]))
     if self._captured_logits is None:raise RuntimeError('Missing breakpoint logits')
     self.state=DebugState(int(out.step),out.canvas,out.sc_embeddings,out.rng,out.done,
-        jnp.asarray(self._captured_logits))
+        self._captured_logits)
     return self.state
 
   def until(self,completed_steps):

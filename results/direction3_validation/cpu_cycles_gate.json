@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "tests": 2,
+  "seconds": 31.093,
+  "backend": "JAX CPU tiny actual model",
+  "slurm_job_id": "14243614",
+  "host": "ins048",
+  "tests_run": [
+    "test_two_switch_cycle_preserves_continuous_time_and_final_cache",
+    "test_two_identical_rebinds_match_uninterrupted_state_and_trace"
+  ],
+  "test_source_sha256": "14f5176ccef59684612952e06a26355d8e776bf22e3f6b8f02a11642b05c4db4",
+  "limitation": "Checks cache binding, native time and exact same-context repeatability; not a DiffusionGemma semantic result."
+}

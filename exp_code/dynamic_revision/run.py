@@ -58,6 +58,19 @@ def engine_signature(engine):
     return hashed.hexdigest()
 
 
+def canvas_stop_view(canvas, end_tokens):
+    """Match upstream output masking after the first EOS, retaining EOS itself.
+
+    Breakpoint states keep the raw canvas. Only the final native-output view
+    is normalized; all tokens through the first stop must still match exactly.
+    """
+    import numpy as np
+    canvas=np.asarray(canvas)
+    stop=np.isin(canvas,tuple(end_tokens))
+    keep=np.cumsum(stop,axis=-1)-stop==0
+    return np.where(keep,canvas,0)
+
+
 def native_gate(chat, context, update_steps, budget=None):
     """Actual native parity AND restored full-state/trace identity, or fail."""
     import jax
@@ -80,21 +93,35 @@ def native_gate(chat, context, update_steps, budget=None):
         budget.check('native_call', 120)
     native = chat.sample(context.metadata['rendered_prompts'],
                          rng=context.metadata['seed'], max_new_tokens=engine.sampler.canvas_length,
-                         return_state=True)
+                         return_state=True, sharding=getattr(chat,'context_sharding',None))
     jax.block_until_ready(native.tokens)
-    if not np.array_equal(np.asarray(native.tokens)[:, :engine.sampler.canvas_length],
-                          np.asarray(engine.state.canvas)):
+    actual=np.asarray(native.tokens)[:, :engine.sampler.canvas_length]
+    raw=np.asarray(engine.state.canvas)
+    normalized=canvas_stop_view(raw,engine.sampler.end_tokens)
+    engine.native_gate_diagnostic=dict(
+        raw_difference_per_batch=np.count_nonzero(actual!=raw,axis=-1).tolist(),
+        output_difference_per_batch=np.count_nonzero(actual!=normalized,axis=-1).tolist(),
+        comparison='Exact first-canvas native output after upstream EOS masking; raw debugger state is preserved.')
+    print('NATIVE_OUTPUT_GATE',engine.native_gate_diagnostic,flush=True)
+    if not np.array_equal(actual,normalized):
         raise ValueError('Native fresh-canvas parity failed; no revision branches permitted')
     del native
+    # Native outputs contain another full KV cache. Release it before replay;
+    # debugger/JIT callbacks can create Python cycles retaining GPU buffers.
+    import gc
+    gc.collect()
     original = engine_signature(engine)
     engine.restore('start')
-    advance(engine.sampler.max_denoising_steps)
-    repeated = engine_signature(engine)
-    engine.restore('end')
+    try:
+        advance(engine.sampler.max_denoising_steps)
+        repeated = engine_signature(engine)
+    finally:
+        engine.restore('end')
     if original != repeated:
         raise ValueError('Same-process restore/state/trace replay failed')
     return dict(native_canvas_equal=True, restored_state_and_trace_equal=True,
-                state_trace_sha256=original, status='passed')
+                state_trace_sha256=original, status='passed',
+                output_view=engine.native_gate_diagnostic)
 
 
 class ResearchSession(cmd.Cmd):
@@ -205,6 +232,34 @@ class ResearchSession(cmd.Cmd):
         print(json.dumps(dict(cases=list(self.cases), attempts=self.attempts,
                               latest_step=self.last_engine.state.step if self.last_engine else None)), flush=True)
 
+    def do_collect(self,arg):
+        """Idle OOM recovery: collect dead buffers/executables, retaining weights."""
+        import gc,jax
+        params=self.chat.params
+        effect_error=None
+        try:
+            jax.effects_barrier()
+        except jax.errors.JaxRuntimeError as error:
+            if 'RESOURCE_EXHAUSTED' not in str(error):
+                raise
+            # JAX0.11.2 leaves its ordered-callback token set populated when
+            # block_until_ready raises. Subsequent calls inherit the same OOM
+            # even after dead buffers have been freed. Reset only at this idle,
+            # explicitly requested recovery boundary, after surfacing the error.
+            from jax._src import dispatch
+            effect_error=str(error)
+            dispatch.runtime_tokens.clear()
+        gc.collect()
+        jax.clear_caches()
+        gc.collect()
+        assert self.chat.params is params
+        jax.block_until_ready(params)
+        metadata=dict(weights_retained=True,parameter_object_id=id(params),
+            cleared_failed_ordered_effect=effect_error,
+            devices=[dict(device=str(d),stats=d.memory_stats()) for d in jax.devices()])
+        write_json(self.output/f'memory-recovery-{time.time_ns()}.json',metadata)
+        print('IDLE_MEMORY_RECOVERY',metadata,flush=True)
+
     def do_quit(self, arg):
         return True
 
@@ -217,6 +272,9 @@ def main():
     parser.add_argument('--plan', type=Path, default=Path('configs/dynamic_revision.json'))
     parser.add_argument('--validate-only', action='store_true')
     parser.add_argument('--checkpoint', type=Path)
+    parser.add_argument('--model-shards', type=int, choices=(1,2), default=1,
+                        help='Shard model weights across one or two GPUs on the same node')
+    parser.add_argument('--resume-from',type=Path,help='Verify completed evidence and inherit pending requests from an earlier resident run')
     parser.add_argument('--case', action='append', help='Run only these case IDs; repeat flag to select more')
     parser.add_argument('--output', type=Path, default=Path('outputs/dynamic-revision-development'))
     parser.add_argument('--batch', action='store_true', help='Explicitly exit after planned cases instead of retaining the model')
@@ -239,8 +297,8 @@ def main():
     if len(set(selected)) != len(selected) or not set(selected) <= {c['id'] for c in plan['cases']}:
         parser.error('Unknown or duplicate case IDs')
     import jax
-    if jax.default_backend() != 'gpu' or len(jax.devices()) != 1:
-        raise ValueError('Real execution requires one GPU; this script never requests a job')
+    if jax.default_backend() != 'gpu' or len(jax.devices()) != args.model_shards or jax.process_count()!=1:
+        raise ValueError('Requires the declared GPU count on one host; this script never requests a job')
     from exp_code.baselines.model_loading import load_model
     from exp_code.common.sc_sampler import SCSampler
     args.output.mkdir(parents=True, exist_ok=False)
@@ -256,10 +314,12 @@ def main():
     write_json(args.output/'session.json', dict(protocol=summary, plan=plan,
         execution_status='initializing; no results yet', selected=selected,
         checkpoint=str(args.checkpoint), declared_checkpoint_sha256=manifest['sha256'],
+        resume_from=str(args.resume_from.resolve()) if args.resume_from else None,
         checkpoint_verification='Manifest self-consistency only; payload hashes not recomputed by this script',
         source_files_sha256=source_hashes, python=sys.version,
         dependencies={k: importlib.metadata.version(k) for k in ('jax','jaxlib','flax','numpy')},
         devices=[dict(name=d.device_kind, device=str(d)) for d in jax.devices()],
+        model_shards=args.model_shards, cache_sharding='replicated' if args.model_shards>1 else 'single_device',
         budget=budget.metadata() if budget else None,
         nvidia_smi=gpu, slurm_job_id=os.environ.get('SLURM_JOB_ID'),
         environment={key: os.environ.get(key) for key in (
@@ -267,15 +327,28 @@ def main():
             'XLA_PYTHON_CLIENT_MEM_FRACTION','JAX_COMPILATION_CACHE_DIR')},
         timing='Diagnostics, cache hashing, compilation and tracing are not clean throughput measurements'))
     print('SINGLE_WEIGHT_LOAD_START; checkpoint generation has not started.', flush=True)
-    model, params, tokenizer, _ = load_model(args.checkpoint, 1)
+    model, params, tokenizer, sampling_sharding = load_model(args.checkpoint, args.model_shards)
     chat = SCSampler(model=model, params=params, tokenizer=tokenizer,
         cache_length=plan['cache_length'], max_out_length=plan.get('max_new_tokens', 256), canvas_length=256,
-        max_denoising_steps=48)
+        max_denoising_steps=48, context_sharding=sampling_sharding)
     resident = session_class(chat, plan, args.output, budget=budget)
+    if args.resume_from:
+        if not hasattr(resident,'resume_from'):
+            raise ValueError('Resume is supported only for registered known-case plans')
+        try:
+            resident.resume_from(args.resume_from)
+        except Exception:
+            resident.blocked=True
+            write_json(args.output/'resume_failure.json',dict(traceback=traceback.format_exc(),model_retained=True))
+            print('RESUME_REJECTED_MODEL_RETAINED',traceback.format_exc(),flush=True)
     successful = []
     for case_id in selected:
+        if getattr(resident,'blocked',False):
+            break
         successful.append(resident.run_case(case_id))
         if getattr(resident, 'deferred', False) or getattr(resident, 'blocked', False):
+            break
+        if hasattr(resident,'pause_requested') and resident.pause_requested():
             break
     pending = selected[len(successful):]
     write_json(args.output/'execution_status.json', dict(

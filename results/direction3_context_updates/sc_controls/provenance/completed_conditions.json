@@ -1,0 +1,1541 @@
+{
+  "9ffa8513f1095c8e2430449201876db731a12c03faf3d9c60670420c4fbe8166": {
+    "record": {
+      "step": 10,
+      "condition": "hold_new",
+      "status": "complete",
+      "branch": "gsm480_reversal_after_repair__h100a-attempt-01/after-10-hold_new",
+      "focus_total_steps": 32,
+      "focus_continuation_steps": 22,
+      "batch_total_steps": 32,
+      "instrumented_seconds": 36.082376713864505,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "new",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "continuation_scope": "focus_adaptive_stop",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "13",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "13",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "13",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "962039c885b79fb716331feb99369e642a5bcfa5de6a26169e9d556735b6b65d",
+    "artifacts": {
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-hold_new/branch.json": "0988e508377651cc3f633d2148ce13de69bf5f7f7d6f7a75c0945577234e2279",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-hold_new/gsm8k-480.npz": "e78f04a68aae79aeb7c8f5fe697a6fe70386e40a3fcdeb1f06b041d91c66fbf7",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-hold_new/gsm8k-480_steps.csv": "fb12e9fc52b0f80149f9f3f1f03a066ab673274619c3332cb63d4be57287f305",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-hold_new/gsm8k-480_tokens.csv": "d81444d2ae82a2bb2559da08f2f3eb2505b7a3c257c762db87aeca45918a5404",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-hold_new/semantic_steps.csv": "201da4b94676428894082d42d61dbfae6e2fcd10b6c4e6bacb8933c0c9f21848",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-hold_new/validation.json": "9747de28fd07293fc3f05604a7308a221e35548dd7d3f90e16a301dadd41432c"
+    }
+  },
+  "d2a4741bf3fe1d9d24244938e94cb4b7c548da82197feaf6c195c730a48698d9": {
+    "record": {
+      "step": 10,
+      "condition": "rebind_same_new",
+      "status": "complete",
+      "branch": "gsm480_reversal_after_repair__h100a-attempt-01/after-10-rebind_same_new",
+      "focus_total_steps": 32,
+      "focus_continuation_steps": 22,
+      "batch_total_steps": 32,
+      "instrumented_seconds": 41.43345791613683,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "new",
+        "requested_context_switches": 1,
+        "applied_context_switches": [
+          {
+            "after_completed_step": 17,
+            "context": "new",
+            "sc": "reuse",
+            "preceding_requirement_score": {
+              "correct": true,
+              "parseable": true,
+              "answer": "13",
+              "required_field_accuracy": null,
+              "unaffected_field_accuracy": null,
+              "details": {
+                "passed": true,
+                "prediction": "13",
+                "expected": "13",
+                "status": "ok"
+              },
+              "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+            },
+            "rule": "not_before_declared_delay_and_current_correct"
+          }
+        ],
+        "context_schedule_complete": true,
+        "continuation_scope": "focus_adaptive_stop",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "13",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "13",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "13",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "962039c885b79fb716331feb99369e642a5bcfa5de6a26169e9d556735b6b65d",
+    "artifacts": {
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-rebind_same_new/branch.json": "380bba935f3d15654e505f63af051957ef9879dccd4dd002343ef0c80372a824",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-rebind_same_new/gsm8k-480.npz": "e78f04a68aae79aeb7c8f5fe697a6fe70386e40a3fcdeb1f06b041d91c66fbf7",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-rebind_same_new/gsm8k-480_steps.csv": "fb12e9fc52b0f80149f9f3f1f03a066ab673274619c3332cb63d4be57287f305",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-rebind_same_new/gsm8k-480_tokens.csv": "d81444d2ae82a2bb2559da08f2f3eb2505b7a3c257c762db87aeca45918a5404",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-rebind_same_new/semantic_steps.csv": "201da4b94676428894082d42d61dbfae6e2fcd10b6c4e6bacb8933c0c9f21848",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-rebind_same_new/validation.json": "e3b083870bcb326b17e1e2883a0e5678a452a939465baee3e48ec94e5c160ba3"
+    }
+  },
+  "7d3395be277ab1791f291dce9ebc78525d01b0f321ecc578e67568f1dbf79c4a": {
+    "record": {
+      "step": 10,
+      "condition": "revert_old_reuse",
+      "status": "complete",
+      "branch": "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reuse",
+      "focus_total_steps": 32,
+      "focus_continuation_steps": 22,
+      "batch_total_steps": 32,
+      "instrumented_seconds": 41.550512054003775,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "old",
+        "requested_context_switches": 1,
+        "applied_context_switches": [
+          {
+            "after_completed_step": 17,
+            "context": "old",
+            "sc": "reuse",
+            "preceding_requirement_score": {
+              "correct": true,
+              "parseable": true,
+              "answer": "13",
+              "required_field_accuracy": null,
+              "unaffected_field_accuracy": null,
+              "details": {
+                "passed": true,
+                "prediction": "13",
+                "expected": "13",
+                "status": "ok"
+              },
+              "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+            },
+            "rule": "not_before_declared_delay_and_current_correct"
+          }
+        ],
+        "context_schedule_complete": true,
+        "continuation_scope": "focus_adaptive_stop",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "a697e5e46ce7270749f8c1b086de54ba2685ec7d5a9cfc7a5334428f232c8ab9",
+    "artifacts": {
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reuse/branch.json": "68a80eff4a317cb359e137994ace1b1d7d17056719ae959bd578d0ba3309e1f0",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reuse/gsm8k-480.npz": "27c886024d50f4827fbdbf1c0024cc8be544d941963dc6f5087bc837ae7eef63",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reuse/gsm8k-480_steps.csv": "8c56070f2cc904b2eb68ed55497c03d34a726b9d08723a95a3b55b4417f745b1",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reuse/gsm8k-480_tokens.csv": "5dbdf78f42fa87f2c71d8c750adb008b4be5f9c77f06d047a8b75b125a87e12d",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reuse/semantic_steps.csv": "055773a4cc4f79e51d3d96d544332b2774f2780802a2204d471c509f55be2cb6",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reuse/validation.json": "f3ad44156ef6dd9dae85f80bcff3d1808993dabf6c6b63abdc47f1706a3dd502"
+    }
+  },
+  "f8540994201415603d5fd869263b68d12c3c26ebec42bab503e0e433f6905eac": {
+    "record": {
+      "step": 10,
+      "condition": "revert_old_reset",
+      "status": "complete",
+      "branch": "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reset",
+      "focus_total_steps": 30,
+      "focus_continuation_steps": 20,
+      "batch_total_steps": 30,
+      "instrumented_seconds": 38.66378975100815,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "old",
+        "requested_context_switches": 1,
+        "applied_context_switches": [
+          {
+            "after_completed_step": 17,
+            "context": "old",
+            "sc": "reset",
+            "preceding_requirement_score": {
+              "correct": true,
+              "parseable": true,
+              "answer": "13",
+              "required_field_accuracy": null,
+              "unaffected_field_accuracy": null,
+              "details": {
+                "passed": true,
+                "prediction": "13",
+                "expected": "13",
+                "status": "ok"
+              },
+              "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+            },
+            "rule": "not_before_declared_delay_and_current_correct"
+          }
+        ],
+        "context_schedule_complete": true,
+        "continuation_scope": "focus_adaptive_stop",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "797b0cfc5d84186c3842556c22b1df1f5e03cc863bbf1168620866b6fb4cff0d",
+    "artifacts": {
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reset/branch.json": "c2da801422a41e7d867946b6c79de97725bcef4d4beb6c15e9ed5ec1a964638d",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reset/gsm8k-480.npz": "a11f698a0bf9c7f64da58e5a173480e255a53b16327d402d5e2daa2111ad7332",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reset/gsm8k-480_steps.csv": "ca1462704840f49331c381240396b403e960e8f30cff8698955afaad15d8a136",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reset/gsm8k-480_tokens.csv": "00d3d5a44e669d032815c54a1b0dec132f1acd09a16e2b5c29951f02c28a386d",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reset/semantic_steps.csv": "02d35bc1f8c28b27e6f3a2b97caa8064d54affd13d85b687854cbd84020f0fbe",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reset/validation.json": "b101759c208f43e5781ab6d9d4de4de7efe668c6c893543e74328589054487a8"
+    }
+  },
+  "f11a69ad4850a422cf2eba13553e544e738ae5269417dadd1b70cea4301886b6": {
+    "record": {
+      "step": 10,
+      "condition": "old_reuse",
+      "status": "complete",
+      "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_reuse",
+      "focus_total_steps": 30,
+      "focus_continuation_steps": 20,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 56.295360481366515,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "old",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "continuation_scope": "whole_batch",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "0c17027912c5182a392d87f2747bed71557465dce79a0ed1b4212c03c3912f6c",
+    "artifacts": {
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_reuse/branch.json": "7ad3898a5fa1da1e0c63753a1db92786c5648ee74063743d760ccb1af4bd22a6",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_reuse/gsm8k-480.npz": "02100f186b59c7d513d08dcd4ea659d00fd22dc801186fbf499e3739728933fd",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_reuse/gsm8k-480_steps.csv": "7772c9ca20c4e0a9fb1db3c9948b1b4862fc25012559fbf21bceb7903526da8d",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_reuse/gsm8k-480_tokens.csv": "b3aa2893c6cd08c0439c60c6406ffe64a79b2fbaab651d60128f37b1cafc0211",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_reuse/semantic_steps.csv": "ead6a1c20b3353be2df22e0fc3b559b2590fb318606eb25c31eb0500365ad75f",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_reuse/validation.json": "35acc11110bc2051dfd5f4767c971c4806b4a04ade1bf0d93eeae01ad026a9e4"
+    }
+  },
+  "3f0979da2282e1b589069367550f8476803c920fbf2ac2219d6d8212ab41cecd": {
+    "record": {
+      "step": 10,
+      "condition": "old_reset",
+      "status": "complete",
+      "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_reset",
+      "focus_total_steps": 32,
+      "focus_continuation_steps": 22,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 55.60631931386888,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "old",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "continuation_scope": "whole_batch",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "c946b829e3b5e91a47b9c34a4f4134a859ed321142b6a3650d3716fd47dbc239",
+    "artifacts": {
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_reset/branch.json": "8ce3c3e8c33efc59731bd61774694044d9fba52876dabfbf267e7ac23c073bda",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_reset/gsm8k-480.npz": "6593a3ae9d4440923299911c0fe92df2e136ee401282ae6b76427008ea807b63",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_reset/gsm8k-480_steps.csv": "d01f03432faa123e66d2124047dbfa2428da4a530f4e857772464c0d800763bd",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_reset/gsm8k-480_tokens.csv": "85002812b001bff64daa1bcefa89f6bf2422a4700d8475744ef0af99a2d1976f",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_reset/semantic_steps.csv": "cb0f1764081a51391dc63deda81fd3297123a3e2fbd69d3b2d211c2267f93d95",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_reset/validation.json": "2fb49a493e0200d0d130134f0e2d0aeb6d375ea83a3ea02fe0b784ce3029dd67"
+    }
+  },
+  "d9ef4255b9bc6033a492667d20675c5a09c3d5de25c2d65071c61d2d560a7cdb": {
+    "record": {
+      "step": 10,
+      "condition": "new_reuse",
+      "status": "complete",
+      "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_reuse",
+      "focus_total_steps": 32,
+      "focus_continuation_steps": 22,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 55.781770947389305,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "new",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "continuation_scope": "whole_batch",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "13",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "13",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "13",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "9572d8ca4065834905b62420ef56627329a5cdb61a8528bf1dcd1c1eee253f74",
+    "artifacts": {
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_reuse/branch.json": "0988e508377651cc3f633d2148ce13de69bf5f7f7d6f7a75c0945577234e2279",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_reuse/gsm8k-480.npz": "e78f04a68aae79aeb7c8f5fe697a6fe70386e40a3fcdeb1f06b041d91c66fbf7",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_reuse/gsm8k-480_steps.csv": "fb12e9fc52b0f80149f9f3f1f03a066ab673274619c3332cb63d4be57287f305",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_reuse/gsm8k-480_tokens.csv": "d81444d2ae82a2bb2559da08f2f3eb2505b7a3c257c762db87aeca45918a5404",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_reuse/semantic_steps.csv": "201da4b94676428894082d42d61dbfae6e2fcd10b6c4e6bacb8933c0c9f21848",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_reuse/validation.json": "500b382312c5944f2ae99d19d55959853a05bc37fa13fa41db26fd74a29e2966"
+    }
+  },
+  "2983127a8235dc5ff3b8b3c8455aa6043aa6eb02dae31e697854211c3c11f06a": {
+    "record": {
+      "step": 10,
+      "condition": "new_reset",
+      "status": "complete",
+      "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_reset",
+      "focus_total_steps": 23,
+      "focus_continuation_steps": 13,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 55.399820774793625,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "new",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "continuation_scope": "whole_batch",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "13",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "13",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "13",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "048ebe8d8877d3c9210f87653e94e3fc07e783e8bc404bb6bdc67e902eccc1b8",
+    "artifacts": {
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_reset/branch.json": "10f849de83b651b6d44f2d67f8f28191b5e5e5367bd2dd25a9f1ea4b9da3d7ce",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_reset/gsm8k-480.npz": "4fac2b4611c29c5d9e26fdf4b95a7af265f6a1a1338e378ef14b3b0394111948",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_reset/gsm8k-480_steps.csv": "ca1919eb6cc60d2e651db7d8c1ea4e716e724d5fea549adb3cbda51e49e171d6",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_reset/gsm8k-480_tokens.csv": "6e2a32e7f02a2f0ba2021d9803057cada9c98c2bc3c8695cdbfde7da103d53e8",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_reset/semantic_steps.csv": "249da24ed98831cd5c3b2241994ce6b0f7d08c1e0049c935f946be263f2bd35c",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_reset/validation.json": "1e06095bbd7cbf1e565ac432cf40bfaee858b12d8a501cb0bdcb5215f7aeeaa9"
+    }
+  },
+  "722168dcc9f2c9915b209a25188beed4c4cfb0059843a7775edc825200a39992": {
+    "record": {
+      "step": 10,
+      "condition": "new_revert_after2_reuse",
+      "status": "complete",
+      "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_revert_after2_reuse",
+      "focus_total_steps": 25,
+      "focus_continuation_steps": 15,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 61.03931057918817,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "old",
+        "requested_context_switches": 1,
+        "applied_context_switches": [
+          {
+            "after_completed_step": 12,
+            "context": "old",
+            "sc": "reuse",
+            "preceding_requirement_score": null,
+            "rule": "declared_delay"
+          }
+        ],
+        "context_schedule_complete": true,
+        "continuation_scope": "whole_batch",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "9e30477399712aed3b227cab500982b97a23991596fe49ecdd1fca5c92ba454e",
+    "artifacts": {
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_revert_after2_reuse/branch.json": "acfad0dee4d47e75cb44447d59029df13d9ab3496c88c01a1f994432dee66585",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_revert_after2_reuse/gsm8k-480.npz": "75d7018bf130144f53a435f763ae121026fc161ca32f24ccd9c41dfbc5dcdcfa",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_revert_after2_reuse/gsm8k-480_steps.csv": "c3f26aa69606afcd26647ab16dd2103d5f188e74c8ff399f5b6fdd6f9d856fa9",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_revert_after2_reuse/gsm8k-480_tokens.csv": "a4150b96441b3fd6f9ffa268677861770b6d0a61ee41f11152c1b6a69cb03af4",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_revert_after2_reuse/semantic_steps.csv": "db61dc5a8072eb305a978f9d7cabba65f44158867c5d28db6a26a149258bf6aa",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_revert_after2_reuse/validation.json": "17500e410d550f114fbd365d00ca7683c3c48e4aa5a22a9ec3428c4c630afd61"
+    }
+  },
+  "cca248ee6a107c5244abbd4bf37154952756396112c54df7f54615db1251640b": {
+    "record": {
+      "step": 10,
+      "condition": "new_revert_after2_reset",
+      "status": "complete",
+      "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_revert_after2_reset",
+      "focus_total_steps": 27,
+      "focus_continuation_steps": 17,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 61.091710137203336,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "old",
+        "requested_context_switches": 1,
+        "applied_context_switches": [
+          {
+            "after_completed_step": 12,
+            "context": "old",
+            "sc": "reset",
+            "preceding_requirement_score": null,
+            "rule": "declared_delay"
+          }
+        ],
+        "context_schedule_complete": true,
+        "continuation_scope": "whole_batch",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "8201457900bcfa6862ec965399aa958d0de825f71c2a3220d816d1f47664e476",
+    "artifacts": {
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_revert_after2_reset/branch.json": "f01d646b8dacae7308a168c17773ff220d757b375fb049fd53f06558bd2155e4",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_revert_after2_reset/gsm8k-480.npz": "0faa9cd3874df723e923c354d485d26bcb36a4269dd74847b75934402ddc0546",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_revert_after2_reset/gsm8k-480_steps.csv": "78aa15aedc3c48436252d8e8905a0a35c55356f3d22a4ef4b410052e192be423",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_revert_after2_reset/gsm8k-480_tokens.csv": "5088948a339758886b6713f1e9ae9f489308a60dc0c23d181b518e6445fa1962",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_revert_after2_reset/semantic_steps.csv": "da87b05f5d542f6561e623a2900cf01fe8c45a4c505094e3efdf5cc814ba93cc",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_revert_after2_reset/validation.json": "d26485296c543d310d0517f95063e8e3daaa0c913a67fc1d6a4a10f8eadf889b"
+    }
+  },
+  "480217d2475f818b73b7837e0333f350a60fad38dd569e133989bc6f3196ff7b": {
+    "record": {
+      "step": 10,
+      "condition": "old_target_zero",
+      "status": "complete",
+      "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_target_zero",
+      "focus_total_steps": 26,
+      "focus_continuation_steps": 16,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 55.64308359287679,
+      "delivery": {
+        "requested_pulses": 1,
+        "applied_pulses": 1,
+        "final_context": "old",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "continuation_scope": "whole_batch",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "413b1e5468ecc5b1a079565374da12c9d6e33fbf1110d2c06bd5dd4965e07d68",
+    "artifacts": {
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_target_zero/branch.json": "e657b30d76ad9fb1521e091fa4e3ede8f3bc2b582b1dc4b0d15cb32ae1d02043",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_target_zero/gsm8k-480.npz": "90b9d3b14c52f043ddc06e621f109e2de8463124e8a14e4e1d7a4449d44eabda",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_target_zero/gsm8k-480_steps.csv": "844fcb4520312e62cb824b5978a90dc905c320f1476d86c84acfc7e97ded6f3c",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_target_zero/gsm8k-480_tokens.csv": "7a187b5e8148043c29bba673138d2240b0f6f58aa173876c32544dcb5954e2a4",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_target_zero/semantic_steps.csv": "f8b7eb2ede57351ece53a23d1fbd595cd852e53f0b3e09101916ec62f98c4096",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_target_zero/validation.json": "c8df6a5e9899b29e9032c9bb25929b8f3e212d3e2b9788042da16899b54b9fad"
+    }
+  },
+  "e954eb7457b665fa90c1ff382ad097052e6e31b5002c6033a2e9c4153d7de561": {
+    "record": {
+      "step": 10,
+      "condition": "old_window_zero",
+      "status": "complete",
+      "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_window_zero",
+      "focus_total_steps": 25,
+      "focus_continuation_steps": 15,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 55.294830300845206,
+      "delivery": {
+        "requested_pulses": 1,
+        "applied_pulses": 1,
+        "final_context": "old",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "continuation_scope": "whole_batch",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "24549c813e17c38cd3ce8332d89717b919856cfc13559edd7dd9122331ec7c3a",
+    "artifacts": {
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_window_zero/branch.json": "43c5f0701c70823c69a715a0b1108664e5c4e7ee32d4ceea9eb0e4ce76be8d99",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_window_zero/gsm8k-480.npz": "2ec98e8f8833bce1de3a31c6809732893e7ab7455899629eb3bd25e5d12066eb",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_window_zero/gsm8k-480_steps.csv": "16dc723f9a125fe5c92c47a28acaad63951514bcb2ab038f0866f315674caa99",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_window_zero/gsm8k-480_tokens.csv": "f3b6c207a4c0680982c3cb169867d93340f925d14e259f1d86b46a2a32893568",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_window_zero/semantic_steps.csv": "5747bfe2c1291e724f6a799ff54f7ec80c9ade04fef543fdfd7904aa53412442",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_window_zero/validation.json": "be842dbda480d65fb44305c684986d098f01d4cc50f7efb65922ce59935f14c1"
+    }
+  },
+  "7608a9001913ca247779f879b2cca40da3d4402584202fd8597bf91126c42c38": {
+    "record": {
+      "step": 10,
+      "condition": "old_distant_zero",
+      "status": "complete",
+      "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_distant_zero",
+      "focus_total_steps": 24,
+      "focus_continuation_steps": 14,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 55.34094721684232,
+      "delivery": {
+        "requested_pulses": 1,
+        "applied_pulses": 1,
+        "final_context": "old",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "continuation_scope": "whole_batch",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "129b67898a2c7d08e45ec880c925ac392bad39c597a687e52900a4efbbe4ac47",
+    "artifacts": {
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_distant_zero/branch.json": "588ec2bc01d7510d7ad9167f82b1f7b71bff54df63fb268b2244f5280e167d8e",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_distant_zero/gsm8k-480.npz": "6e402671dab9d8923910e66bd40824e33c88abcc1d7000e9396b0313c339d7ea",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_distant_zero/gsm8k-480_steps.csv": "219c18757792314cbaaec3ac8e3cc739db1da2276d810771ff20f54d314d7f65",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_distant_zero/gsm8k-480_tokens.csv": "fe1a099ed43f92d76c711fd6ca1d38ef971ccd4837e8aa20305bdf49c9116e55",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_distant_zero/semantic_steps.csv": "2aa0635c2d260cc4b88895c7ceacceb4a06f8d2a67bfbffb373508cb1f8d2644",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_distant_zero/validation.json": "57cc3198e6e6b500f5e39571170a467049a5f07cb661b2800a26308511bd6634"
+    }
+  },
+  "7e7805f5d76de0ac65d7bacd90fc7b1bf987a02e6755a7b8a5e9c03a2c19d921": {
+    "record": {
+      "step": 10,
+      "condition": "old_candidate_swap",
+      "status": "complete",
+      "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_candidate_swap",
+      "focus_total_steps": 33,
+      "focus_continuation_steps": 23,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 56.543501342181116,
+      "delivery": {
+        "requested_pulses": 1,
+        "applied_pulses": 1,
+        "final_context": "old",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "continuation_scope": "whole_batch",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "980dcb1865f3454a65ab8261d4acd14f5fe5540c3efc6767e1c2a0736379e3d2",
+    "artifacts": {
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_candidate_swap/branch.json": "e7813e9c8fb043ab0d6428a09efd6261a45b309a5ce965f9609daad5042afb0b",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_candidate_swap/gsm8k-480.npz": "81241334bbdb278edf086981233277a27929355039656e8d6c6f12e4f1fe0c31",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_candidate_swap/gsm8k-480_steps.csv": "1b666e93a85fe9c620f5490021c90871ceb1eeaf51cdce2f319dd2ac40d2f118",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_candidate_swap/gsm8k-480_tokens.csv": "6dcc1ff3f046b9df6cdbd904e8ae1a2cf4f25bf41c64f4ee6b1e09b6e0a5f2a8",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_candidate_swap/semantic_steps.csv": "08604dab7dd92af2ed1c5ace912712a027e88d3dfd0503bca8da27e219afc666",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_candidate_swap/validation.json": "0055f4eef26a18043231ce0feecce15979ed6343add15d250ef2960868a772c8"
+    }
+  },
+  "71367d3d2f1fe794e974f0e605df4af40eebc72c7db98b847c56694e77e690c8": {
+    "record": {
+      "step": 10,
+      "condition": "old_new_mix_half",
+      "status": "complete",
+      "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_half",
+      "focus_total_steps": 38,
+      "focus_continuation_steps": 28,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 57.35397391812876,
+      "delivery": {
+        "requested_pulses": 1,
+        "applied_pulses": 1,
+        "final_context": "old",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "continuation_scope": "whole_batch",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "477728be60815056dee582d99156ba9417c0f3e4309b6582b3bf8f56beab89c7",
+    "artifacts": {
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_half/branch.json": "6257b49212350060292b2d67b77c1aaab2d526f5e86623c4455fbce065771710",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_half/gsm8k-480.npz": "e9102f461d0bbcd7078b6fa2f1252d9d5b6a70cb4ec59d65658f48ecc81c1976",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_half/gsm8k-480_steps.csv": "a98eb17f1172a5599ab9181ac47eff33a6c846dd307c2fc43c701ce7e02167d1",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_half/gsm8k-480_tokens.csv": "0cc0815681f1b00d5448fe5c3d1af87edadfe8fcde508e8ff27e5ca8bca92e06",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_half/semantic_steps.csv": "54ca0666577967760796c4e2e4629bdc758f4a13514b10e503133fd97ee36f74",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_half/validation.json": "9931a91d64ae0def13c04907f6821ddb9c464d216a8f4797733b1099adc6bd8d"
+    }
+  },
+  "aed3670bd54577d407443f1705a069d539b46a7e2151c69d9d268bc1061d1e24": {
+    "record": {
+      "step": 10,
+      "condition": "old_new_mix_full",
+      "status": "complete",
+      "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_full",
+      "focus_total_steps": 25,
+      "focus_continuation_steps": 15,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 55.65616767015308,
+      "delivery": {
+        "requested_pulses": 1,
+        "applied_pulses": 1,
+        "final_context": "old",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "continuation_scope": "whole_batch",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "c965c164e37618e80d893aed1782c03e1bdd0778785e2f83933b13a048b9958f",
+    "artifacts": {
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_full/branch.json": "e8364621ebc262cada148ed72f9ceaa2cc4e8dacf5bfbdcb7532b9d87914944a",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_full/gsm8k-480.npz": "32792286785916d52b73b062f5246415a219d2e039bb879740d4c44a51aa3516",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_full/gsm8k-480_steps.csv": "83dcdc2992aa54b75a7b5703eed5e5b8aa0d808aa12e3d53219f760673fcb42f",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_full/gsm8k-480_tokens.csv": "fcd6c39c5a32df5fe9a42338d829f3bf0bca8d788c7e4a9deee248f1871f3f0b",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_full/semantic_steps.csv": "5747bfe2c1291e724f6a799ff54f7ec80c9ade04fef543fdfd7904aa53412442",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_full/validation.json": "06d9b940795863afe32d6d24d3268a9ca946dbbb65b178e991b475e343756dd4"
+    }
+  },
+  "bb6371dbf646b7de18ceab70251a441b2572eb07cf4f39e867399574a0fc01f1": {
+    "record": {
+      "step": 10,
+      "condition": "old_old_mix_full",
+      "status": "complete",
+      "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_old_mix_full",
+      "focus_total_steps": 38,
+      "focus_continuation_steps": 28,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 55.82580100838095,
+      "delivery": {
+        "requested_pulses": 1,
+        "applied_pulses": 1,
+        "final_context": "old",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "continuation_scope": "whole_batch",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "0e4b699be88ba89424aea6a71ef2dc7e188fc8471626a9863ef942799eb7315e",
+    "artifacts": {
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_old_mix_full/branch.json": "5c69c28ac32cf4d657ea32499aef3abff5006a1452d254ec1b2d209dfce12192",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_old_mix_full/gsm8k-480.npz": "a1949b77272aa58c657dd8e4cdd19fbdfdf0426bee1a8427cf23dc0c145f7ab6",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_old_mix_full/gsm8k-480_steps.csv": "673533e70066015228160e0b28af38202d4c18419980d67288643d66eed85654",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_old_mix_full/gsm8k-480_tokens.csv": "ae24932757aed59e2efe3ffe0c803a36be8030685a5e4edfcfda6a5b5901e6f1",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_old_mix_full/semantic_steps.csv": "54ca0666577967760796c4e2e4629bdc758f4a13514b10e503133fd97ee36f74",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_old_mix_full/validation.json": "1c7af73797169bffc82a4d27f30cdaee8b6b9eeaec7dcd3d58d131a181d63320"
+    }
+  },
+  "f2d4a511918b85220f037617ef3ee1e9edb4e36e900100cfc54a1d92fe0f84b4": {
+    "record": {
+      "step": 10,
+      "condition": "old_new_mix_repeat2",
+      "status": "complete",
+      "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_repeat2",
+      "focus_total_steps": 27,
+      "focus_continuation_steps": 17,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 55.64467342989519,
+      "delivery": {
+        "requested_pulses": 2,
+        "applied_pulses": 2,
+        "final_context": "old",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "continuation_scope": "whole_batch",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "2cd873b0a507c054813178279b5685ac3de9e358b3f9a7704aee0470dad218f8",
+    "artifacts": {
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_repeat2/branch.json": "f53d733564ebffa424cd771b0c2da6dbce5f4d2e6ca505290d99c42dc705ff46",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_repeat2/gsm8k-480.npz": "353ea85c9ad99f4bb303607c0b3b250489973f26d02176c11d9c205a0ca8cb07",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_repeat2/gsm8k-480_steps.csv": "a3046f3c7de86646e853e2aa301a226cfe275f7cd0ca0b6c96c37b3beae2880e",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_repeat2/gsm8k-480_tokens.csv": "a1428eec49b678d32f6fd9ebefc1a5e2fc69eda5318783976e69b879db9288f0",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_repeat2/semantic_steps.csv": "6976f3b3c7d57c2ebd64f5fe131310439ce773f0d068231afd14692ba49f756a",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_repeat2/validation.json": "26d6de5a33dc7822555f168a1c0be26b73f6035693f3c461d9466dc50d1cf755"
+    }
+  },
+  "a8da3df87643424e89de64f0416079afbcab057ac1ac24175560d5dfb55ab033": {
+    "record": {
+      "step": 10,
+      "condition": "old_canvas_new",
+      "status": "complete",
+      "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_canvas_new",
+      "focus_total_steps": 30,
+      "focus_continuation_steps": 20,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 55.53467265190557,
+      "delivery": {
+        "requested_pulses": 1,
+        "applied_pulses": 1,
+        "final_context": "old",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "continuation_scope": "whole_batch",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "88c00c4b67e25c15f345eaba4d0613e07d37aed3d48bc849fdf62e971a97a71e",
+    "artifacts": {
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_canvas_new/branch.json": "4d1afa8f3ef634141d2ed969056a151850a5913ecec5e0f6cf0c52d63fcdb270",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_canvas_new/gsm8k-480.npz": "97ecfabaf08d34f7f6a80c974365943dc43e4f8d6f4486b0d3da6cefd49c4718",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_canvas_new/gsm8k-480_steps.csv": "e55e9fbd8eb42baea6299a14900771caf55a8a974be4d75bd3f702d8bef12fcc",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_canvas_new/gsm8k-480_tokens.csv": "40b63b4330005a10518752c6a72a8d7bc59c1321ebdbda373b077977c5c87a8c",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_canvas_new/semantic_steps.csv": "ead6a1c20b3353be2df22e0fc3b559b2590fb318606eb25c31eb0500365ad75f",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_canvas_new/validation.json": "d308c8f84e4440ebb8bda6c5e67038a045b56fced00ad628da22f83bf76414cb"
+    }
+  },
+  "81813cb3deddf17ac14acd5bd6b1686b3250c5a1854f9b5b18b7df41455306ec": {
+    "record": {
+      "step": 10,
+      "condition": "old_joint_new",
+      "status": "complete",
+      "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_joint_new",
+      "focus_total_steps": 32,
+      "focus_continuation_steps": 22,
+      "batch_total_steps": 46,
+      "instrumented_seconds": 55.79205674212426,
+      "delivery": {
+        "requested_pulses": 1,
+        "applied_pulses": 1,
+        "final_context": "old",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "continuation_scope": "whole_batch",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "13e706a2f50e6bd73e2090b16565843b8e791c7963c6d464cf705d7c84ff7d3f",
+    "artifacts": {
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_joint_new/branch.json": "3690b7d3cf1d259a3e09abc0e8ca5ec320325c3e304b0fc4a8dd3d69a236c789",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_joint_new/gsm8k-480.npz": "3993c1a3dee406d5307875dbae02fe32871a5e58d948844649b21abdb132ecd1",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_joint_new/gsm8k-480_steps.csv": "452671b1eeeb090d3f13af6a1f470f01ee76a7e0154ba73e8572604879f273f8",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_joint_new/gsm8k-480_tokens.csv": "4a90dc4fe6758260de39021e0dca2b7691e19f7a456b046a162a712540556948",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_joint_new/semantic_steps.csv": "cb0f1764081a51391dc63deda81fd3297123a3e2fbd69d3b2d211c2267f93d95",
+      "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_joint_new/validation.json": "64af7187a870d0638fb2d98ba3ec29985c5ce3153eef728b448b3d17fe5b8750"
+    }
+  }
+}

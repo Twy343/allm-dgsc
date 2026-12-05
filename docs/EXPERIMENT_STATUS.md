@@ -1,6 +1,26 @@
 # Execution status
 
-Status captured 2026-11-16. Project: ALLM / DiffusionGemma SC only.
+## Direction3 context revision — December5, 2026, 00:36 EST
+
+- Job14243614 ended by Slurm TIMEOUT at00:35:48 after2:00:20; not cancelled.
+  All32 completed branch records on two prompts are downloaded and archived.
+- Verified continuous11 ->13 ->11 with correct final arithmetic, repeated
+  reopening of position101, and exact same-context rebind control.
+- Additional16-condition context/SC block is archived, including ten original-
+  context edits that all retain11. Eleven new-context edits were deferred;
+  the earlier67-request plan has35 pending requests, not failed results.
+- Queued srun14262421 has a3-hour limit and one model load. The registered
+  plan configs/dynamic_revision_environment.json now runs six math-cycle
+  configurations, then two simple agent branches (unchanged road / closed road).
+  Two focal prompts, eight configurations; no new model outcome yet.
+- Agent oracle executes a delivery plan on copied state; it is a simulated
+  planning example, not live irreversible tool use. No agent timing/SC grid.
+- Forty local checks pass. CPU14262566 COMPLETED exit0:29 mechanism/oracle
+  checks in75.090s on ins014; deployed source/dependency hashes match exactly.
+  The pending GPU job was released after staging; no duplicate GPU submission.
+- Two actual CPU tiny-model cycle tests pass. Public evidence and source hashes:
+  results/direction3_context_updates/{round1,reversal,sc_controls}.
+- See docs/DIRECTION3_RUN.md for live paths, recovery history and limitations.
 
 ## Latest measured progress and single-load replacement
 

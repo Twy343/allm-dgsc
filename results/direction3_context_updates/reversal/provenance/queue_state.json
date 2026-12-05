@@ -1,0 +1,233 @@
+{
+  "outcomes": {
+    "gsm480_blue_update": "no_eligible_breakpoint",
+    "mbpp277_strict": "failed",
+    "gsm480_blue_update__h100a": "completed",
+    "mbpp277_strict__clock": "completed",
+    "gsm480_reversal_after_repair__h100a": "completed"
+  },
+  "pending": {
+    "gsm480_blue_update__h100a": [],
+    "gsm136_population": [
+      {
+        "step": 5,
+        "condition": "unchanged_context"
+      },
+      {
+        "step": 5,
+        "condition": "prefix_reuse"
+      },
+      {
+        "step": 5,
+        "condition": "prefix_reset"
+      },
+      {
+        "step": 10,
+        "condition": "unchanged_context"
+      },
+      {
+        "step": 10,
+        "condition": "prefix_reuse"
+      },
+      {
+        "step": 10,
+        "condition": "prefix_reset"
+      }
+    ],
+    "gsm813_stock": [
+      {
+        "step": 5,
+        "condition": "unchanged_context"
+      },
+      {
+        "step": 5,
+        "condition": "prefix_reuse"
+      },
+      {
+        "step": 5,
+        "condition": "prefix_reset"
+      },
+      {
+        "step": 10,
+        "condition": "unchanged_context"
+      },
+      {
+        "step": 10,
+        "condition": "prefix_reuse"
+      },
+      {
+        "step": 10,
+        "condition": "prefix_reset"
+      }
+    ],
+    "gsm29_price": [
+      {
+        "step": 5,
+        "condition": "unchanged_context"
+      },
+      {
+        "step": 5,
+        "condition": "prefix_reuse"
+      },
+      {
+        "step": 5,
+        "condition": "prefix_reset"
+      },
+      {
+        "step": 10,
+        "condition": "unchanged_context"
+      },
+      {
+        "step": 10,
+        "condition": "prefix_reuse"
+      },
+      {
+        "step": 10,
+        "condition": "prefix_reset"
+      }
+    ],
+    "mbpp277_strict__clock": [],
+    "mbpp19_unique": [
+      {
+        "step": 2,
+        "condition": "unchanged_context"
+      },
+      {
+        "step": 2,
+        "condition": "prefix_reuse"
+      },
+      {
+        "step": 2,
+        "condition": "prefix_reset"
+      },
+      {
+        "step": 4,
+        "condition": "unchanged_context"
+      },
+      {
+        "step": 4,
+        "condition": "prefix_reuse"
+      },
+      {
+        "step": 4,
+        "condition": "prefix_reset"
+      }
+    ],
+    "gsm480_blue_update__deep__h100a": [
+      {
+        "step": 10,
+        "condition": "new_reuse"
+      },
+      {
+        "step": 10,
+        "condition": "new_reset"
+      },
+      {
+        "step": 10,
+        "condition": "new_revert_after2_reuse"
+      },
+      {
+        "step": 10,
+        "condition": "new_revert_after2_reset"
+      },
+      {
+        "step": 10,
+        "condition": "old_target_zero"
+      },
+      {
+        "step": 10,
+        "condition": "old_window_zero"
+      },
+      {
+        "step": 10,
+        "condition": "old_distant_zero"
+      },
+      {
+        "step": 10,
+        "condition": "old_candidate_swap"
+      },
+      {
+        "step": 10,
+        "condition": "old_new_mix_half"
+      },
+      {
+        "step": 10,
+        "condition": "old_new_mix_full"
+      },
+      {
+        "step": 10,
+        "condition": "old_old_mix_full"
+      },
+      {
+        "step": 10,
+        "condition": "old_new_mix_repeat2"
+      },
+      {
+        "step": 10,
+        "condition": "old_canvas_new"
+      },
+      {
+        "step": 10,
+        "condition": "old_joint_new"
+      },
+      {
+        "step": 10,
+        "condition": "new_target_zero"
+      },
+      {
+        "step": 10,
+        "condition": "new_window_zero"
+      },
+      {
+        "step": 10,
+        "condition": "new_distant_zero"
+      },
+      {
+        "step": 10,
+        "condition": "new_candidate_swap"
+      },
+      {
+        "step": 10,
+        "condition": "new_new_mix_half"
+      },
+      {
+        "step": 10,
+        "condition": "new_new_mix_full"
+      },
+      {
+        "step": 10,
+        "condition": "new_old_mix_full"
+      },
+      {
+        "step": 10,
+        "condition": "new_new_mix_repeat2"
+      },
+      {
+        "step": 10,
+        "condition": "new_canvas_new"
+      },
+      {
+        "step": 10,
+        "condition": "new_joint_new"
+      },
+      {
+        "step": 10,
+        "condition": "new_candidate_swap_repeat"
+      }
+    ],
+    "gsm480_reversal_after_repair__h100a": []
+  },
+  "blocked": false,
+  "deferred": false,
+  "budget": {
+    "deadline_epoch": 1796448928.0,
+    "reserve_seconds": 180,
+    "remaining_seconds": 1062.8204939365387,
+    "estimates": {
+      "source_gate": 305.39620971889235,
+      "target_gate": 289.1772210644558,
+      "step": 7.666976175969467,
+      "branch": 108.40923108626157
+    }
+  }
+}

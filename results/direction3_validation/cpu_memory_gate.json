@@ -1,0 +1,15 @@
+{
+  "status": "passed_cpu_integration_only",
+  "tested_commit": "e8dca71",
+  "allocation_job": "14243614",
+  "step": "14243614.1",
+  "node": "ins048",
+  "backend": "cpu",
+  "exit_code": "0:0",
+  "allocation_step_elapsed_seconds": 93,
+  "test_elapsed_seconds": 72.921,
+  "tests": 12,
+  "test_file": "tests/test_dynamic_revision_integration.py",
+  "scope": "Actual tiny upstream JAX model. Includes host KV parking/restoration with bitwise cache equality and unchanged continuation, host breakpoint logits, SC pulses, rollback, active context changes and scheduled reversion. This is not full-checkpoint revision success.",
+  "additional_debugger_test_run": "14243614.2 disconnected before a complete report; not counted as passed."
+}
