@@ -9,6 +9,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
+from exp_code.common.probability import replace_row
 from .position_math import entropy, probabilities, relocate_rows
 from .analyze import write_json
 
@@ -25,7 +26,7 @@ def move(engine, source, target, token, fraction, batch):
                 and edit.get('batch') == batch
                 and edit.get('position') in (source, target)):
             raise ValueError('Restore before posmove: a touched row has a zero-SC override')
-    indices = jnp.array([source, target])
+    indices = np.array([source, target], dtype=np.int32)
     old_rows = np.asarray(state.sc_logits[batch, indices], dtype=np.float32)
     requested_rows, details = relocate_rows(old_rows, token, fraction)
     before = probabilities(old_rows)
@@ -38,8 +39,8 @@ def move(engine, source, target, token, fraction, batch):
                     method=lambda model, x: model.embedder.encode_logits(x))
                 return result.astype(embedding_dtype)
             engine._position_encode = jax.jit(encode)
-        logits = state.sc_logits.at[batch, indices].set(
-            jnp.asarray(requested_rows, dtype=state.sc_logits.dtype))
+        stored_rows = jnp.asarray(requested_rows, dtype=state.sc_logits.dtype)
+        logits = replace_row(state.sc_logits, batch, indices, stored_rows)
         encoded = engine._position_encode(engine.params, logits)
         embeddings = state.sc_embeddings.at[batch, indices].set(encoded[batch, indices])
         jax.block_until_ready(embeddings)

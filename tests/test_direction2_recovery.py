@@ -60,7 +60,9 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(first,state_signature(engine.state,1024))
         changed=dataclasses.replace(engine.state,rng=jax.random.PRNGKey(999))
         self.assertNotEqual(first,state_signature(changed,8))
-        changed=dataclasses.replace(engine.state,sc_logits=engine.state.sc_logits.at[0,0,0].add(1))
+        logits = np.array(engine.state.sc_logits, copy=True)
+        logits[0, 0, 0] += 1
+        changed = dataclasses.replace(engine.state, sc_logits=logits)
         self.assertNotEqual(first,state_signature(changed,8))
         with tempfile.TemporaryDirectory() as directory:
             audit=MemoryAudit(Path(directory)/'memory.jsonl')

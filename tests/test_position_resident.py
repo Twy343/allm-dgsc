@@ -1,8 +1,10 @@
 """Tiny-model integration checks; run in the existing allm-direction2 environment."""
+from dataclasses import replace
 import tempfile
 import unittest
 from pathlib import Path
 
+import jax
 import numpy as np
 import test_canvas_debugger as fixtures
 from exp_code.positional_intervention.resident_position import move, probe, _isolation
@@ -15,6 +17,24 @@ class PositionResidentTests(unittest.TestCase):
 
     def engine(self):
         return fixtures.DebuggerTests().engine()
+
+    def test_host_and_device_logits_give_identical_edits_and_continuations(self):
+        engine = self.engine()
+        base = engine.until(1)
+        engine.save('base')
+        original = np.array(base.sc_logits, copy=True)
+        outcomes = []
+        for logits in (np.asarray(base.sc_logits), jax.device_put(base.sc_logits)):
+            engine.restore('base')
+            engine.state = replace(base, sc_logits=logits)
+            move(engine, 0, 1, 0, .5, 0)
+            updated = engine.state
+            self.assertIsInstance(updated.sc_logits, type(logits))
+            np.testing.assert_array_equal(logits, original)
+            self.assertFalse(np.array_equal(updated.sc_logits, original))
+            outcomes.append((updated.sc_logits, updated.sc_embeddings, engine.run().canvas))
+        for host, device in zip(*outcomes, strict=True):
+            np.testing.assert_array_equal(host, device)
 
     def test_edit_isolation_noop_and_restore(self):
         engine = self.engine()

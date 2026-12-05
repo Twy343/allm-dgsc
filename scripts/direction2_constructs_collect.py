@@ -6,6 +6,7 @@ import jax
 import jax.numpy as jnp
 import sentencepiece as spm
 
+from exp_code.common.probability import replace_row
 from exp_code.positional_intervention.analyze import read_json, write_json, sha256, require
 from exp_code.positional_intervention.batch_gates import breakpoint_identity, save_events
 from exp_code.positional_intervention.memory_audit import state_signature, release_engine
@@ -50,12 +51,12 @@ def set_binding(engine, member, pos, row):
         engine._position_encode=jax.jit(encode)
     values=jnp.asarray(row,dtype=state.sc_logits.dtype)[None,None,:]
     embedding=engine._position_encode(engine.params,values)[0,0]
-    new_logits=state.sc_logits.at[member,pos].set(values[0,0])
+    new_logits=replace_row(state.sc_logits, member, pos, values[0,0])
     new_embedding=state.sc_embeddings.at[member,pos].set(embedding)
     jax.block_until_ready(new_embedding)
     engine.state=dataclasses.replace(state,sc_logits=new_logits,sc_embeddings=new_embedding)
     require(np.array_equal(np.asarray(new_logits[member,pos],dtype=np.float32),np.asarray(row,dtype=np.float32)),
-            'Device stored different BF16 input')
+            'Stored binding logits differ from the requested BF16 row')
     require(all(getattr(engine.state,k) is getattr(state,k) for k in ('canvas','rng','done')),
             'Binding edit changed canvas, RNG or stopping')
     # Hash matrix-sized slices on host rather than materialize multiple full GPU states.
