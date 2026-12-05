@@ -60,10 +60,9 @@ def main():
             shutil.copyfile(p,q)
     for case in args.case:
         for p in args.run.glob(case+'-attempt-*'):
-            for name in ('case.json','summary.json','failure.json'):
-                if (p/name).exists():
-                    q=dest/'attempts'/p.name/name;q.parent.mkdir(parents=True,exist_ok=True)
-                    shutil.copyfile(p/name,q)
+            for metadata in p.glob('*.json'):
+                q=dest/'attempts'/p.name/metadata.name;q.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(metadata,q)
     write_json(dest/'selected_journal.json',selected)
     write_json(dest/'source_mapping.json',source_mapping)
     write_json(dest/'review_scope.json',dict(selected_cases=args.case,

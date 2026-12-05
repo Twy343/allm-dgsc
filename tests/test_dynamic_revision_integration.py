@@ -192,6 +192,30 @@ class ConditionIntegrationTests(RevisionIntegrationTests):
         self.assertEqual(delivery['final_context'],'new')
         self.assertEqual(delivery['applied_context_switches'],[])
 
+    def test_two_switch_cycle_preserves_continuous_time_and_final_cache(self):
+        original,updated,engine=self.branch()
+        condition=dict(context='new',sc='reuse',context_schedule=[
+            dict(after_active_steps=1,context='old',sc='reuse'),
+            dict(after_active_steps=2,context='new',sc='reuse')])
+        engine,delivery=advance_branch(engine,{},condition,0,contexts={'old':original,'new':updated})
+        self.assertTrue(delivery['context_schedule_complete'])
+        self.assertEqual([e['after_completed_step'] for e in delivery['applied_context_switches']],[2,3])
+        self.assertEqual([e['context'] for e in delivery['applied_context_switches']],['old','new'])
+        self.assertEqual(engine.state.step,4)
+        self.assertIs(engine.cache,updated.engine.cache)
+        self.assertEqual([e['step'] for e in engine.recorder.events],list(range(4)))
+
+    def test_two_identical_rebinds_match_uninterrupted_state_and_trace(self):
+        original,updated,engine=self.branch()
+        condition=dict(context='new',sc='reuse',context_schedule=[
+            dict(after_active_steps=t,context='new',sc='reuse') for t in (1,2)])
+        engine,delivery=advance_branch(engine,{},condition,0,contexts={'old':original,'new':updated})
+        hold=fork_context(original.engine,updated,mode='active',policy='reuse',snapshot='base')
+        hold.run()
+        from exp_code.dynamic_revision.run import engine_signature
+        self.assertEqual(len(delivery['applied_context_switches']),2)
+        self.assertEqual(engine_signature(engine),engine_signature(hold))
+
     def test_host_cache_roundtrip_keeps_identical_branch(self):
         original,updated,first=self.branch()
         first.run()

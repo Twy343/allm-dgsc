@@ -1,6 +1,12 @@
 {
   "sha256": {
+    "attempts/gsm480_reversal_after_repair__h100a-attempt-01/eligibility-10.json": "b7ed2ac8b2d93bc8ca2df26adb62d3764b8fe1ca8342b670b3c57af9b3c80801",
+    "attempts/gsm480_reversal_after_repair__h100a-attempt-01/original_context.json": "3abf5a0aea54dc17b90b87362335544f385cfdaf273f4503c01e42d7af3d5a2f",
+    "attempts/gsm480_reversal_after_repair__h100a-attempt-01/original_gate.json": "9d9de5e979388a25a819435eb85a59315b566d7bdcd274625dd9165d0898df04",
+    "attempts/gsm480_reversal_after_repair__h100a-attempt-01/progress.json": "4052b7544240f158ff07d23bc52bc8ff4cfd26a932c93c8dd0fcdb1c0e5df2b2",
     "attempts/gsm480_reversal_after_repair__h100a-attempt-01/summary.json": "1831d11bb88bd49686fe8ec91378fafeffc4a34619a9041173f9f6b936d3254d",
+    "attempts/gsm480_reversal_after_repair__h100a-attempt-01/updated_context.json": "c117f34199803b656edf19ed9ab36298c1a5536b59e06eaf3dbf4eef11e84c8b",
+    "attempts/gsm480_reversal_after_repair__h100a-attempt-01/updated_gate.json": "38e6eb2e1cf73ae1192cad20b3cc5f4be9c7ded40f5847695051db20d07c0db7",
     "branches/hold_new/branch.json": "0988e508377651cc3f633d2148ce13de69bf5f7f7d6f7a75c0945577234e2279",
     "branches/hold_new/gsm8k-480.npz": "e78f04a68aae79aeb7c8f5fe697a6fe70386e40a3fcdeb1f06b041d91c66fbf7",
     "branches/hold_new/gsm8k-480_steps.csv": "fb12e9fc52b0f80149f9f3f1f03a066ab673274619c3332cb63d4be57287f305",

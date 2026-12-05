@@ -1,0 +1,75 @@
+{
+  "case_id": "gsm8k:480",
+  "seed": 0,
+  "actual_total_steps": 32,
+  "canvases": 1,
+  "steps_per_canvas": "[32]",
+  "stop_reasons": "[\"adaptive\"]",
+  "steps_csv": "gsm8k-480_steps.csv",
+  "tokens_csv": "gsm8k-480_tokens.csv",
+  "decoded_canvas": "<|channel>thought\nTo find out how many tubes of paint Jasper has, we first need to determine how many tubes he has based on the information provided about Ben.\n\n**Step 1: Determine the number of tubes Ben has.**\nBen has 4 tubes of blue paint and 3 tubes of yellow paint.\n\n**Step 2: Determine how many tubes of blue paint Jasper has.**\nJasper has half as many tubes of blue paint as Ben.\n$4 \\div 2 = 2$ tubes of blue paint.\n\n**Step 3: Determine how many tubes of yellow paint Jasper has.**\nJasper has three times as many tubes of yellow paint as Ben.\n$3 \\times 3 = 9$ tubes of yellow paint.\n\n**Step 4: Calculate the total number of tubes Jasper has.**\nTotal tubes = blue tubes + yellow tubes\nTotal tubes = $2 + 9 = 11$ tubes.\n\nJasper has 11 tubes of paint.\n\n#### 11<turn|>",
+  "scope": "canvas0",
+  "edits": [
+    {
+      "kind": "prefix_context_update",
+      "mode": "active",
+      "sc_policy": "reuse",
+      "after_source_step": 10,
+      "first_affected_step": 11,
+      "source_canvas_sha256": "c45d74e2ba97016ab72eb103c88c66ffc5fe906bcd32fff6e25650892de8d70d",
+      "target_prefix_kv_sha256": "7deefeab21c67b0b48b99611f42d25a5a1edb2d19ed92c55490500947b0218e8",
+      "positions": [
+        69,
+        105,
+        134,
+        77
+      ],
+      "schedule": "preserved original step/RNG",
+      "note": "Prefix rebuilt; canvas is not edited by the context update.",
+      "context_label": "old"
+    },
+    {
+      "kind": "sc_distribution_mix",
+      "after_step_number": 10,
+      "first_affected_step_number": 11,
+      "batch": 3,
+      "position": 101,
+      "alpha": 1.0,
+      "q": {
+        "236812": 1.0
+      },
+      "requested_vs_stored_probability_l1": 0.0,
+      "probability_note": "Actual float32 softmax of stored logits; dtype rounding is measured",
+      "sc_embedding_delta_l2": 68.94996643066406,
+      "sc_embedding_relative_delta": 0.8152800197888361,
+      "sc_embedding_cosine": 0.6771340370178223
+    },
+    {
+      "kind": "canvas_token",
+      "after_step_number": 10,
+      "first_affected_step_number": 11,
+      "batch": 3,
+      "position": 101,
+      "token_before": 236778,
+      "token_after": 236812,
+      "sc_unchanged": true
+    }
+  ],
+  "focus_adaptive_stop": true,
+  "stop_reason": "adaptive",
+  "semantic_score": {
+    "correct": true,
+    "parseable": true,
+    "answer": "11",
+    "required_field_accuracy": null,
+    "unaffected_field_accuracy": null,
+    "details": {
+      "passed": true,
+      "prediction": "11",
+      "expected": "11",
+      "status": "ok"
+    },
+    "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+  },
+  "semantic_output_view": "Native EOS-masked view; raw canvas and token traces are preserved."
+}

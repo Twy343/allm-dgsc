@@ -1,0 +1,1010 @@
+[
+  {
+    "step": 10,
+    "condition": "old_reuse",
+    "status": "complete",
+    "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_reuse",
+    "focus_total_steps": 30,
+    "focus_continuation_steps": 20,
+    "batch_total_steps": 46,
+    "instrumented_seconds": 56.295360481366515,
+    "delivery": {
+      "requested_pulses": 0,
+      "applied_pulses": 0,
+      "final_context": "old",
+      "requested_context_switches": 0,
+      "applied_context_switches": [],
+      "context_schedule_complete": true,
+      "continuation_scope": "whole_batch",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "11",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "old_reset",
+    "status": "complete",
+    "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_reset",
+    "focus_total_steps": 32,
+    "focus_continuation_steps": 22,
+    "batch_total_steps": 46,
+    "instrumented_seconds": 55.60631931386888,
+    "delivery": {
+      "requested_pulses": 0,
+      "applied_pulses": 0,
+      "final_context": "old",
+      "requested_context_switches": 0,
+      "applied_context_switches": [],
+      "context_schedule_complete": true,
+      "continuation_scope": "whole_batch",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "11",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "new_reuse",
+    "status": "complete",
+    "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_reuse",
+    "focus_total_steps": 32,
+    "focus_continuation_steps": 22,
+    "batch_total_steps": 46,
+    "instrumented_seconds": 55.781770947389305,
+    "delivery": {
+      "requested_pulses": 0,
+      "applied_pulses": 0,
+      "final_context": "new",
+      "requested_context_switches": 0,
+      "applied_context_switches": [],
+      "context_schedule_complete": true,
+      "continuation_scope": "whole_batch",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "13",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "13",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "13",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "13",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "13",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "13",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "new_reset",
+    "status": "complete",
+    "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_reset",
+    "focus_total_steps": 23,
+    "focus_continuation_steps": 13,
+    "batch_total_steps": 46,
+    "instrumented_seconds": 55.399820774793625,
+    "delivery": {
+      "requested_pulses": 0,
+      "applied_pulses": 0,
+      "final_context": "new",
+      "requested_context_switches": 0,
+      "applied_context_switches": [],
+      "context_schedule_complete": true,
+      "continuation_scope": "whole_batch",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "13",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "13",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "13",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "13",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "13",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "13",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "new_revert_after2_reuse",
+    "status": "complete",
+    "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_revert_after2_reuse",
+    "focus_total_steps": 25,
+    "focus_continuation_steps": 15,
+    "batch_total_steps": 46,
+    "instrumented_seconds": 61.03931057918817,
+    "delivery": {
+      "requested_pulses": 0,
+      "applied_pulses": 0,
+      "final_context": "old",
+      "requested_context_switches": 1,
+      "applied_context_switches": [
+        {
+          "after_completed_step": 12,
+          "context": "old",
+          "sc": "reuse",
+          "preceding_requirement_score": null,
+          "rule": "declared_delay"
+        }
+      ],
+      "context_schedule_complete": true,
+      "continuation_scope": "whole_batch",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "11",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "new_revert_after2_reset",
+    "status": "complete",
+    "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-new_revert_after2_reset",
+    "focus_total_steps": 27,
+    "focus_continuation_steps": 17,
+    "batch_total_steps": 46,
+    "instrumented_seconds": 61.091710137203336,
+    "delivery": {
+      "requested_pulses": 0,
+      "applied_pulses": 0,
+      "final_context": "old",
+      "requested_context_switches": 1,
+      "applied_context_switches": [
+        {
+          "after_completed_step": 12,
+          "context": "old",
+          "sc": "reset",
+          "preceding_requirement_score": null,
+          "rule": "declared_delay"
+        }
+      ],
+      "context_schedule_complete": true,
+      "continuation_scope": "whole_batch",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "11",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "old_target_zero",
+    "status": "complete",
+    "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_target_zero",
+    "focus_total_steps": 26,
+    "focus_continuation_steps": 16,
+    "batch_total_steps": 46,
+    "instrumented_seconds": 55.64308359287679,
+    "delivery": {
+      "requested_pulses": 1,
+      "applied_pulses": 1,
+      "final_context": "old",
+      "requested_context_switches": 0,
+      "applied_context_switches": [],
+      "context_schedule_complete": true,
+      "continuation_scope": "whole_batch",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "11",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "old_window_zero",
+    "status": "complete",
+    "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_window_zero",
+    "focus_total_steps": 25,
+    "focus_continuation_steps": 15,
+    "batch_total_steps": 46,
+    "instrumented_seconds": 55.294830300845206,
+    "delivery": {
+      "requested_pulses": 1,
+      "applied_pulses": 1,
+      "final_context": "old",
+      "requested_context_switches": 0,
+      "applied_context_switches": [],
+      "context_schedule_complete": true,
+      "continuation_scope": "whole_batch",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "11",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "old_distant_zero",
+    "status": "complete",
+    "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_distant_zero",
+    "focus_total_steps": 24,
+    "focus_continuation_steps": 14,
+    "batch_total_steps": 46,
+    "instrumented_seconds": 55.34094721684232,
+    "delivery": {
+      "requested_pulses": 1,
+      "applied_pulses": 1,
+      "final_context": "old",
+      "requested_context_switches": 0,
+      "applied_context_switches": [],
+      "context_schedule_complete": true,
+      "continuation_scope": "whole_batch",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "11",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "old_candidate_swap",
+    "status": "complete",
+    "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_candidate_swap",
+    "focus_total_steps": 33,
+    "focus_continuation_steps": 23,
+    "batch_total_steps": 46,
+    "instrumented_seconds": 56.543501342181116,
+    "delivery": {
+      "requested_pulses": 1,
+      "applied_pulses": 1,
+      "final_context": "old",
+      "requested_context_switches": 0,
+      "applied_context_switches": [],
+      "context_schedule_complete": true,
+      "continuation_scope": "whole_batch",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "11",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "old_new_mix_half",
+    "status": "complete",
+    "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_half",
+    "focus_total_steps": 38,
+    "focus_continuation_steps": 28,
+    "batch_total_steps": 46,
+    "instrumented_seconds": 57.35397391812876,
+    "delivery": {
+      "requested_pulses": 1,
+      "applied_pulses": 1,
+      "final_context": "old",
+      "requested_context_switches": 0,
+      "applied_context_switches": [],
+      "context_schedule_complete": true,
+      "continuation_scope": "whole_batch",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "11",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "old_new_mix_full",
+    "status": "complete",
+    "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_full",
+    "focus_total_steps": 25,
+    "focus_continuation_steps": 15,
+    "batch_total_steps": 46,
+    "instrumented_seconds": 55.65616767015308,
+    "delivery": {
+      "requested_pulses": 1,
+      "applied_pulses": 1,
+      "final_context": "old",
+      "requested_context_switches": 0,
+      "applied_context_switches": [],
+      "context_schedule_complete": true,
+      "continuation_scope": "whole_batch",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "11",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "old_old_mix_full",
+    "status": "complete",
+    "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_old_mix_full",
+    "focus_total_steps": 38,
+    "focus_continuation_steps": 28,
+    "batch_total_steps": 46,
+    "instrumented_seconds": 55.82580100838095,
+    "delivery": {
+      "requested_pulses": 1,
+      "applied_pulses": 1,
+      "final_context": "old",
+      "requested_context_switches": 0,
+      "applied_context_switches": [],
+      "context_schedule_complete": true,
+      "continuation_scope": "whole_batch",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "11",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "old_new_mix_repeat2",
+    "status": "complete",
+    "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_new_mix_repeat2",
+    "focus_total_steps": 27,
+    "focus_continuation_steps": 17,
+    "batch_total_steps": 46,
+    "instrumented_seconds": 55.64467342989519,
+    "delivery": {
+      "requested_pulses": 2,
+      "applied_pulses": 2,
+      "final_context": "old",
+      "requested_context_switches": 0,
+      "applied_context_switches": [],
+      "context_schedule_complete": true,
+      "continuation_scope": "whole_batch",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "11",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "old_canvas_new",
+    "status": "complete",
+    "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_canvas_new",
+    "focus_total_steps": 30,
+    "focus_continuation_steps": 20,
+    "batch_total_steps": 46,
+    "instrumented_seconds": 55.53467265190557,
+    "delivery": {
+      "requested_pulses": 1,
+      "applied_pulses": 1,
+      "final_context": "old",
+      "requested_context_switches": 0,
+      "applied_context_switches": [],
+      "context_schedule_complete": true,
+      "continuation_scope": "whole_batch",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "11",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  },
+  {
+    "step": 10,
+    "condition": "old_joint_new",
+    "status": "complete",
+    "branch": "gsm480_blue_update__deep__h100a-attempt-01/after-10-old_joint_new",
+    "focus_total_steps": 32,
+    "focus_continuation_steps": 22,
+    "batch_total_steps": 46,
+    "instrumented_seconds": 55.79205674212426,
+    "delivery": {
+      "requested_pulses": 1,
+      "applied_pulses": 1,
+      "final_context": "old",
+      "requested_context_switches": 0,
+      "applied_context_switches": [],
+      "context_schedule_complete": true,
+      "continuation_scope": "whole_batch",
+      "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+    },
+    "active_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "new_requirement_score": {
+      "correct": false,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": false,
+        "prediction": "11",
+        "expected": "13",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    },
+    "old_requirement_score": {
+      "correct": true,
+      "parseable": true,
+      "answer": "11",
+      "required_field_accuracy": null,
+      "unaffected_field_accuracy": null,
+      "details": {
+        "passed": true,
+        "prediction": "11",
+        "expected": "11",
+        "status": "ok"
+      },
+      "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+    }
+  }
+]
