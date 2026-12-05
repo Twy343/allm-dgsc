@@ -58,6 +58,19 @@ def engine_signature(engine):
     return hashed.hexdigest()
 
 
+def canvas_stop_view(canvas, end_tokens):
+    """Match upstream output masking after the first EOS, retaining EOS itself.
+
+    Breakpoint states keep the raw canvas. Only the final native-output view
+    is normalized; all tokens through the first stop must still match exactly.
+    """
+    import numpy as np
+    canvas=np.asarray(canvas)
+    stop=np.isin(canvas,tuple(end_tokens))
+    keep=np.cumsum(stop,axis=-1)-stop==0
+    return np.where(keep,canvas,0)
+
+
 def native_gate(chat, context, update_steps, budget=None):
     """Actual native parity AND restored full-state/trace identity, or fail."""
     import jax
@@ -82,8 +95,15 @@ def native_gate(chat, context, update_steps, budget=None):
                          rng=context.metadata['seed'], max_new_tokens=engine.sampler.canvas_length,
                          return_state=True, sharding=getattr(chat,'context_sharding',None))
     jax.block_until_ready(native.tokens)
-    if not np.array_equal(np.asarray(native.tokens)[:, :engine.sampler.canvas_length],
-                          np.asarray(engine.state.canvas)):
+    actual=np.asarray(native.tokens)[:, :engine.sampler.canvas_length]
+    raw=np.asarray(engine.state.canvas)
+    normalized=canvas_stop_view(raw,engine.sampler.end_tokens)
+    engine.native_gate_diagnostic=dict(
+        raw_difference_per_batch=np.count_nonzero(actual!=raw,axis=-1).tolist(),
+        output_difference_per_batch=np.count_nonzero(actual!=normalized,axis=-1).tolist(),
+        comparison='Exact first-canvas native output after upstream EOS masking; raw debugger state is preserved.')
+    print('NATIVE_OUTPUT_GATE',engine.native_gate_diagnostic,flush=True)
+    if not np.array_equal(actual,normalized):
         raise ValueError('Native fresh-canvas parity failed; no revision branches permitted')
     del native
     original = engine_signature(engine)
@@ -94,7 +114,8 @@ def native_gate(chat, context, update_steps, budget=None):
     if original != repeated:
         raise ValueError('Same-process restore/state/trace replay failed')
     return dict(native_canvas_equal=True, restored_state_and_trace_equal=True,
-                state_trace_sha256=original, status='passed')
+                state_trace_sha256=original, status='passed',
+                output_view=engine.native_gate_diagnostic)
 
 
 class ResearchSession(cmd.Cmd):

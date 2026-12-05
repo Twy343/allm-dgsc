@@ -43,6 +43,15 @@ class RevisionSuiteTests(unittest.TestCase):
             self.assertEqual({c['context'] for c in case['conditions'] if c.get('edit')},{'old','new'})
         self.assertEqual(plan['runtime_budget']['seconds'],7200)
 
+    def test_native_output_masks_only_positions_after_first_stop(self):
+        import numpy as np
+        from exp_code.dynamic_revision.run import canvas_stop_view
+        raw=np.array([[1,2,9,5,9],[5,6,7,8,3]])
+        expected=np.array([[1,2,9,0,0],[5,6,7,8,3]])
+        np.testing.assert_array_equal(canvas_stop_view(raw,(9,)),expected)
+        np.testing.assert_array_equal(canvas_stop_view(raw,()),raw)
+        self.assertEqual(raw[0,3],5)
+
     def test_all_historical_sources_pass_the_correct_original_oracle(self):
         data=json.loads(Path('datasets/dynamic_revision/suite_baselines.json').read_text(encoding='utf-8'))
         cases={c['source_case']:c for c in self.plan['cases']}

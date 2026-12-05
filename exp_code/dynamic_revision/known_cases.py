@@ -349,6 +349,15 @@ class KnownCaseSession(ResearchSession):
         import importlib
         from .protocol import digest
         before=self.chat
+        if self.last_engine is not None:
+            failed=[cid for cid,status in self.case_outcomes.items() if status=='failed']
+            if failed and self.last_engine.recorder.events:
+                case=self.cases[failed[-1]]
+                folder=self.output/f'pre-reload-invalid-{time.time_ns()}'
+                self.last_engine.recorder.export(folder,case['focus'],case['source_case'],case['seed'],self.chat.tokenizer)
+                write_json(folder/'validation.json',dict(status='invalid_failed_gate',
+                    diagnostic=getattr(self.last_engine,'native_gate_diagnostic',None),
+                    note='Recovery evidence only; not an accepted experiment result.'))
         hashes={str(p):hashlib.sha256(p.read_bytes()).hexdigest()
                 for p in sorted(Path('exp_code').rglob('*.py'))}
         write_json(self.output/f'reload-{time.time_ns()}.json',dict(source_files_sha256=hashes,
