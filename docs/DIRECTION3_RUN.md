@@ -1,9 +1,17 @@
 # Direction 3: live context revision
 
-Updated December5, 2026, 00:22 EST. Job14243614 is RUNNING on ins048,
-one H100 PCIe80GB. Actual generation and validated results exist. The allocation
-expires at00:35:28 EST; an extension was denied. It has not been cancelled,
-replaced or voluntarily released. Deep context/SC controls continue automatically.
+Updated December5, 2026, 00:36 EST. Job14243614 ended by Slurm TIMEOUT at
+00:35:48 after2:00:20. It was not voluntarily released; extension was denied.
+All32 completed branch records on two prompts are downloaded and archived.
+There were35 pending requests in the earlier67-request plan at the deadline.
+
+Follow-up srun14262421 was submitted on login001 with an explicit
+`afterany:14243614` dependency: only one active GPU allocation at a time.
+It is pending at this snapshot, not generating. It requests one PRO6000/H100,
+90 minutes, and runs only the six new three-update conditions in
+`configs/dynamic_revision_cycles_first.json`. Old completed cases are not rerun.
+Tmux `allm-revision-cycles`; log `allm-revision-cycles-14262421.log` in the same
+server log directory. Tests/weights load/native gates precede actual experiments.
 
 ## Verified results
 
@@ -64,13 +72,28 @@ is archived. Position101 was selected from the native trace before perturbation
 outcomes. Continuous-update timing was registered after observing the initial
 repair, before running the reversal outcomes.
 
-## Remaining execution
+## Continuous environmental updates (registered, no semantic result yet)
+
+The new sequence changes the paint fact `4 ->8 ->4 ->8`, with target answers
+`11 ->13 ->11 ->13`. Primary fixed-clock events occur after steps5,12,19.
+Six branches: hold updated context; rebind identical new context twice; alternating
+facts with SC retained/reset once at each subsequent event; and two auxiliary
+correctness-gated versions. The primary schedule does not wait for a correct
+answer. All branches respect native adaptive stopping; unreceived updates and
+transient inconsistencies are outcomes, not silently repaired by restarting.
+Two actual JAX CPU tiny-model checks passed in31.093s: two switches preserve
+time/cache continuity, and two identical-context rebinds exactly match the
+uninterrupted state/trace. These are mechanism checks, not semantic results.
+
+## Earlier block remainder
 
 Active plan `configs/dynamic_revision_reversal.json` contains67 conditional
-requests on six prompts, not67 completed or independent samples. After the16
-verified configurations above, the worker prioritizes27 paired SC/canvas/context
-controls on GSM480, then additional existing math/code prompts. Budget checks
-persist pending requests before the deadline. MBPP content-edit conditions await
+requests on six prompts, not67 completed or independent samples. Of the27 paired SC/canvas/context
+controls on GSM480,16 completed before the budget guard stopped new branches;
+see [partial block](../results/direction3_context_updates/sc_controls/README.md).
+Its ten original-context local SC/canvas interventions all retain final11. The11
+updated-context content-edit conditions were not reached; their effects remain
+unknown. Additional existing math/code prompts remain pending. MBPP content-edit conditions await
 current-token alignment and are not counted as executed. Suffix information-region
 updates and SC-induced-error followed by an explicit correction remain follow-ups.
 No duplicate GPU request or recurring monitor was created; SLLM is untouched.
