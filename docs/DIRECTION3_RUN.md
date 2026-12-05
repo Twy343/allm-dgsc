@@ -1,10 +1,15 @@
 # Direction 3: checkpoint execution
 
-Updated December 4, 2026. **Expanded suite passed CPU validation; GPU execution
-is pending. No checkpoint generation yet.** See [suite design](DIRECTION3_SUITE.md).
+Updated December 4, 2026, 22:39 EST. **Allocation acquired on ins048; weights
+loaded, first source prefix prefill/compilation in progress. No Direction 3
+outcome yet.** See [suite design](DIRECTION3_SUITE.md).
 
-- Job: `14243614`, one GPU, maximum two-hour block, `short,burst`, allowed
-  `burst_interactive` QoS; PRO 6000 or H100 only.
+- Job: `14243614`, one H100 PCIe 80GB on `ins048`, started22:35:28 EST.
+  Allocation expires December5, 00:35:28 EST. Driver550.54.14; checkpoint
+  parameter logical size50,501,973,564 bytes; post-restore GPU use50,601,216,256 bytes.
+  Execution checkout remains pinned at `3142a99606dc1091cb1da9c65fe438bf313ed9ad`.
+- The single-GPU request was not replaced. Two48GB-card validation is deferred:
+  the original H100 allocation became available before replacement was needed.
 - Before releasing the request, both PRO 6000 nodes were drained and all six
   H100 GPUs allocated. Queue estimates can change; they are not start promises.
 - Suite checkout: `/insomnia001/depts/edu/users/yc4953/projects/allm-dgsc-revision-suite-20261203`.
@@ -25,7 +30,7 @@ is pending. No checkpoint generation yet.** See [suite design](DIRECTION3_SUITE.
   `14250187` completed with exit0 on ins080: eleven real tiny-model integration
   tests passed, including context reversion, repeated pulses and rollback.
   [Validation record](../results/direction3_validation/cpu_suite_gate.json).
-  Full-checkpoint gates remain pending.
+  Full-checkpoint gates remain pending at the recorded prefill stage.
 
 After validation and release, the existing srun launches the visible worker
 automatically. Weights stay resident across the suite and follow-up commands;
