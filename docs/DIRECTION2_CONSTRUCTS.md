@@ -1,12 +1,12 @@
 # Direction 2 construct experiments
 
-The design asks whether an edit to one variable binding reaches two untouched uses, and whether moving an entire conditional survives native denoising better than moving its keyword. It specifies four hand-authored Python prompts in one batch, seed 100008 and two fresh processes on the same assigned hardware. The first native canvas has 256 tokens. Each branch allows up to eight further native steps with adaptive stopping. The final H100 request expired before either worker started. [Primary design](../configs/direction2_constructs.json) · [Additional controlled and native conditions](../configs/direction2_constructs_secondary.json) · [Recorded outcome](DIRECTION2_CONSTRUCTS_OVERNIGHT.md)
+The design asks whether an edit to one variable binding reaches two untouched uses, and whether moving an entire conditional survives native denoising better than moving its keyword. It specifies four hand-authored Python prompts in one batch, seed 100008 and two fresh processes on the same assigned hardware. The first native canvas has 256 tokens. Each branch allows up to eight further native steps with adaptive stopping. H100 job 14257752 completed the prepared panel on December 5 after the earlier request expired in the queue. [Primary design](../configs/direction2_constructs.json) · [Additional controlled and native conditions](../configs/direction2_constructs_secondary.json) · [Completed H100 results](DIRECTION2_CONSTRUCTS_RESULTS.md)
 
 The binding test follows a previous observation on MBPP277. One of 18 directional branches changed five final identifiers consistently, while the matched single-token quote experiment left the final text unchanged in both directions. New prompts and unedited uses give the binding hypothesis a test independent of that original program. [Prior native results and recommendation](DIRECTION2_VIABILITY_RESULTS.md)
 
 ## Conditional movement
 
-The two fixed examples clip a value at a lower or upper bound. At completed step 2, each branch receives the same fenced function on its canvas. The source span includes the indentation, predicate, entire indented assignment and terminating newline. A scratch assignment immediately after the conditional reserves six native token slots. The combined edit copies the complete span six slots right from a saved donor and fills its vacated prefix with `dummy = 0`. The original return and remaining canvas stay at their original positions. Every arm retains its original SC, RNG, cache and native stopping state. The model then runs without further edits. [Token operations](../scripts/direction2_constructs_ops.py)
+The two fixed examples clip a value at a lower or upper bound. At completed step 2, each branch receives the same fenced function on its canvas. The source span includes the indentation, predicate, entire indented assignment and terminating newline. An unused `spare = 0` assignment immediately after the conditional reserves six native token slots. The combined edit copies the complete span six slots right from a saved donor and writes the indented assignment `dummy = 0` and its newline into the vacated prefix. The original return and remaining canvas stay at their original positions. Every arm retains its original SC, RNG, cache and native stopping state. The model then runs without further edits. [Token operations](../scripts/direction2_constructs_ops.py)
 
 The seven arms are the prepared scaffold, its physical self-copy, destination-only block copy, source-prefix declaration only, keyword plus declaration, complete block plus declaration, and an exact repeat of the complete edit. Destination-only and declaration-only intentionally expose what either write does on its own. The primary score requires the entire block and declaration at the intended token positions after the next native step on both fixtures in both processes, above the prepared scaffold and keyword control. Later readouts include each token’s probability, emitted-token agreement, denoiser samples, acceptance, changes outside the edited span, and an AST check for the declaration immediately before the equivalent conditional. Native-stop and eight-step endpoints are recorded separately. [Collection](../scripts/direction2_constructs_collect.py)
 
@@ -30,4 +30,19 @@ Each worker validates the assigned device identities, available memory, BF16 ten
 
 The primary comparison uses the first native prediction following the write. Count a success when the entire block and declaration are present at their requested positions in the complete-edit arm and absent as a joint event in both the scaffold and keyword-plus-declaration controls. The two prepared prompts and two fresh processes give four planned comparisons.
 
-[CPU and archival measurements](DIRECTION2_CONSTRUCTS_RESULTS.md) · [H100 screen and final job outcome](DIRECTION2_CONSTRUCTS_OVERNIGHT.md)
+## Replaying the completed H100 experiment on CPU
+
+From the repository root on Insomnia, the following command verifies collection hashes, native parity, raw branch checksums, repeated controls and restoration. It uses the checkpoint tokenizer and the two saved workers to reproduce the study summary, first-step token table and registered follow-up decision byte for byte. [Raw branch verifier](../scripts/direction2_constructs_report.py) · [First-step and trigger analysis](../scripts/direction2_constructs_readout.py)
+
+```bash
+study=/insomnia001/depts/edu/users/wt2358/projects/allm-dgsc/outputs/direction2-constructs-h100-20261204-135133-on-allocation
+replay=$(mktemp -d)
+PYTHONPATH=.:tests:dg JAX_PLATFORMS=cpu OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  /insomnia001/depts/edu/users/wt2358/envs/allm-direction2/bin/python \
+  -m scripts.direction2_constructs_readout --study "$study" --run "$study/job-14257752" --out "$replay/analysis"
+cmp "$replay/analysis/summary.json" results/direction2/constructs/h100-14257752/summary.json
+cmp "$replay/analysis/first-step-positions.csv" results/direction2/constructs/h100-14257752/first-step-positions.csv
+cmp "$replay/analysis/next-test.json" results/direction2/constructs/h100-14257752/next-test.json
+```
+
+The eight collection files in the saved run summary match commit `be6b5045638e557d4d537c80cc5e7a8b5d803b80` byte for byte. The merged branch also handles host-resident breakpoint logits. The evidence index gives each compact artifact’s checksum and original output path. [Source hashes and worker checks](../results/direction2/constructs/h100-14257752/summary.json) · [Evidence index](../results/direction2/SOURCES.tsv) · [Earlier allocation and retrospective screen](DIRECTION2_CONSTRUCTS_OVERNIGHT.md)

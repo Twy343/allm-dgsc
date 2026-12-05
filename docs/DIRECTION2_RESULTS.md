@@ -8,8 +8,8 @@ The frozen positional pilot completed **five of six conditions** on MBPP277. It 
 | [Fresh-process controls](DIRECTION2_REPRODUCIBILITY_RESULTS.md) and [first native step](DIRECTION2_FIRST_STEP.md) | Native controls passed within each process. Some baselines diverged across processes. | Repeats of the same batch |
 | [Full-dose quote replication](DIRECTION2_PAIRED_QUOTE.md) | 0/3 processes passed the two-direction criterion | One prompt, one seed |
 | [Matched-dose study](DIRECTION2_VIABILITY_RESULTS.md) | Four primary dose-matching skips and one validated centered quote pair | One prompt |
-| [Whole-conditional and binding study](DIRECTION2_CONSTRUCTS_RESULTS.md) | Prepared programs and archived predictions were measured on CPU | The new native intervention has no observations |
-| [Retrospective H100 screen and final allocation](DIRECTION2_CONSTRUCTS_OVERNIGHT.md) | 0/3 archived MBPP464 processes offered the target block. Job 14245019 received zero GPU time. | One archived prompt. The four planned prepared comparisons remain open. |
+| [Whole-conditional and binding study](DIRECTION2_CONSTRUCTS_RESULTS.md) | H100 job 14257752 ran all four prepared conditional comparisons. None retained the six-token shift and its `dummy = 0` filler at the first native step. The reverse-sign follow-up did not trigger. | Two clipping prompts, each repeated in two workers with the same seed |
+| [Retrospective H100 screen and expired allocation](DIRECTION2_CONSTRUCTS_OVERNIGHT.md) | 0/3 archived MBPP464 processes offered the target block. Earlier job 14245019 expired before allocation and produced zero intervention observations. | One archived prompt screened for eligibility |
 
 ## Original pilot
 

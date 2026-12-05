@@ -1,4 +1,4 @@
-# H100 conditional relocation and archival eligibility
+# Expired H100 job 14245019 and retrospective MBPP464 eligibility
 
 Slurm closed job **14245019** as `DEADLINE` at 01:15:29 EST on December 4, 2026. It received **zero GPU time**. Neither worker started. No fresh loading gate, native generation, conditional move or binding intervention ran. The frozen panel therefore contributed **0 of 4 prepared comparisons** and zero follow-up steps. [Terminal accounting](../results/direction2/constructs/h100-attempt/accounting.txt) · [Worker closure](../results/direction2/constructs/h100-attempt/closure.json) · [Panel denominators](../results/direction2/constructs/h100-attempt/validation.json) · [Window outcome](../results/direction2/constructs/h100-attempt/outcome.json)
 
@@ -10,7 +10,7 @@ Slurm closed job **14245019** as `DEADLINE` at 01:15:29 EST on December 4, 2026.
 | Naturally occurring identifier bindings | 0 / 4 |
 | Deliberately ambiguous identifier bindings | 0 / 4 |
 
-The frozen seven-arm comparison shifts a complete conditional six token positions to the right and writes `dummy = 0` into the vacated prefix. Each of two processes is intended to compare `clip_low` and `clip_high` against its own baseline at the first native prediction. [Registered construct design](DIRECTION2_CONSTRUCTS.md)
+The frozen seven-arm comparison shifts a complete conditional six token positions to the right and writes `dummy = 0` into the vacated prefix. A later allocation, **14257752**, ran both prompts in both workers. None of those four full edits survived the first native step. The table above records only the expired attempt. [Registered construct design](DIRECTION2_CONSTRUCTS.md) · [Completed H100 experiment](DIRECTION2_CONSTRUCTS_RESULTS.md)
 
 ## Retrospective screen on three H100 processes
 
@@ -26,4 +26,4 @@ The screen covers 82 active process-steps. Of the 72 scheduled eligibility check
 
 ![Eligibility of the registered block at steps 9 through 32 in each archived process](../results/direction2/constructs/h100-screen/eligibility.png)
 
-The 0/3 H100 eligibility count describes the availability of the registered block in one unedited prompt. The next direct test is the frozen prepared conditionals, which supply their source block at the breakpoint. [Screen implementation](../scripts/direction2_screen_archived_h100.py)
+The 0/3 H100 eligibility count describes the availability of the registered block in one unedited prompt. The later four prepared comparisons each supplied a source block at the breakpoint. [Screen implementation](../scripts/direction2_screen_archived_h100.py) · [Prepared comparison outcomes](../results/direction2/constructs/h100-14257752/next-test.json)

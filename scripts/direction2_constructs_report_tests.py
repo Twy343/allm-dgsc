@@ -11,6 +11,7 @@ from exp_code.positional_intervention.analyze import read_json,write_json
 from exp_code.positional_intervention.run_batch import ROOT
 from scripts.direction2_constructs_collect import run_unit
 from scripts.direction2_constructs_ops import geometry
+from scripts.direction2_constructs_readout import first_step_positions, followup_decision
 from scripts.direction2_constructs_report import decisions,functional,verified_unit,unit_analysis,late_function_score
 
 
@@ -45,10 +46,28 @@ class ReportTests(unittest.TestCase):
             self.assertEqual(score['measured'],1)
             self.assertEqual(len(u['arms']),7)
             self.assertIsNone(score['across_both_processes_and_planned_cases'])
+            rows = list(first_step_positions(path, 1, fx['name']))
+            self.assertEqual(len(rows), 4 * (g['length'] + g['width']))
+            full = [row for row in rows if row['arm'] == 'block_and_declaration']
+            self.assertEqual([row['imposed_id'] for row in full], g['filler'] + g['block'])
             obs=path/'scaffold/observations.json'
             write_json(obs,read_json(obs)[:-1])
             with self.assertRaisesRegex(ValueError,'checksum'):
                 verified_unit(path,report,cfg)
+
+    def test_reverse_sign_decision_requires_all_four_verified_comparisons(self):
+        summary = read_json(ROOT/'results/direction2/constructs/h100-14257752/summary.json')
+        self.assertEqual(followup_decision(summary), 'not_triggered')
+        prepared = summary['decisions']['fixed_scaffold']
+        for row in prepared['instances']:
+            row['case_criterion'] = True
+        prepared.update(criterion_met=4, across_both_processes_and_planned_cases=True)
+        self.assertEqual(followup_decision(summary), 'triggered')
+        summary['workers']['2']['status'] = 'interrupted'
+        self.assertEqual(followup_decision(summary), 'incomplete_primary')
+        summary['workers']['2']['status'] = 'complete'
+        prepared['instances'][0] = prepared['instances'][1]
+        self.assertEqual(followup_decision(summary), 'incomplete_primary')
 
     def test_isolated_function_examples_and_unsupported_code(self):
         tests=('assert clip_low(-2)==0','assert clip_low(3)==3')
