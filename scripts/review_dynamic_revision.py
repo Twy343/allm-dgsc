@@ -5,6 +5,7 @@ Run on CPU: python -m scripts.review_dynamic_revision RUN_DIR --output REPORT_DI
 import argparse
 import csv
 import json
+import hashlib
 from pathlib import Path
 
 
@@ -17,8 +18,12 @@ def review(root):
     session=json.loads((root/'session.json').read_text(encoding='utf-8'))
     active=root/'active_plan.json'
     plan=json.loads(active.read_text(encoding='utf-8')) if active.exists() else session['plan']
-    # Include earlier cases too: re-alignment never erases their evidence.
-    cases={c['id']:c for c in session['plan']['cases']+plan['cases']}
+    versions={}
+    plans=[session['plan'],plan]
+    plans.extend(json.loads(p.read_text(encoding='utf-8'))['plan'] for p in sorted(root.glob('plan-update-*.json')))
+    for previous in plans:
+        for case in previous['cases']:
+            versions.setdefault(case['id'],{})[json.dumps(case,sort_keys=True)]=case
     journal_path=root/'completed_conditions.json'
     entries=json.loads(journal_path.read_text(encoding='utf-8')) if journal_path.exists() else {}
     rows=[]
@@ -27,11 +32,26 @@ def review(root):
         branch=(root/record['branch']).resolve()
         if not branch.is_relative_to(root.resolve()):
             raise ValueError('Branch outside run directory')
+        if not entry.get('artifacts'):
+            raise ValueError('Journal lacks artifact identities')
+        for relative,expected in entry['artifacts'].items():
+            artifact=(root/relative).resolve()
+            if not artifact.is_relative_to(root.resolve()):
+                raise ValueError('Artifact outside run directory')
+            with artifact.open('rb') as stream:
+                if hashlib.file_digest(stream,'sha256').hexdigest()!=expected:
+                    raise ValueError('Artifact hash mismatch: '+relative)
         validation=json.loads((branch/'validation.json').read_text(encoding='utf-8'))
         if not validation.get('complete') or validation['status']!='passed':
             raise ValueError('Journal references an unvalidated branch')
         scenario=Path(record['branch']).parts[0].rsplit('-attempt-',1)[0]
-        case=cases[scenario]
+        case_path=branch.parent/'case.json'
+        if case_path.exists():
+            case=json.loads(case_path.read_text(encoding='utf-8'))
+        elif len(versions.get(scenario,{}))==1:
+            case=next(iter(versions[scenario].values()))
+        else:
+            raise ValueError('Historical case definition is ambiguous; need immutable per-attempt metadata')
         condition=next(c for c in case['conditions'] if c['id']==record['condition'])
         with (branch/'semantic_steps.csv').open(encoding='utf-8-sig',newline='') as stream:
             semantic={int(r['completed_step']):r for r in csv.DictReader(stream)}
@@ -62,7 +82,7 @@ def review(root):
             event=steps.get(absolute)
             row[f'plus_{offset}_observed']=outcome is not None
             row[f'plus_{offset}_context']=outcome['context_label'] if outcome else None
-            row[f'plus_{offset}_correct']=truth(outcome['correct']) if outcome else None
+            row[f'plus_{offset}_active_correct']=truth(outcome['correct']) if outcome else None
             row[f'plus_{offset}_parseable']=truth(outcome.get('parseable')) if outcome else None
             row[f'plus_{offset}_answer']=outcome.get('answer_json') if outcome else None
             row[f'plus_{offset}_entropy']=float(event['mean_entropy']) if event else None
@@ -75,7 +95,12 @@ def review(root):
         undelivered_branch_records=sum(not r['delivery_complete'] for r in rows),
         case_outcomes=queue.get('outcomes',{}),
         pending_requests=sum(len(v) for v in queue.get('pending',{}).values()),
-        limitation='Configurations/retries are not independent samples. Undelivered and capped branches require separate interpretation; inspect reasoning manually.')
+        attempts=[dict(folder=p.name,
+            status=json.loads((p/'summary.json').read_text(encoding='utf-8')).get('status') if (p/'summary.json').exists()
+                   else 'recorded_failure' if (p/'failure.json').exists() else 'no_summary',
+            summary_file=str((p/'summary.json').relative_to(root)) if (p/'summary.json').exists() else None)
+            for p in sorted(root.glob('*-attempt-*')) if p.is_dir()],
+        limitation='Configurations/retries are not independent samples. Step correctness follows the active context. Entropy/reopening cover the raw whole canvas. Final-number/function scoring does not establish full-reasoning correctness. Inspect skipped/failed attempts separately; no success rate is computed.')
     return rows,summary
 
 

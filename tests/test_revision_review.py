@@ -1,5 +1,6 @@
 import csv
 import json
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
@@ -27,7 +28,8 @@ class RevisionReviewTests(unittest.TestCase):
                 requested_context_switches=1,applied_context_switches=[],context_schedule_complete=False),
             old_requirement_score=dict(correct=True),new_requirement_score=dict(correct=False),
             active_requirement_score=dict(correct=False))
-        dump(root/'completed_conditions.json',dict(key=dict(record=record)))
+        artifacts={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in folder.iterdir()}
+        dump(root/'completed_conditions.json',dict(key=dict(record=record,artifacts=artifacts)))
         return folder
 
     def test_negative_and_unfired_update_are_retained_without_imputing_later_steps(self):
@@ -36,8 +38,8 @@ class RevisionReviewTests(unittest.TestCase):
             rows,summary=review(root)
             self.assertEqual(summary['undelivered_branch_records'],1)
             self.assertFalse(rows[0]['new_correct'])
-            self.assertFalse(rows[0]['plus_1_correct'])
-            self.assertIsNone(rows[0]['plus_3_correct'])
+            self.assertFalse(rows[0]['plus_1_active_correct'])
+            self.assertIsNone(rows[0]['plus_3_active_correct'])
             self.assertFalse(rows[0]['plus_3_observed'])
 
     def test_partial_validation_cannot_be_summarized_as_complete(self):
