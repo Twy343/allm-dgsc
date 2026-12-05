@@ -112,3 +112,13 @@ grid is added. The new oracle and adapter pass40 local checks; server CPU gate
 14262566 passed29 checks in75.090s (job elapsed1:53) on ins014. Deployed
 source/dependency identities match that gate exactly; the queued job was released
 after staging. The earlier gate14262542 is retained as a separate record. This is not a model-level agent success claim.
+
+## Launcher control-flow verification
+
+`tests/check_revision_launcher.sh` runs the actual deployed launcher with a
+mocked GPU query/worker only. All three probes pass: normal worker return,
+worker exit137, and source-gate failure. Real source/dependency identities and
+worker CLI arguments are checked; an interactive dummy recovery shell is retained,
+and the failed gate never starts a worker. No checkpoint or live GPU allocation
+is used or exited by this probe. Record: `results/direction3_validation/launcher_gate.json`.
+Full-checkpoint loading, native replay and new-case semantics remain GPU gates.
