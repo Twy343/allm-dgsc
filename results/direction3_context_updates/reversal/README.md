@@ -25,6 +25,13 @@ really contains `11 -> 13 -> 11`, rather than two independent fresh generations.
 
 ![Continuous revision](figures/continuous_revision.png)
 
+The same arithmetic token at physical position101 is accepted as2, reopened
+at13, and accepted as4 at16. After the second update, it reopens again at19
+(retained SC) or18 (reset once), accepting2 at22 or21 respectively. No canvas
+token is directly edited in these branches. See [position CSV](position101.csv).
+
+![Repeated reopening](figures/repeated_reopening.png)
+
 The second event was prospectively registered after the first repair was
 observed in [round1](../round1/README.md): wait at least seven active iterations
 after the first update and require a currently correct13 before switching.

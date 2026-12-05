@@ -1,0 +1,61 @@
+condition,step,position,entropy,accepted,reopened,output_token
+hold_new,8,101,1.1006071872543544e-05,True,False,2
+hold_new,9,101,1.966657509910874e-05,True,False,2
+hold_new,10,101,4.3688894947990775e-05,True,False,2
+hold_new,11,101,0.0002548234479036182,True,False,2
+hold_new,12,101,0.001829309156164527,True,False,2
+hold_new,13,101,0.09415075182914734,False,True, репре
+hold_new,14,101,0.3156728148460388,False,False, register
+hold_new,15,101,1.2925792932510376,False,False,<unused63>
+hold_new,16,101,0.00019942964718211442,True,False,4
+hold_new,17,101,4.293950496503385e-06,True,False,4
+hold_new,18,101,2.282965624544886e-06,True,False,4
+hold_new,19,101,4.743986664834665e-06,True,False,4
+hold_new,20,101,2.7343633064447204e-06,True,False,4
+hold_new,21,101,3.381675696800812e-06,True,False,4
+hold_new,22,101,1.7891435390993138e-06,True,False,4
+hold_new,23,101,4.1825273910944816e-06,True,False,4
+hold_new,24,101,2.5238728085241746e-06,True,False,4
+hold_new,25,101,2.5504364202788565e-06,True,False,4
+hold_new,26,101,5.374323563955841e-07,True,False,4
+hold_new,27,101,9.85414544629748e-07,True,False,4
+revert_old_reuse,8,101,1.1006071872543544e-05,True,False,2
+revert_old_reuse,9,101,1.966657509910874e-05,True,False,2
+revert_old_reuse,10,101,4.3688894947990775e-05,True,False,2
+revert_old_reuse,11,101,0.0002548234479036182,True,False,2
+revert_old_reuse,12,101,0.001829309156164527,True,False,2
+revert_old_reuse,13,101,0.09415075182914734,False,True, репре
+revert_old_reuse,14,101,0.3156728148460388,False,False, register
+revert_old_reuse,15,101,1.2925792932510376,False,False,<unused63>
+revert_old_reuse,16,101,0.00019942964718211442,True,False,4
+revert_old_reuse,17,101,4.293950496503385e-06,True,False,4
+revert_old_reuse,18,101,0.0028430374804884195,True,False,4
+revert_old_reuse,19,101,0.582798957824707,False,True, फंड
+revert_old_reuse,20,101,0.6862733960151672,False,False,el
+revert_old_reuse,21,101,0.13406507670879364,False,False, pues
+revert_old_reuse,22,101,3.819819994532736e-06,True,False,2
+revert_old_reuse,23,101,1.7873345541374874e-06,True,False,2
+revert_old_reuse,24,101,3.210967406630516e-06,True,False,2
+revert_old_reuse,25,101,1.8342070688959211e-06,True,False,2
+revert_old_reuse,26,101,4.879699645243818e-06,True,False,2
+revert_old_reuse,27,101,2.4982305149023887e-06,True,False,2
+revert_old_reset,8,101,1.1006071872543544e-05,True,False,2
+revert_old_reset,9,101,1.966657509910874e-05,True,False,2
+revert_old_reset,10,101,4.3688894947990775e-05,True,False,2
+revert_old_reset,11,101,0.0002548234479036182,True,False,2
+revert_old_reset,12,101,0.001829309156164527,True,False,2
+revert_old_reset,13,101,0.09415075182914734,False,True, репре
+revert_old_reset,14,101,0.3156728148460388,False,False, register
+revert_old_reset,15,101,1.2925792932510376,False,False,<unused63>
+revert_old_reset,16,101,0.00019942964718211442,True,False,4
+revert_old_reset,17,101,4.293950496503385e-06,True,False,4
+revert_old_reset,18,101,0.10782798379659653,False,True,畳
+revert_old_reset,19,101,0.6887167096138,False,False, फंड
+revert_old_reset,20,101,0.5555131435394287,False,False,el
+revert_old_reset,21,101,0.006503656972199678,True,False,2
+revert_old_reset,22,101,3.1337692689703545e-06,True,False,2
+revert_old_reset,23,101,1.0902260328293778e-05,True,False,2
+revert_old_reset,24,101,2.7706198579835473e-06,True,False,2
+revert_old_reset,25,101,1.0476390343683306e-05,True,False,2
+revert_old_reset,26,101,2.607006081234431e-06,True,False,2
+revert_old_reset,27,101,2.402347263341653e-06,True,False,2
