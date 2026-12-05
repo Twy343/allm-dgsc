@@ -106,6 +106,10 @@ def native_gate(chat, context, update_steps, budget=None):
     if not np.array_equal(actual,normalized):
         raise ValueError('Native fresh-canvas parity failed; no revision branches permitted')
     del native
+    # Native outputs contain another full KV cache. Release it before replay;
+    # debugger/JIT callbacks can create Python cycles retaining GPU buffers.
+    import gc
+    gc.collect()
     original = engine_signature(engine)
     engine.restore('start')
     advance(engine.sampler.max_denoising_steps)
@@ -225,6 +229,19 @@ class ResearchSession(cmd.Cmd):
     def do_status(self, arg):
         print(json.dumps(dict(cases=list(self.cases), attempts=self.attempts,
                               latest_step=self.last_engine.state.step if self.last_engine else None)), flush=True)
+
+    def do_collect(self,arg):
+        """Idle OOM recovery: collect dead buffers/executables, retaining weights."""
+        import gc,jax
+        params=self.chat.params
+        gc.collect()
+        jax.clear_caches()
+        gc.collect()
+        assert self.chat.params is params
+        metadata=dict(weights_retained=True,parameter_object_id=id(params),
+            devices=[dict(device=str(d),stats=d.memory_stats()) for d in jax.devices()])
+        write_json(self.output/f'memory-recovery-{time.time_ns()}.json',metadata)
+        print('IDLE_MEMORY_RECOVERY',metadata,flush=True)
 
     def do_quit(self, arg):
         return True

@@ -1,0 +1,88 @@
+"""Summarize validated resident-run branches, including null outcomes and delivery.
+
+Run on CPU: python -m scripts.review_dynamic_revision RUN_DIR --output REPORT_DIR
+"""
+import argparse
+import csv
+import json
+from pathlib import Path
+
+
+def truth(value):
+    return str(value).lower()=='true'
+
+
+def review(root):
+    root=Path(root)
+    session=json.loads((root/'session.json').read_text(encoding='utf-8'))
+    cases={c['id']:c for c in session['plan']['cases']}
+    journal_path=root/'completed_conditions.json'
+    entries=json.loads(journal_path.read_text(encoding='utf-8')) if journal_path.exists() else {}
+    rows=[]
+    for entry in entries.values():
+        record=entry['record']
+        branch=(root/record['branch']).resolve()
+        if not branch.is_relative_to(root.resolve()):
+            raise ValueError('Branch outside run directory')
+        validation=json.loads((branch/'validation.json').read_text(encoding='utf-8'))
+        if not validation.get('complete') or validation['status']!='passed':
+            raise ValueError('Journal references an unvalidated branch')
+        scenario=Path(record['branch']).parts[0].rsplit('-attempt-',1)[0]
+        case=cases[scenario]
+        condition=next(c for c in case['conditions'] if c['id']==record['condition'])
+        with (branch/'semantic_steps.csv').open(encoding='utf-8-sig',newline='') as stream:
+            semantic={int(r['completed_step']):r for r in csv.DictReader(stream)}
+        metadata=json.loads((branch/'branch.json').read_text(encoding='utf-8'))
+        with (branch/metadata['steps_csv']).open(encoding='utf-8-sig',newline='') as stream:
+            steps={int(r['step_number']):r for r in csv.DictReader(stream)}
+        delivery=record['delivery']
+        pulses_complete=delivery['requested_pulses']==delivery['applied_pulses']
+        row=dict(scenario=scenario,source_case=case['source_case'],seed=case['seed'],
+            breakpoint=record['step'],condition=record['condition'],
+            initial_context=condition['context'],final_context=delivery['final_context'],
+            sc_policy=condition['sc'],edit_kind=condition.get('edit',{}).get('kind','none'),
+            requested_pulses=delivery['requested_pulses'],applied_pulses=delivery['applied_pulses'],
+            requested_context_switches=delivery['requested_context_switches'],
+            applied_context_switches=len(delivery['applied_context_switches']),
+            delivery_complete=pulses_complete and delivery['context_schedule_complete'],
+            old_correct=record['old_requirement_score']['correct'],
+            new_correct=record['new_requirement_score']['correct'],
+            active_correct=record['active_requirement_score']['correct'],
+            stop_reason=metadata['stop_reason'],focus_total_steps=record['focus_total_steps'],
+            branch=record['branch'])
+        for offset in (1,3,5):
+            absolute=record['step']+offset
+            outcome=semantic.get(absolute)
+            event=steps.get(absolute)
+            row[f'plus_{offset}_observed']=outcome is not None
+            row[f'plus_{offset}_context']=outcome['context_label'] if outcome else None
+            row[f'plus_{offset}_correct']=truth(outcome['correct']) if outcome else None
+            row[f'plus_{offset}_entropy']=float(event['mean_entropy']) if event else None
+            row[f'plus_{offset}_reopened']=int(event['reopened_count']) if event else None
+        rows.append(row)
+    rows.sort(key=lambda r:(r['scenario'],r['breakpoint'],r['condition'],r['branch']))
+    queue_path=root/'queue_state.json'
+    queue=json.loads(queue_path.read_text(encoding='utf-8')) if queue_path.exists() else {}
+    summary=dict(validated_branch_records=len(rows),distinct_source_prompts=len({r['source_case'] for r in rows}),
+        undelivered_branch_records=sum(not r['delivery_complete'] for r in rows),
+        case_outcomes=queue.get('outcomes',{}),
+        pending_requests=sum(len(v) for v in queue.get('pending',{}).values()),
+        limitation='Configurations/retries are not independent samples. Undelivered and capped branches require separate interpretation; inspect reasoning manually.')
+    return rows,summary
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('run',type=Path)
+    parser.add_argument('--output',type=Path,required=True)
+    args=parser.parse_args()
+    rows,summary=review(args.run)
+    args.output.mkdir(parents=True,exist_ok=True)
+    (args.output/'summary.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
+    if rows:
+        with (args.output/'branches.csv').open('w',encoding='utf-8-sig',newline='') as stream:
+            writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+    print(json.dumps(summary,indent=2))
+
+
+if __name__=='__main__':main()

@@ -304,6 +304,12 @@ class KnownCaseSession(ResearchSession):
                     self._observe('branch',started)
                     write_json(folder/'progress.json',records)
                     print('KNOWN_REVISION_COMPLETE',case_id,label,result['semantic_score']['correct'],flush=True)
+                    # Every branch has been persisted and hashed. Release its
+                    # callback cycle before allocating the next branch engine.
+                    self.last_engine=original.engine
+                    del engine
+                    import gc
+                    gc.collect()
             executed=sum(r['status'] in ('complete','reused_valid') for r in records)
             status='completed' if executed else 'no_eligible_breakpoint'
             self.case_outcomes[case_id]=status

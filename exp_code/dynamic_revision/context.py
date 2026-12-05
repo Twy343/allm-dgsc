@@ -33,6 +33,8 @@ def prepare_context(chat, prompts, seed):
     from gemma.gm.text import _prefill, _sampler
     from exp_code.common.canvas_debugger import CanvasDebugger
     sharding = getattr(chat, 'context_sharding', None)
+    import gc
+    gc.collect()
 
     rendered = [dialog.Conversation(dialog.User(p)).as_text(format=chat.tokenizer.FORMAT)
                 for p in prompts]
@@ -110,6 +112,7 @@ def export_branch(engine, folder, *, case_id, seed, tokenizer, target, previous_
     from pathlib import Path
     from .protocol import score
     import numpy as np
+    from .run import canvas_stop_view
 
     if scorer is None:
         scorer = score
@@ -117,12 +120,13 @@ def export_branch(engine, folder, *, case_id, seed, tokenizer, target, previous_
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=False)
     summary = engine.recorder.export(folder, focus, case_id, seed, tokenizer)
-    text = tokenizer.decode(engine.state.canvas[focus])
+    text = tokenizer.decode(canvas_stop_view(engine.state.canvas,engine.sampler.end_tokens)[focus])
     stopped = bool(engine.state.done[focus])
     summary.update(decoded_canvas=text, scope='canvas0', edits=engine.edits,
         focus_adaptive_stop=stopped,
         stop_reason='adaptive' if stopped else 'cap' if engine.state.step >= engine.sampler.max_denoising_steps else 'paused',
-        semantic_score=scorer(text, target, previous_target))
+        semantic_score=scorer(text, target, previous_target),
+        semantic_output_view='Native EOS-masked view; raw canvas and token traces are preserved.')
     # Recorder's legacy summary calls a paused export step_cap. Override it.
     summary['stop_reasons'] = json.dumps([summary['stop_reason']])
     (folder/'branch.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n',
@@ -142,7 +146,8 @@ def export_branch(engine, folder, *, case_id, seed, tokenizer, target, previous_
             update=applicable[-1] if applicable else None
             label=update.get('context_label','current') if update else 'old' if updates else 'current'
             step_target=(targets_by_context or {}).get(label,target)
-            result = scorer(tokenizer.decode(np.asarray(event['after'][focus])), step_target, previous_target)
+            visible=canvas_stop_view(np.asarray(event['after'][focus])[None,:],engine.sampler.end_tokens)[0]
+            result = scorer(tokenizer.decode(visible), step_target, previous_target)
             writer.writerow(dict(completed_step=event['step']+1,
                 **{k: result[k] for k in ('parseable', 'correct', 'required_field_accuracy', 'unaffected_field_accuracy')},
                 context_phase='before_update' if updates and update is None else 'current_context',
