@@ -144,6 +144,7 @@ class KnownCaseSession(ResearchSession):
         session = output/'session.json'
         self.run_identity = digest(json.loads(session.read_text(encoding='utf-8')) if session.exists() else plan)
         self.reference_gates={}
+        self.prior_signatures={}
 
     def resume_from(self,root):
         """Keep verified prior results; regenerate and validate all live states."""
@@ -173,6 +174,7 @@ class KnownCaseSession(ResearchSession):
                 raise ValueError('Prior branch is not a complete validated state')
             cid=Path(record['branch']).parts[0].rsplit('-attempt-',1)[0]
             complete.add((cid,record['step'],record['condition']))
+            self.prior_signatures[(cid,record['step'],record['condition'])]=entry['state_sha256']
         for cid,tasks in self.todo.items():
             pending=queue['pending'][cid]
             for task in tasks:
@@ -296,7 +298,7 @@ class KnownCaseSession(ResearchSession):
                 self._save_queue()
                 return True
             conditions=self._conditions(case)
-            signatures={}
+            signatures={(t,name):value for (cid,t,name),value in getattr(self,'prior_signatures',{}).items() if cid==case_id}
             for step in case['update_steps']:
                 if not any(task['step']==step for task in self.todo[case_id]):
                     continue
@@ -340,9 +342,13 @@ class KnownCaseSession(ResearchSession):
                     engine.recorder.progress_label=label
                     started=time.perf_counter()
                     try:
+                        from .run import canvas_stop_view
                         engine,delivery=advance_branch(engine,case,condition,focus,self.budget,
                             contexts={'old':original,'new':updated},
-                            on_engine=lambda e:setattr(self,'last_engine',e))
+                            on_engine=lambda e:setattr(self,'last_engine',e),
+                            readout=lambda e,label:score(self.chat.tokenizer.decode(
+                                canvas_stop_view(e.state.canvas,e.sampler.end_tokens)[focus]),
+                                case['old_target'] if label=='old' else case['new_target']))
                     except BudgetStop:
                         engine=self.last_engine
                         export(engine,label,case['new_target'])
@@ -356,6 +362,9 @@ class KnownCaseSession(ResearchSession):
                             raise ValueError('Unchanged-context fork drifted; invalidate attempt')
                     if condition.get('repeat_of') and state_sha != signatures[(step,condition['repeat_of'])]:
                         raise ValueError('Repeated intervention state/trace differs; invalidate attempt')
+                    if condition.get('equivalent_to') and (not delivery['context_schedule_complete'] or
+                            state_sha!=signatures[(step,condition['equivalent_to'])]):
+                        raise ValueError('Same-context scheduled rebind did not deliver an exact state/trace no-op')
                     write_json(folder/label/'validation.json',dict(status='passed',complete=True,
                         state_sha256=state_sha,delivery=delivery))
                     events=[e for e in engine.recorder.events if e['active'][focus]]

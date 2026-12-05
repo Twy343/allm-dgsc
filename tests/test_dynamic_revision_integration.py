@@ -201,5 +201,24 @@ class ConditionIntegrationTests(RevisionIntegrationTests):
         gc.collect()
         self.assertIsNone(reference())
 
+    def test_correctness_gated_switch_waits_for_observed_current_answer(self):
+        original,updated,engine=self.branch()
+        condition=dict(context='new',sc='reuse',context_schedule=[dict(
+            after_active_steps=1,context='old',sc='reuse',when_current_correct=True)])
+        _,delivery=advance_branch(engine,{},condition,0,contexts={'old':original,'new':updated},
+            readout=lambda e,label:dict(correct=e.state.step>=3,answer='fixture'))
+        self.assertEqual(delivery['applied_context_switches'][0]['after_completed_step'],3)
+        self.assertTrue(delivery['applied_context_switches'][0]['preceding_requirement_score']['correct'])
+
+    def test_same_context_scheduled_rebind_matches_hold_exactly(self):
+        original,updated,engine=self.branch()
+        condition=dict(context='new',sc='reuse',context_schedule=[dict(after_active_steps=1,context='new',sc='reuse')])
+        switched,delivery=advance_branch(engine,{},condition,0,contexts={'old':original,'new':updated})
+        hold=fork_context(original.engine,updated,mode='active',policy='reuse',snapshot='base')
+        hold.run()
+        from exp_code.dynamic_revision.run import engine_signature
+        self.assertTrue(delivery['context_schedule_complete'])
+        self.assertEqual(engine_signature(switched),engine_signature(hold))
+
 
 if __name__ == '__main__':unittest.main()
