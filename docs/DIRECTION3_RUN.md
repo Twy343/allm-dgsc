@@ -1,84 +1,76 @@
-# Direction 3: checkpoint execution
+# Direction 3: live context revision
 
-Updated December 4, 2026, 22:39 EST. **Allocation acquired on ins048; weights
-loaded, first source prefix prefill/compilation in progress. No Direction 3
-outcome yet.** See [suite design](DIRECTION3_SUITE.md).
+Updated December5, 2026, 00:22 EST. Job14243614 is RUNNING on ins048,
+one H100 PCIe80GB. Actual generation and validated results exist. The allocation
+expires at00:35:28 EST; an extension was denied. It has not been cancelled,
+replaced or voluntarily released. Deep context/SC controls continue automatically.
 
-## Recovery and alignment update (23:19 EST)
+## Verified results
 
-The H100 allocation and the original Python model process remain live. Fixed
-an output-parity check that compared raw canvas with native EOS-masked output;
-all four native outputs matched exactly after correct masking. Original-context
-state/trace replay then passed. Recovered from OOM without reloading weights,
-including clearing failed JAX ordered-effect tokens at the idle recovery boundary.
+- [First update cases](../results/direction3_context_updates/round1/README.md):
+  12 completed configurations on two prompts, fixed batch4/seed per prompt.
+  GSM480 updates at steps5/10 produce13 with SC retained or reset once;
+  unchanged-context controls retain11. Full arithmetic and yellow subtotal9
+  were checked. At physical position101, accepted2 at step10 is re-noised at13
+  and accepted as4 at16 (SC retained) or17 (reset once).
+- MBPP277 changes the filter contract from inclusive to strict. Updates at2/4,
+  with SC retained/reset once, pass three new equality-sensitive function tests;
+  unchanged controls retain old behavior. This is not a benchmark score.
+- [Continuous revision](../results/direction3_context_updates/reversal/README.md):
+  four completed registered branches on GSM480. An observed11 at9–10 becomes13
+  at16 after the first prefix update. At17, a correctness-gated second update
+  reverts the original facts; retained SC returns11 at23 and reset-once at22.
+  Both final arithmetic chains are correct. Identical-context rebind fires at17
+  and exactly matches the no-rebind control's full state/trace hash.
 
-Inactive prefix KV is now parked on CPU; captured breakpoint logits remain on
-CPU until editing needs them. Twelve actual tiny-model integration checks pass
-([record](../results/direction3_validation/cpu_memory_gate.json)). Active code was
-updated only at the resident idle boundary; reload records contain source hashes.
+These are two studied prompts, not16 independent samples. Some final outputs
+contain stray header/trailing tokens. Final-answer/function checks do not imply
+complete-response quality. Entropy is measured over all256 raw canvas positions.
+No claim that SC itself reasons or that unchanged effects establish hidden-feature
+dominance is supported. The evidence supports a concrete example of repeated
+context-driven revision without restarting the generation.
 
-The old GSM480 coordinate104 did not match this H100 baseline. That attempt is
-retained as `no_eligible_breakpoint`. New plan `configs/dynamic_revision_h100.json`
-uses position101, the result2 in `4 / 2 = 2`, selected from original baseline
-trace before intervention outcomes: unaccepted at step5, accepted2 at step10.
-The baseline trace SHA is in the plan. Original/updated fresh answers are11/13.
+## Execution and recovery
 
-The active plan contains63 conditional requests on six prompts. The27 MBPP
-content-edit conditions await current-baseline alignment; they were not silently
-run at an assumed position. Math/code context updates and math context reversion
-are prioritized. No causal revision outcome is claimed at this recorded stage.
+Started December4,22:35:28 EST. Driver550.54.14,50,501,973,564 logical parameter
+bytes; original batch memberships, RNG state and native time are preserved.
+Checkpoint manifest identity is recorded in each session; the launcher did not
+re-hash all checkpoint payloads. Execution checkout HEAD3142a99 has recorded
+source overlays; source hashes and archived matching source bytes identify the
+actual implementation, rather than that HEAD alone.
 
-A request to extend this running allocation to four hours was denied by Slurm
-permissions. The actual deadline remains December5, 00:35:28 EST; saving is
-reserved before expiry. No replacement GPU job was submitted.
+The original parity gate was corrected to compare native EOS-masked outputs;
+raw token traces were retained. Both original and updated fresh baselines pass
+native-output parity and restored-state/trace gates. Inactive KV is parked on
+host; captured logits stay on host until needed. Dead callback cycles were fixed.
+The first worker later hit the32GB host-memory limit, leaving four completed
+branches intact. Recovery1 verified those hashes and regenerated the exact source
+state/trace before completing12 total branches. A terminal interrupt mistakenly
+ended that process; GPU allocation remained active. Recovery2 verified all12
+prior branches, passed16 actual tiny-model integration tests in26.085s, then
+completed the continuous-revision case. Cooperative pause is now file-triggered
+at case boundaries; terminal Ctrl-C must not be used for resident plan changes.
 
-- Job: `14243614`, one H100 PCIe 80GB on `ins048`, started22:35:28 EST.
-  Allocation expires December5, 00:35:28 EST. Driver550.54.14; checkpoint
-  parameter logical size50,501,973,564 bytes; post-restore GPU use50,601,216,256 bytes.
-  Execution checkout remains pinned at `3142a99606dc1091cb1da9c65fe438bf313ed9ad`.
-- The single-GPU request was not replaced. Two48GB-card validation is deferred:
-  the original H100 allocation became available before replacement was needed.
-- Before releasing the request, both PRO 6000 nodes were drained and all six
-  H100 GPUs allocated. Queue estimates can change; they are not start promises.
-- Suite checkout: `/insomnia001/depts/edu/users/yc4953/projects/allm-dgsc-revision-suite-20261203`.
-  Other projects and the older ALLM working tree are untouched.
-- The initial inventory plan was replaced before allocation. The first case is
-  now GSM480 with its original batch4/seed0: Ben's blue tubes4 to8, Jasper's
-  blue subtotal2 to4, yellow subtotal stays9, final11 to13.
-- Active plan: `configs/dynamic_revision_context_block.json`: six context-update
-  cases, early/late reuse/reset controls, then paired SC/canvas interventions
-  under old/new prefixes and context reversion on math/code.
-  Ninety conditional branch requests, not independent samples. These test
-  Direction 3 context/SC interaction; Direction 1/2 benchmarks are not rerun.
-  GSM480 and MBPP277 run first. One process loads weights once and progresses
-  automatically through eligible cases. Budget or failed gates save a pending
-  manifest and retain the console; completion within one allocation is not assured.
-  Suffix infilling and induced-error/correction sequences remain follow-ups.
-- Thirty-eight local protocol/oracle/suite checks pass. Server CPU job
-  `14250187` completed with exit0 on ins080: eleven real tiny-model integration
-  tests passed, including context reversion, repeated pulses and rollback.
-  [Validation record](../results/direction3_validation/cpu_suite_gate.json).
-  Full-checkpoint gates remain pending at the recorded prefill stage.
+- tmux `allm-revision-one` on submission host2402-login-001.
+- Checkout `/insomnia001/depts/edu/users/yc4953/projects/allm-dgsc-revision-suite-20261203`.
+- Current output `outputs/revision-recovery-14243614-2` in that checkout.
+- Current log `/insomnia001/depts/edu/users/yc4953/logs/allm-revision-recovery-14243614-2.log`.
+- Older epochs: `outputs/revision-suite-14243614` and
+  `outputs/revision-recovery-14243614-1`. Valid results are reused, never replaced.
+- Local raw copies: `outputs/direction3-h100-14243614/server/`.
 
-After validation and release, the existing srun launches the visible worker
-automatically. Weights stay resident across the suite and follow-up commands;
-ordinary case failures retain them.
-No duplicate allocation, weight download or recurring monitor was started.
+The original position104 did not match the H100 baseline; its ineligible attempt
+is archived. Position101 was selected from the native trace before perturbation
+outcomes. Continuous-update timing was registered after observing the initial
+repair, before running the reversal outcomes.
 
-```bash
-tmux attach -t allm-revision-one
-```
+## Remaining execution
 
-Attach on `2402-login-001`, the submission host. The gateway can route a new SSH
-connection to another login node, whose tmux socket will not show this session.
-
-Once allocated, log: `/insomnia001/depts/edu/users/yc4953/logs/allm-revision-14243614.log`.
-The pending job's original working directory forwards to the case-refined checkout.
-Output: `outputs/revision-suite-14243614` inside that checkout.
-Until allocation, use the tmux pane and `squeue -j 14243614`.
-
-Execution ownership: the assistant continues Direction 3 independently of
-Direction 2. Establish the GSM480 result first, then MBPP277, rule-based SC
-combinations, repeated context updates and finally a validated suffix adapter.
-Keep one GPU/model across follow-up probes, preserve null/failure outcomes and
-request user action only for authentication, quota or other external blockers.
+Active plan `configs/dynamic_revision_reversal.json` contains67 conditional
+requests on six prompts, not67 completed or independent samples. After the16
+verified configurations above, the worker prioritizes27 paired SC/canvas/context
+controls on GSM480, then additional existing math/code prompts. Budget checks
+persist pending requests before the deadline. MBPP content-edit conditions await
+current-token alignment and are not counted as executed. Suffix information-region
+updates and SC-induced-error followed by an explicit correction remain follow-ups.
+No duplicate GPU request or recurring monitor was created; SLLM is untouched.

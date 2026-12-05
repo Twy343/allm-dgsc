@@ -1,5 +1,21 @@
 # Execution status
 
+## Direction3 context revision — December5, 2026, 00:22 EST
+
+- Job14243614 remains RUNNING on one H10080GB/ins048; no voluntary release.
+  Hard expiry00:35:28 EST; deep SC/context conditions are generating now.
+-16 verified branch configurations across two prompts:12 initial update controls
+  plus4 correctness-gated continuous-update branches on the same GSM480 prompt.
+- Actual11 ->13 ->11 trajectory: update after10, correct13 at16, revert after17,
+  stable11 at23 (retain SC) /22 (reset once). Same-context rebind matches hold
+  control exactly. Final arithmetic checked; stray header/trailing tokens remain.
+- Public evidence: results/direction3_context_updates/{round1,reversal}; raw step
+  and token CSVs, masks, entropy, final text, hashes and source identities preserved.
+  Counts are configurations, not independent samples; no population claim.
+- See docs/DIRECTION3_RUN.md for recovery history, live paths and limitations.
+
+
+
 Status captured 2026-11-16. Project: ALLM / DiffusionGemma SC only.
 
 ## Latest measured progress and single-load replacement

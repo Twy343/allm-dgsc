@@ -1,0 +1,357 @@
+{
+  "9ffa8513f1095c8e2430449201876db731a12c03faf3d9c60670420c4fbe8166": {
+    "record": {
+      "step": 10,
+      "condition": "hold_new",
+      "status": "complete",
+      "branch": "gsm480_reversal_after_repair__h100a-attempt-01/after-10-hold_new",
+      "focus_total_steps": 32,
+      "focus_continuation_steps": 22,
+      "batch_total_steps": 32,
+      "instrumented_seconds": 36.082376713864505,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "new",
+        "requested_context_switches": 0,
+        "applied_context_switches": [],
+        "context_schedule_complete": true,
+        "continuation_scope": "focus_adaptive_stop",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "13",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "13",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "13",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "962039c885b79fb716331feb99369e642a5bcfa5de6a26169e9d556735b6b65d",
+    "artifacts": {
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-hold_new/branch.json": "0988e508377651cc3f633d2148ce13de69bf5f7f7d6f7a75c0945577234e2279",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-hold_new/gsm8k-480.npz": "e78f04a68aae79aeb7c8f5fe697a6fe70386e40a3fcdeb1f06b041d91c66fbf7",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-hold_new/gsm8k-480_steps.csv": "fb12e9fc52b0f80149f9f3f1f03a066ab673274619c3332cb63d4be57287f305",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-hold_new/gsm8k-480_tokens.csv": "d81444d2ae82a2bb2559da08f2f3eb2505b7a3c257c762db87aeca45918a5404",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-hold_new/semantic_steps.csv": "201da4b94676428894082d42d61dbfae6e2fcd10b6c4e6bacb8933c0c9f21848",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-hold_new/validation.json": "9747de28fd07293fc3f05604a7308a221e35548dd7d3f90e16a301dadd41432c"
+    }
+  },
+  "d2a4741bf3fe1d9d24244938e94cb4b7c548da82197feaf6c195c730a48698d9": {
+    "record": {
+      "step": 10,
+      "condition": "rebind_same_new",
+      "status": "complete",
+      "branch": "gsm480_reversal_after_repair__h100a-attempt-01/after-10-rebind_same_new",
+      "focus_total_steps": 32,
+      "focus_continuation_steps": 22,
+      "batch_total_steps": 32,
+      "instrumented_seconds": 41.43345791613683,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "new",
+        "requested_context_switches": 1,
+        "applied_context_switches": [
+          {
+            "after_completed_step": 17,
+            "context": "new",
+            "sc": "reuse",
+            "preceding_requirement_score": {
+              "correct": true,
+              "parseable": true,
+              "answer": "13",
+              "required_field_accuracy": null,
+              "unaffected_field_accuracy": null,
+              "details": {
+                "passed": true,
+                "prediction": "13",
+                "expected": "13",
+                "status": "ok"
+              },
+              "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+            },
+            "rule": "not_before_declared_delay_and_current_correct"
+          }
+        ],
+        "context_schedule_complete": true,
+        "continuation_scope": "focus_adaptive_stop",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "13",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "13",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "13",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "13",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "962039c885b79fb716331feb99369e642a5bcfa5de6a26169e9d556735b6b65d",
+    "artifacts": {
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-rebind_same_new/branch.json": "380bba935f3d15654e505f63af051957ef9879dccd4dd002343ef0c80372a824",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-rebind_same_new/gsm8k-480.npz": "e78f04a68aae79aeb7c8f5fe697a6fe70386e40a3fcdeb1f06b041d91c66fbf7",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-rebind_same_new/gsm8k-480_steps.csv": "fb12e9fc52b0f80149f9f3f1f03a066ab673274619c3332cb63d4be57287f305",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-rebind_same_new/gsm8k-480_tokens.csv": "d81444d2ae82a2bb2559da08f2f3eb2505b7a3c257c762db87aeca45918a5404",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-rebind_same_new/semantic_steps.csv": "201da4b94676428894082d42d61dbfae6e2fcd10b6c4e6bacb8933c0c9f21848",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-rebind_same_new/validation.json": "e3b083870bcb326b17e1e2883a0e5678a452a939465baee3e48ec94e5c160ba3"
+    }
+  },
+  "7d3395be277ab1791f291dce9ebc78525d01b0f321ecc578e67568f1dbf79c4a": {
+    "record": {
+      "step": 10,
+      "condition": "revert_old_reuse",
+      "status": "complete",
+      "branch": "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reuse",
+      "focus_total_steps": 32,
+      "focus_continuation_steps": 22,
+      "batch_total_steps": 32,
+      "instrumented_seconds": 41.550512054003775,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "old",
+        "requested_context_switches": 1,
+        "applied_context_switches": [
+          {
+            "after_completed_step": 17,
+            "context": "old",
+            "sc": "reuse",
+            "preceding_requirement_score": {
+              "correct": true,
+              "parseable": true,
+              "answer": "13",
+              "required_field_accuracy": null,
+              "unaffected_field_accuracy": null,
+              "details": {
+                "passed": true,
+                "prediction": "13",
+                "expected": "13",
+                "status": "ok"
+              },
+              "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+            },
+            "rule": "not_before_declared_delay_and_current_correct"
+          }
+        ],
+        "context_schedule_complete": true,
+        "continuation_scope": "focus_adaptive_stop",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "a697e5e46ce7270749f8c1b086de54ba2685ec7d5a9cfc7a5334428f232c8ab9",
+    "artifacts": {
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reuse/branch.json": "68a80eff4a317cb359e137994ace1b1d7d17056719ae959bd578d0ba3309e1f0",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reuse/gsm8k-480.npz": "27c886024d50f4827fbdbf1c0024cc8be544d941963dc6f5087bc837ae7eef63",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reuse/gsm8k-480_steps.csv": "8c56070f2cc904b2eb68ed55497c03d34a726b9d08723a95a3b55b4417f745b1",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reuse/gsm8k-480_tokens.csv": "5dbdf78f42fa87f2c71d8c750adb008b4be5f9c77f06d047a8b75b125a87e12d",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reuse/semantic_steps.csv": "055773a4cc4f79e51d3d96d544332b2774f2780802a2204d471c509f55be2cb6",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reuse/validation.json": "f3ad44156ef6dd9dae85f80bcff3d1808993dabf6c6b63abdc47f1706a3dd502"
+    }
+  },
+  "f8540994201415603d5fd869263b68d12c3c26ebec42bab503e0e433f6905eac": {
+    "record": {
+      "step": 10,
+      "condition": "revert_old_reset",
+      "status": "complete",
+      "branch": "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reset",
+      "focus_total_steps": 30,
+      "focus_continuation_steps": 20,
+      "batch_total_steps": 30,
+      "instrumented_seconds": 38.66378975100815,
+      "delivery": {
+        "requested_pulses": 0,
+        "applied_pulses": 0,
+        "final_context": "old",
+        "requested_context_switches": 1,
+        "applied_context_switches": [
+          {
+            "after_completed_step": 17,
+            "context": "old",
+            "sc": "reset",
+            "preceding_requirement_score": {
+              "correct": true,
+              "parseable": true,
+              "answer": "13",
+              "required_field_accuracy": null,
+              "unaffected_field_accuracy": null,
+              "details": {
+                "passed": true,
+                "prediction": "13",
+                "expected": "13",
+                "status": "ok"
+              },
+              "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+            },
+            "rule": "not_before_declared_delay_and_current_correct"
+          }
+        ],
+        "context_schedule_complete": true,
+        "continuation_scope": "focus_adaptive_stop",
+        "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+      },
+      "active_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "new_requirement_score": {
+        "correct": false,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": false,
+          "prediction": "11",
+          "expected": "13",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      },
+      "old_requirement_score": {
+        "correct": true,
+        "parseable": true,
+        "answer": "11",
+        "required_field_accuracy": null,
+        "unaffected_field_accuracy": null,
+        "details": {
+          "passed": true,
+          "prediction": "11",
+          "expected": "11",
+          "status": "ok"
+        },
+        "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+      }
+    },
+    "state_sha256": "797b0cfc5d84186c3842556c22b1df1f5e03cc863bbf1168620866b6fb4cff0d",
+    "artifacts": {
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reset/branch.json": "c2da801422a41e7d867946b6c79de97725bcef4d4beb6c15e9ed5ec1a964638d",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reset/gsm8k-480.npz": "a11f698a0bf9c7f64da58e5a173480e255a53b16327d402d5e2daa2111ad7332",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reset/gsm8k-480_steps.csv": "ca1462704840f49331c381240396b403e960e8f30cff8698955afaad15d8a136",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reset/gsm8k-480_tokens.csv": "00d3d5a44e669d032815c54a1b0dec132f1acd09a16e2b5c29951f02c28a386d",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reset/semantic_steps.csv": "02d35bc1f8c28b27e6f3a2b97caa8064d54affd13d85b687854cbd84020f0fbe",
+      "gsm480_reversal_after_repair__h100a-attempt-01/after-10-revert_old_reset/validation.json": "b101759c208f43e5781ab6d9d4de4de7efe668c6c893543e74328589054487a8"
+    }
+  }
+}

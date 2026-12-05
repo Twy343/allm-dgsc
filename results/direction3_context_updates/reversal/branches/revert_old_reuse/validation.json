@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "complete": true,
+  "state_sha256": "a697e5e46ce7270749f8c1b086de54ba2685ec7d5a9cfc7a5334428f232c8ab9",
+  "delivery": {
+    "requested_pulses": 0,
+    "applied_pulses": 0,
+    "final_context": "old",
+    "requested_context_switches": 1,
+    "applied_context_switches": [
+      {
+        "after_completed_step": 17,
+        "context": "old",
+        "sc": "reuse",
+        "preceding_requirement_score": {
+          "correct": true,
+          "parseable": true,
+          "answer": "13",
+          "required_field_accuracy": null,
+          "unaffected_field_accuracy": null,
+          "details": {
+            "passed": true,
+            "prediction": "13",
+            "expected": "13",
+            "status": "ok"
+          },
+          "note": "Final-number or extracted-function score; reasoning and preservation require separate audit."
+        },
+        "rule": "not_before_declared_delay_and_current_correct"
+      }
+    ],
+    "context_schedule_complete": true,
+    "continuation_scope": "focus_adaptive_stop",
+    "alignment": "Fixed physical coordinates; later semantic shifts are not silently tracked."
+  }
+}
