@@ -28,7 +28,10 @@ repeated math updates and a simulated delivery agent. In the late agent case,
 context updates alone fail; local canvas noise plus one SC reset enables valid
 rerouting, with unchanged-world and exact-repeat controls. These are case-level
 findings. See [exact prompt pairs](docs/DIRECTION3_PROMPT_EXAMPLES.md) and
-[execution status](docs/DIRECTION3_RUN.md).
+[execution status](docs/DIRECTION3_RUN.md). The December 14 replication matched
+17 final answers across two prompts. A source-state mismatch prevented the
+nine late-repair checks. The [follow-up on three delivery scenarios](docs/DIRECTION3_LATE_REPLAY.md)
+was queued on December 20.
 
 ## Layout
 

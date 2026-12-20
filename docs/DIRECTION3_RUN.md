@@ -2,9 +2,9 @@
 
 H100 job **14262421** reached its three-hour Slurm limit at 22:03 EST on December 5, 2026. Its two workers had already completed the registered follow-up. The first worker saved 17 conditions and its recovery worker saved nine. All 26 journal entries passed validation and all 156 referenced artifacts matched their recorded SHA-256 digests. The conditions reuse two focal prompts and seeds. [Archived evidence](../results/direction3_context_updates/README.md) · [Final registered plan](../configs/dynamic_revision_agent_verify.json)
 
-Job **14278521** was submitted on December 6 as a fresh replication of those 26 conditions. At submission it was pending on priority, with one H100 requested. At 11:31 EST Slurm estimated December 9 at 09:40 EST. The estimate can move with priority and availability. No branch from job 14262421 is imported into this run. Slurm's `burst` partition and QoS allow 14 days. The launcher uses the actual allocation end with the registered three-minute save reserve and exits as soon as the collection and audit finish. The math and delivery prompts, conditions, seeds, sampler and native stopping rules are identical to the published plan. The older job 14243614 is a separate study. [Pre-submission CPU validation and input identities](../results/direction3_validation/followup_preflight_14278521.json)
+The December 14 retry **14404326** validated 17 of 26 conditions. The remaining nine failed the full-source eligibility check before editing. Job **14541052** was queued on December 20 for a separate late-repair study with two additional worlds. [Diagnosis, design and monitoring](DIRECTION3_LATE_REPLAY.md) · [Original pre-submission checks](../results/direction3_validation/followup_preflight_14278521.json)
 
-## Findings
+## Findings from job 14262421
 
 - Fixed-time math updates after5/12/19 produce observed13->11->13. Retained
   SC stabilizes those answers at9/17/28; boundary resets at9/18/25. The initial
@@ -46,22 +46,15 @@ is valid at4 and stops5. Failed and delayed continuations remain recorded.
 
 The original and recovery journals are in `outputs/revision-cycles-14262421/` and `outputs/revision-noise-recovery-14262421/` under the original revision-suite checkout. Job 14243614 ended at its two-hour limit with 32 archived branch records. Its broader unfinished inventory is outside the scope of the December 6 replication.
 
-For job **14278521**, Slurm writes stdout and stderr into the study directory. The batch runner journals each completed condition. On exit it verifies the artifact digests, validation records, state signatures and the full registered set of case, step and condition triples. Read `status.json`, `review.json` and `branches.csv` alongside Slurm accounting. Once allocated, `preflight.json` records the physical GPU, its free memory, the driver, package versions, interpreter and the allocation end. [Batch script](../scripts/direction3_followup.sbatch) · [Input and completion checks](../scripts/direction3_followup.py)
+Job **14278521** loaded the checkpoint on an H100 and reached GSM480 denoising step 36. Writes to the JAX cache and Slurm stdout on the shared `edu` fileset returned `EDQUOT`. The process exited during validation with zero of 26 conditions complete. The failed attempt and its logs remain in `outputs/direction3-followup-20261206-112229-cHWD/`.
 
-```bash
-study=/insomnia001/depts/edu/users/wt2358/projects/allm-dgsc/outputs/direction3-followup-20261206-112229-cHWD
-squeue --start -j 14278521 -o '%i %T %S %R'
-sacct -X -j 14278521 -o JobID,State,ExitCode,Elapsed,NodeList
-ls "$study"
-# Once Slurm starts the worker
-tail -n 30 "$study/slurm-14278521.out" "$study/slurm-14278521.err"
-```
+Recovery job **14404326** wrote durable evidence under `/insomnia001/home/wt2358/projects/direction3-quota-retry-20261214-NLyS` and used private node-local compilation storage. Storage and native parity checks passed. The completeness audit exited with code 1 because both late groups recorded `noise_replay_source_identity_mismatch`. All 17 measured final answers agreed with the reference and all six math stop steps changed. The [comparison](../results/direction3_validation/replay_comparison_14404326.json) and [late follow-up](DIRECTION3_LATE_REPLAY.md) separate those measurements from the nine unobserved conditions.
 
-### Reproduce the worker
+### Reproduce the earlier 26-condition worker
 
 Job 14278521 uses a snapshot of commit `5467d3631ff4ab6ad4b90d37e27f0b60ff13054e`. All 238 experiment and model Python source hashes match the original recovery process. The reference and replication environments report JAX/jaxlib 0.11.2, Flax 0.12.10 and NumPy 2.5.4. The original ran Python 3.12.15 and the replication uses 3.12.16. The preflight checks the declared checkpoint manifest and its internal digest. It records the scope of that identity check separately from payload verification. The original three-hour application timer is the only plan value the batch wrapper replaces. [Reference process identity](../results/direction3_context_updates/agent_noise_repair/provenance/session.json)
 
-From this review branch, prepare a fresh directory with the published source before running the worker. Use the existing job for the current replication. The final command below is for a future independent run after checking both collaborators' queues for an equivalent job.
+From this review branch, prepare a fresh directory with the published source before running the worker. Job 14541052 has its own frozen inputs and does not require another submission. The final command below is for a future independent run after checking both collaborators' queues for an equivalent job.
 
 ```bash
 set -e -o pipefail
@@ -70,8 +63,7 @@ cd "$repo"
 pin=5467d3631ff4ab6ad4b90d37e27f0b60ff13054e
 py=/insomnia001/depts/edu/users/wt2358/envs/allm-direction2/bin/python
 checkpoint=/insomnia001/depts/edu/users/yc4953/models/diffusiongemma-26B-A4B-it
-mkdir -p "$repo/outputs"
-study=$(mktemp -d "$repo/outputs/direction3-followup-XXXXXXXX")
+study=$(mktemp -d "/insomnia001/home/wt2358/projects/direction3-followup-XXXXXXXX")
 mkdir "$study/source"
 git archive "$pin" configs datasets dg exp_code scripts tests \
   results/direction3_context_updates/agent_noise_repair/provenance/session.json | tar -xf - -C "$study/source"

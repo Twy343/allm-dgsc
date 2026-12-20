@@ -1,0 +1,364 @@
+{
+  "comparisons": [
+    {
+      "case": "gsm480_alternating_context",
+      "step": 5,
+      "condition": "hold_new",
+      "answer_equal": true,
+      "correctness_equal": true,
+      "state_equal": false,
+      "stops": [
+        23,
+        27
+      ]
+    },
+    {
+      "case": "gsm480_alternating_context",
+      "step": 5,
+      "condition": "same_new_rebind_twice",
+      "answer_equal": true,
+      "correctness_equal": true,
+      "state_equal": false,
+      "stops": [
+        23,
+        27
+      ]
+    },
+    {
+      "case": "gsm480_alternating_context",
+      "step": 5,
+      "condition": "alternating_reuse",
+      "answer_equal": true,
+      "correctness_equal": true,
+      "state_equal": false,
+      "stops": [
+        37,
+        27
+      ]
+    },
+    {
+      "case": "gsm480_alternating_context",
+      "step": 5,
+      "condition": "alternating_reset",
+      "answer_equal": true,
+      "correctness_equal": true,
+      "state_equal": false,
+      "stops": [
+        33,
+        27
+      ]
+    },
+    {
+      "case": "gsm480_alternating_context",
+      "step": 5,
+      "condition": "gated_alternating_reuse",
+      "answer_equal": true,
+      "correctness_equal": true,
+      "state_equal": false,
+      "stops": [
+        37,
+        27
+      ]
+    },
+    {
+      "case": "gsm480_alternating_context",
+      "step": 5,
+      "condition": "gated_alternating_reset",
+      "answer_equal": true,
+      "correctness_equal": true,
+      "state_equal": false,
+      "stops": [
+        33,
+        27
+      ]
+    },
+    {
+      "case": "agent_delivery_road_closure",
+      "step": 2,
+      "condition": "unchanged_context",
+      "answer_equal": true,
+      "correctness_equal": true,
+      "state_equal": false,
+      "stops": [
+        4,
+        4
+      ]
+    },
+    {
+      "case": "agent_delivery_road_closure",
+      "step": 2,
+      "condition": "prefix_reuse",
+      "answer_equal": true,
+      "correctness_equal": true,
+      "state_equal": false,
+      "stops": [
+        5,
+        5
+      ]
+    },
+    {
+      "case": "agent_delivery_sc_boundary",
+      "step": 2,
+      "condition": "reuse_control",
+      "answer_equal": true,
+      "correctness_equal": true,
+      "state_equal": false,
+      "stops": [
+        5,
+        5
+      ]
+    },
+    {
+      "case": "agent_delivery_sc_boundary",
+      "step": 2,
+      "condition": "reset_once",
+      "answer_equal": true,
+      "correctness_equal": true,
+      "state_equal": false,
+      "stops": [
+        5,
+        5
+      ]
+    },
+    {
+      "case": "agent_delivery_late_boundary",
+      "step": 3,
+      "condition": "late_unchanged",
+      "answer_equal": true,
+      "correctness_equal": true,
+      "state_equal": false,
+      "stops": [
+        4,
+        4
+      ]
+    },
+    {
+      "case": "agent_delivery_late_boundary",
+      "step": 3,
+      "condition": "late_reuse",
+      "answer_equal": true,
+      "correctness_equal": true,
+      "state_equal": false,
+      "stops": [
+        4,
+        4
+      ]
+    },
+    {
+      "case": "agent_delivery_late_boundary",
+      "step": 3,
+      "condition": "late_reset_once",
+      "answer_equal": true,
+      "correctness_equal": true,
+      "state_equal": false,
+      "stops": [
+        4,
+        4
+      ]
+    },
+    {
+      "case": "agent_delivery_open_reset_control",
+      "step": 2,
+      "condition": "open_reset_once",
+      "answer_equal": true,
+      "correctness_equal": true,
+      "state_equal": false,
+      "stops": [
+        5,
+        5
+      ]
+    },
+    {
+      "case": "agent_delivery_open_reset_control",
+      "step": 3,
+      "condition": "open_reset_once",
+      "answer_equal": true,
+      "correctness_equal": true,
+      "state_equal": false,
+      "stops": [
+        4,
+        4
+      ]
+    },
+    {
+      "case": "agent_delivery_explicit_notice",
+      "step": 3,
+      "condition": "explicit_reuse",
+      "answer_equal": true,
+      "correctness_equal": true,
+      "state_equal": false,
+      "stops": [
+        4,
+        4
+      ]
+    },
+    {
+      "case": "agent_delivery_explicit_notice",
+      "step": 3,
+      "condition": "explicit_reset_once",
+      "answer_equal": true,
+      "correctness_equal": true,
+      "state_equal": false,
+      "stops": [
+        4,
+        4
+      ]
+    }
+  ],
+  "validated_retry_files": 102,
+  "references": {
+    "14262421": {
+      "original_state": "e8a2248272cd8588520f72d6c85f195cf3344104feb95dadaed7094694baeb03",
+      "original_kv": "87ddc8a8d8ca79fdf4b352ab93df0bb116c99466c3a720a1d48eabcc8b15e7f1",
+      "updated_state": "d3699fa01893f9a3ef19de5457316dc82821a2723902de7dfed03c4ebea58ea3",
+      "updated_kv": "648e9485130e13ab23e2fb20e098632f1bb4fd5e6118e1e6da8bdc3ce1b924d0"
+    },
+    "14404326": {
+      "original_state": "27a47083ae7d37a6d8f18042429ed3bdc3ef9f8aec88a8a6972afd98c6f9c487",
+      "original_kv": "87ddc8a8d8ca79fdf4b352ab93df0bb116c99466c3a720a1d48eabcc8b15e7f1",
+      "updated_state": "ce77523a9ea917104680246c8fadfdbe72220b086cdbbe74af39514369fb0ad1",
+      "updated_kv": "9b652eb518ddc07930c7a8e94b022b2996635faef9a47829860c6a3c87726160"
+    }
+  },
+  "unequal_focal_elements_per_step": {
+    "original": {
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "accepted": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entropy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "top_ids": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "top_probs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "top_logits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "canvas_indices": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step_indices": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fresh_target": {
+      "before": [
+        0,
+        1,
+        8,
+        0
+      ],
+      "sampled": [
+        4,
+        1,
+        0,
+        0
+      ],
+      "accepted": [
+        1,
+        8,
+        0,
+        0
+      ],
+      "after": [
+        1,
+        8,
+        0,
+        0
+      ],
+      "entropy": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "top_ids": [
+        1476,
+        3184,
+        3385,
+        3215
+      ],
+      "top_probs": [
+        3527,
+        3952,
+        3850,
+        3775
+      ],
+      "top_logits": [
+        1853,
+        3645,
+        3857,
+        3861
+      ],
+      "canvas_indices": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step_indices": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "retry_sites": [
+    {
+      "position": 23,
+      "noise_token_id": 152913,
+      "old_token_id": 236776,
+      "accepted": true
+    },
+    {
+      "position": 40,
+      "noise_token_id": 22277,
+      "old_token_id": 236776,
+      "accepted": true
+    }
+  ],
+  "scope": "The saved NPZ contains only the focus. It cannot reconstruct full state or isolate a compiler cause."
+}

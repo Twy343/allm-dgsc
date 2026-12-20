@@ -1,0 +1,38 @@
+{
+  "name": "Late delivery repair, independent source calibration and transfer",
+  "parent": "5467d3631ff4ab6ad4b90d37e27f0b60ff13054e",
+  "primary": "P7",
+  "reference_jobs": {
+    "14262421": {
+      "original_state": "e8a2248272cd8588520f72d6c85f195cf3344104feb95dadaed7094694baeb03",
+      "original_kv": "87ddc8a8d8ca79fdf4b352ab93df0bb116c99466c3a720a1d48eabcc8b15e7f1",
+      "updated_state": "d3699fa01893f9a3ef19de5457316dc82821a2723902de7dfed03c4ebea58ea3",
+      "updated_kv": "648e9485130e13ab23e2fb20e098632f1bb4fd5e6118e1e6da8bdc3ce1b924d0"
+    },
+    "14404326": {
+      "original_state": "27a47083ae7d37a6d8f18042429ed3bdc3ef9f8aec88a8a6972afd98c6f9c487",
+      "original_kv": "87ddc8a8d8ca79fdf4b352ab93df0bb116c99466c3a720a1d48eabcc8b15e7f1",
+      "updated_state": "ce77523a9ea917104680246c8fadfdbe72220b086cdbbe74af39514369fb0ad1",
+      "updated_kv": "9b652eb518ddc07930c7a8e94b022b2996635faef9a47829860c6a3c87726160"
+    }
+  },
+  "transfer": [
+    {
+      "package": "P8",
+      "start": "S",
+      "goal": "G",
+      "edges": [["S","A",2,true],["A","G",2,true],["S","B",1,true],["B","G",1,true]],
+      "close": ["B","G"]
+    },
+    {
+      "package": "P9",
+      "start": "S",
+      "goal": "G",
+      "edges": [["S","C",1,true],["C","G",1,true],["S","D",2,true],["D","G",2,true],["S","E",3,true],["E","G",3,true]],
+      "close": ["C","G"]
+    }
+  ],
+  "eligibility": "At step 3 require an active, executable optimal old route with both intermediate-node mentions accepted as single tokens. Use their own initial noise. P7 additionally requires both exact registered sites, noise IDs and the archived visible source plan. Require valid native old and closed baselines. Never move a breakpoint or choose a new case.",
+  "identity": "Match full unedited terminal state/trace, step-3 state/trace and prefix KV on two independent old prefills before any edit. Report the historical gate separately. A different process identity can only yield a new paired experiment. No historical condition is filled by a new identity.",
+  "endpoint": "For every eligible world compare valid minimum-cost closed-road delivery for the joint edit, both individual edits and neither. Require preservation in all four open controls and exact joint repeat. Evaluate all cells even after a null or damaged result. Count prompts separately from controls."
+}
